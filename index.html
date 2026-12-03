@@ -1,0 +1,3214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KAB // HANBOK YEOWANG & WANG ‘26 — ANTWERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* KNTXT (Charlotte de Witte) x GUDU/Kirin (Peggy Gou) Streetwear Palette */
+      --bg: #050505;
+      --surface: #0c0c0e;
+      --surface-2: #141418;
+      --border: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.42);
+
+      --ink: #f4f4f0;
+      --ink-2: #9a9aa6;
+      --ink-3: #5a5a66;
+
+      --volt: #d4ff00;
+      --queen: #ff2a4b;
+      --king: #2962ff;
+      --success: #00e676;
+      --danger: #ff2a4b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    /* Live Floating Reactions Layer (Projector & Public) */
+    #reactionsStage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 450;
+      overflow: hidden;
+    }
+    .float-react {
+      position: absolute;
+      bottom: -40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #050505;
+      border: 1.5px solid var(--volt);
+      color: var(--volt);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0px var(--volt);
+      animation: floatUp 3.2s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+    .float-react.r-fire { border-color: var(--queen); color: var(--queen); box-shadow: 3px 3px 0px var(--queen); }
+    .float-react.r-clap { border-color: var(--volt); color: var(--volt); box-shadow: 3px 3px 0px var(--volt); }
+    .float-react.r-crown { border-color: #ffffff; color: #ffffff; box-shadow: 3px 3px 0px var(--king); }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(0.75); opacity: 0; }
+      12%  { opacity: 1; transform: translateY(-60px) scale(1.05); }
+      85%  { opacity: 0.95; }
+      100% { transform: translateY(-82vh) scale(0.95); opacity: 0; }
+    }
+
+    .ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ico-sm { width: 13px; height: 13px; }
+    .ico-lg { width: 20px; height: 20px; }
+
+    /* Acid-Volt Streetwear Marquee Tape */
+    .ticker-wrap {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      overflow: hidden;
+      background: var(--volt);
+      color: #050505;
+      border-bottom: 2px solid #050505;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 28px;
+      animation: marquee 22s linear infinite;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 14px 112px;
+    }
+
+    /* Brutalist Top Spec Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-left { display: inline-flex; align-items: center; gap: 10px; }
+
+    .kab-mini-logo {
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      padding: 4px 7px;
+      background: var(--bg);
+      transition: border-color 0.15s;
+    }
+    .kab-mini-logo:hover { border-color: var(--volt); }
+    .kab-mini-logo svg { height: 30px; width: auto; display: block; }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      background: var(--surface);
+    }
+    .dot { width: 7px; height: 7px; background: var(--volt); }
+    .dot.live { background: var(--success); animation: blink 1.2s steps(2) infinite; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    .lang-switch { display: inline-flex; border: 1px solid var(--border-strong); background: var(--surface); }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn:last-child { border-right: none; }
+    .lang-btn.active { background: var(--ink); color: #050505; }
+
+    /* Streetwear Merch / Tour-Tee Header */
+    header {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 20px 18px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .hero-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-2);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .hero-main-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 7vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .h1-stroke { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+
+    .kr-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border: 1.5px solid var(--volt);
+      color: var(--volt);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .subtitle { font-size: 0.78rem; color: var(--ink-2); max-width: 540px; }
+
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .chip.timer { border-color: var(--volt); color: var(--volt); }
+    .chip.closed { border-color: var(--danger); background: var(--danger); color: #fff; }
+
+    /* Sharp Brutalist Floating Navigation Dock */
+    .nav-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      background: #050505;
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--volt);
+    }
+
+    @media (min-width: 768px) {
+      .nav-dock { position: sticky; top: 14px; bottom: auto; transform: none; width: fit-content; margin: 0 auto 24px; }
+      .app { padding-bottom: 60px; }
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--ink-2);
+      font-family: inherit;
+      padding: 11px 18px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn:hover { color: var(--ink); background: var(--surface-2); }
+    .tab-btn.active { background: var(--ink); color: #050505; }
+    .tab-btn.staff-hidden, .tab-btn.results-hidden { display: none; }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: snapIn 0.2s ease; }
+    @keyframes snapIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* 3-Step Streetwear Index Bar */
+    .stepper-wrap { margin-bottom: 14px; }
+    .stepper { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--border-strong); background: var(--surface); }
+
+    .step-btn {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--ink-2);
+      font-family: inherit;
+      padding: 12px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      position: relative;
+      transition: all 0.15s;
+    }
+    .step-btn:last-child { border-right: none; }
+    .step-btn .kr-small { font-family: 'Noto Sans KR', sans-serif; font-size: 0.66rem; opacity: 0.75; }
+    .step-btn.step-queen.active { background: var(--queen); color: #ffffff; }
+    .step-btn.step-king.active  { background: var(--king); color: #ffffff; }
+    .step-btn.step-duo.active   { background: var(--volt); color: #050505; }
+
+    .step-check {
+      position: absolute; top: 5px; right: 5px; width: 15px; height: 15px;
+      background: var(--success); color: #050505; display: none; align-items: center; justify-content: center;
+    }
+    .step-btn.done .step-check { display: flex; }
+
+    /* Industrial Search Bar */
+    .search-wrap { margin-bottom: 18px; position: relative; }
+    .search-input {
+      width: 100%; padding: 11px 14px 11px 40px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.82rem; text-transform: uppercase; outline: none;
+    }
+    .search-input:focus { border-color: var(--volt); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; display: flex; }
+
+    .banner-closed {
+      padding: 12px 16px; margin-bottom: 16px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      background: var(--danger); color: #ffffff; display: none; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* Skeleton Loader */
+    .skeleton-card { background: var(--surface); border: 1px solid var(--border); }
+    .skeleton-shimmer {
+      width: 100%; aspect-ratio: 4 / 5;
+      background: linear-gradient(110deg, #101014 25%, #1d1d24 50%, #101014 75%);
+      background-size: 200% 100%; animation: shimmer 1.2s infinite linear;
+    }
+    .skeleton-bar { height: 40px; margin: 8px; background: #18181f; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* Lookbook Photocard Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px; } }
+
+    .photocard {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .photocard:hover { transform: translate(-2px, -2px); border-color: var(--ink); box-shadow: 4px 4px 0px var(--volt); }
+    .photocard.is-picked { border: 2px solid var(--volt); box-shadow: 4px 4px 0px var(--volt); }
+
+    .media-box {
+      position: relative; width: 100%; aspect-ratio: 4 / 5; background: #0d0d10;
+      overflow: hidden; cursor: pointer; border-bottom: 1px solid var(--border);
+    }
+    .media-box img, .media-box video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; transition: transform 0.45s ease; }
+    .photocard:hover .media-box img, .photocard:hover .media-box video { transform: scale(1.04); }
+
+    .media-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,5,0.28) 0%, transparent 35%, rgba(5,5,5,0.92) 100%); pointer-events: none; }
+
+    .num-pill {
+      position: absolute; top: 0; left: 0; background: #050505;
+      border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong);
+      color: var(--volt); font-weight: 700; font-size: 0.74rem; padding: 4px 9px; letter-spacing: 0.08em;
+    }
+    .expand-pill {
+      position: absolute; top: 8px; right: 8px; background: rgba(5, 5, 5, 0.78);
+      border: 1px solid var(--border-strong); color: var(--ink);
+      width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    }
+    .name-overlay { position: absolute; bottom: 10px; left: 10px; right: 10px; pointer-events: none; }
+    .c-name { font-family: 'Syne', sans-serif; font-size: 1.12rem; font-weight: 800; text-transform: uppercase; color: #ffffff; line-height: 1.08; letter-spacing: -0.02em; }
+    .card-foot { padding: 8px; background: var(--bg); }
+
+    .btn-primary {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--ink); background: var(--ink); color: #050505;
+      font-family: inherit; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.14s;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--volt); border-color: var(--volt); }
+    .btn-primary:active:not(:disabled) { transform: translate(1px, 1px); }
+    .btn-primary:disabled { background: var(--surface-2); border-color: var(--border); color: var(--ink-3); cursor: not-allowed; }
+    .btn-primary.picked { background: #050505; border: 1.5px solid var(--volt); color: var(--volt); opacity: 1; }
+
+    .btn-ghost {
+      background: var(--bg); border: 1px solid var(--border-strong); color: var(--ink);
+      font-family: inherit; padding: 8px 12px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.14s;
+    }
+    .btn-ghost:hover { background: var(--ink); color: #050505; border-color: var(--ink); }
+    .btn-ghost.q-accent { border-color: var(--queen); color: var(--queen); }
+    .btn-ghost.q-accent:hover { background: var(--queen); color: #fff; }
+    .btn-ghost.k-accent { border-color: var(--king); color: #7aa7ff; }
+    .btn-ghost.k-accent:hover { background: var(--king); color: #fff; }
+    .btn-ghost.volt-accent { border-color: var(--volt); color: var(--volt); }
+    .btn-ghost.volt-accent:hover { background: var(--volt); color: #050505; }
+    .btn-ghost.danger { border-color: var(--danger); color: var(--danger); }
+    .btn-ghost.danger:hover { background: var(--danger); color: #fff; }
+    .btn-ghost.active-sound { border-color: var(--volt); color: var(--volt); }
+
+    /* STEP 3: BACKSTAGE PASS + PNG DOWNLOAD + LIVE REACTIONS */
+    .royal-duo-card {
+      max-width: 440px; margin: 0 auto; background: #0a0a0c; border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--volt); padding: 20px 18px; position: relative; overflow: hidden;
+    }
+    .royal-duo-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--queen) 0%, var(--volt) 50%, var(--king) 100%);
+    }
+    .duo-top-meta {
+      display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--ink-2);
+      letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px dashed var(--border-strong);
+    }
+    .duo-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .duo-slot { background: var(--surface); border: 1px solid var(--border-strong); padding: 8px; display: flex; flex-direction: column; }
+    .duo-slot.queen-slot { border-top: 3px solid var(--queen); }
+    .duo-slot.king-slot  { border-top: 3px solid var(--king); }
+    .duo-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; margin-bottom: 8px; background: var(--surface-2); }
+    .duo-empty {
+      width: 100%; aspect-ratio: 4 / 5; border: 1px dashed var(--border-strong);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      color: var(--ink-2); font-size: 0.72rem; text-transform: uppercase; margin-bottom: 8px; cursor: pointer;
+    }
+    .duo-role { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+    .queen-slot .duo-role { color: var(--queen); }
+    .king-slot  .duo-role { color: #7aa7ff; }
+    .duo-name { font-family: 'Syne', sans-serif; font-size: 0.94rem; font-weight: 800; text-transform: uppercase; }
+
+    /* Live Crowd Reactions Bar */
+    .react-box {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+    .react-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); margin-bottom: 8px; }
+    .react-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .react-btn {
+      padding: 10px 6px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.12s;
+    }
+    .react-btn:active { transform: scale(0.94); background: var(--volt); color: #050505; border-color: var(--volt); }
+
+    .barcode-strip {
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .barcode-bars {
+      height: 26px; width: 110px; opacity: 0.85;
+      background: repeating-linear-gradient(90deg, var(--ink) 0px, var(--ink) 2px, transparent 2px, transparent 4px, var(--ink) 4px, var(--ink) 5px, transparent 5px, transparent 8px, var(--ink) 8px, var(--ink) 11px, transparent 11px, transparent 13px);
+    }
+
+    /* FULLSCREEN STORIES SWIPE MODAL */
+    .story-modal {
+      display: none; position: fixed; inset: 0; z-index: 160; background: rgba(5, 5, 5, 0.96);
+      flex-direction: column; align-items: center; justify-content: center; padding: 16px; touch-action: pan-y;
+    }
+    .story-modal.open { display: flex; }
+    .story-frame { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+    .story-top { display: flex; justify-content: space-between; align-items: center; }
+    .story-counter { font-size: 0.76rem; font-weight: 700; color: var(--volt); border: 1px solid var(--volt); padding: 4px 10px; }
+    .story-close { width: 36px; height: 36px; border: 1px solid var(--ink); background: #050505; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .story-media-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 66vh; border: 1.5px solid var(--ink); overflow: hidden; background: #0d0d10; }
+    .story-media-wrap img, .story-media-wrap video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+    .story-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 1px solid var(--ink); background: rgba(5, 5, 5, 0.8); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 4; }
+    .story-prev { left: 8px; }
+    .story-next { right: 8px; }
+    .story-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border-strong); padding: 12px; }
+    .story-name { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; }
+
+    /* LIVE RESULTS — PROJECTOR MODE */
+    .results-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border-strong); padding: 12px 16px; margin-bottom: 18px;
+    }
+    .total-box { display: flex; align-items: baseline; gap: 8px; font-size: 0.78rem; text-transform: uppercase; color: var(--ink-2); }
+    .total-box strong { font-family: 'Syne', sans-serif; font-size: 1.85rem; color: var(--volt); line-height: 1; }
+    .actions-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .results-wrap { position: relative; min-height: 360px; }
+    .results-inner { transition: filter 0.45s ease; }
+    .results-wrap.is-hidden .results-inner { filter: blur(28px); pointer-events: none; user-select: none; }
+
+    .suspense-layer {
+      display: none; position: absolute; inset: 0; z-index: 10;
+      flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      background: rgba(5, 5, 5, 0.92); border: 1.5px solid var(--volt); padding: 32px 20px;
+    }
+    .results-wrap.is-hidden .suspense-layer { display: flex; }
+
+    .qr-box { background: #ffffff; padding: 12px; border: 3px solid var(--volt); margin: 18px 0 12px; }
+    .qr-box img { width: 170px; height: 170px; display: block; }
+
+    .dual-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 860px) { .dual-grid { grid-template-columns: 1fr 1fr; } }
+
+    .res-col { background: var(--surface); border: 1px solid var(--border-strong); padding: 18px; }
+    .res-col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .res-col-head h2 { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .sq-q { width: 10px; height: 10px; background: var(--queen); display: inline-block; }
+    .sq-k { width: 10px; height: 10px; background: var(--king); display: inline-block; }
+
+    .leader-hero { background: var(--bg); border: 1.5px solid var(--volt); padding: 12px; display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .leader-hero img { width: 66px; height: 66px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-strong); }
+
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .lb-row { background: var(--bg); border: 1px solid var(--border); padding: 10px; display: grid; grid-template-columns: 28px 42px 1fr auto; align-items: center; gap: 10px; }
+    .lb-rank { font-weight: 700; font-size: 0.92rem; text-align: center; color: var(--volt); }
+    .lb-thumb { width: 42px; height: 42px; object-fit: cover; }
+    .lb-info { min-width: 0; }
+    .lb-title { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .lb-num { font-size: 0.68rem; font-weight: 700; color: #050505; background: var(--ink); padding: 1px 5px; }
+    .lb-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track { width: 100%; height: 8px; background: var(--surface-2); overflow: hidden; }
+    .fill { height: 100%; transition: width 0.7s ease; min-width: 4px; }
+    .fill-q { background: var(--queen); }
+    .fill-k { background: var(--king); }
+    .lb-stats { text-align: right; white-space: nowrap; }
+    .lb-pct { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--ink); }
+    .lb-cnt { font-size: 0.7rem; color: var(--ink-2); }
+
+    .notes-wall { margin-top: 18px; background: var(--surface); border: 1px solid var(--border-strong); padding: 14px; }
+    .notes-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--volt); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .notes-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .note-pill { flex: 0 0 auto; max-width: 260px; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; font-size: 0.78rem; }
+    .note-pill strong { color: var(--volt); font-size: 0.7rem; display: block; margin-bottom: 3px; text-transform: uppercase; }
+
+    /* FULLSCREEN DINNER SLIDESHOW OVERLAY (No scores, big photos + corner QR) */
+    .slideshow-stage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 280;
+      background: #050505;
+      padding: 28px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slideshow-stage.open { display: flex; }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 12px;
+    }
+    .slide-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 20px auto;
+      min-height: 0;
+    }
+    @media (max-width: 780px) { .slide-body { grid-template-columns: 1fr; text-align: center; } }
+
+    .slide-photo-frame {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-height: 0;
+    }
+    .slide-photo-frame img {
+      height: 62vh;
+      max-width: 48vh;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border: 3px solid var(--ink);
+      box-shadow: 10px 10px 0px var(--volt);
+    }
+    .slide-meta-num {
+      display: inline-block;
+      background: var(--volt);
+      color: #050505;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+    .slide-meta-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 12px;
+    }
+    .slide-qr-corner {
+      background: var(--surface);
+      border: 1.5px solid var(--volt);
+      padding: 16px;
+      text-align: center;
+      width: 210px;
+    }
+    .slide-qr-corner img { width: 160px; height: 160px; background: #fff; padding: 8px; display: block; margin: 0 auto 10px; }
+
+    /* DRAMATIC 10-SECOND REVEAL STAGE (Supports Ties!) */
+    .reveal-stage {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: #050505;
+      flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+    }
+    .reveal-stage.open { display: flex; }
+
+    .count-big {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(7.5rem, 30vw, 17rem);
+      font-weight: 800;
+      color: var(--volt);
+      line-height: 0.9;
+      animation: pop 0.75s ease;
+    }
+    .count-big.urgent {
+      color: var(--queen);
+      text-shadow: 0 0 40px rgba(255, 42, 75, 0.55);
+      animation: popUrgent 0.55s ease;
+    }
+    @keyframes pop { 0% { transform: scale(0.45); opacity: 0; } 35% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes popUrgent { 0% { transform: scale(0.5); opacity: 0; } 45% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
+
+    .winners-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    .winner-big { max-width: 280px; }
+    .winner-big img {
+      width: 210px; height: 265px; object-fit: cover; object-position: 50% 18%;
+      border: 3px solid var(--volt); box-shadow: 8px 8px 0px var(--volt); margin-bottom: 14px;
+    }
+    .winner-big h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 4.5vw, 2.5rem); font-weight: 800; text-transform: uppercase; margin: 4px 0; }
+
+    /* Admin Panel */
+    .admin-box { background: var(--surface); border: 1px solid var(--border-strong); padding: 20px; max-width: 680px; margin: 0 auto 16px; }
+    .admin-box h2 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .fg { margin-bottom: 12px; }
+    .fg label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin-bottom: 5px; font-weight: 700; }
+    .input { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.86rem; outline: none; }
+    .input:focus { border-color: var(--volt); }
+    .row-3 { display: grid; grid-template-columns: 1fr 86px 1.4fr; gap: 10px; }
+    @media (max-width: 520px) { .row-3 { grid-template-columns: 1fr 86px; } .row-3 .full-m { grid-column: 1 / -1; } }
+    .preview-row { margin-top: 10px; display: none; align-items: center; gap: 12px; background: var(--bg); padding: 8px; border: 1px solid var(--border); }
+    .preview-row img { width: 50px; height: 64px; object-fit: cover; }
+
+    .adm-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .adm-item:last-child { border-bottom: none; }
+    .adm-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .adm-left img { width: 44px; height: 44px; object-fit: cover; border: 1px solid var(--border); }
+    .tag-cat { font-size: 0.64rem; font-weight: 700; text-transform: uppercase; padding: 2px 6px; margin-left: 6px; }
+    .tag-cat.queen { background: var(--queen); color: #fff; }
+    .tag-cat.king  { background: var(--king); color: #fff; }
+
+    /* Modals */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(5, 5, 5, 0.88); z-index: 180; align-items: center; justify-content: center; padding: 18px; }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--surface); border: 2px solid var(--ink); box-shadow: 6px 6px 0px var(--volt); padding: 22px; max-width: 400px; width: 100%; text-align: center; }
+    .modal-card img.prev { width: 110px; height: 138px; object-fit: cover; border: 1px solid var(--border-strong); margin: 0 auto 12px; display: block; }
+    .modal-card h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
+    .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+    .empty { text-align: center; padding: 44px 20px; color: var(--ink-2); background: var(--surface); border: 1px dashed var(--border-strong); font-size: 0.82rem; text-transform: uppercase; }
+
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-100px);
+      background: var(--volt); color: #050505; border: 1.5px solid #050505;
+      padding: 10px 18px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      box-shadow: 4px 4px 0px #050505; transition: transform 0.25s ease; z-index: 350; max-width: 92vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  
+    .kab-assoc-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .kab-assoc-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .kab-assoc-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .kab-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .kab-hero-badge .dot-kab {
+      width: 8px;
+      height: 8px;
+      background: var(--volt);
+      display: inline-block;
+    }
+    .flash-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      background: var(--volt);
+      color: #050505;
+      border: 1.5px solid #050505;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 4px 4px 0px rgba(212, 255, 0, 0.25);
+    }
+    .kab-footer-credit {
+      margin-top: 34px;
+      padding: 16px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.68rem;
+      color: var(--ink-2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .kab-footer-credit strong {
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+    }
+
+  
+    .ig-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--volt);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.15s;
+    }
+    .ig-link-pill:hover {
+      background: var(--volt);
+      color: #050505;
+      border-color: var(--volt);
+    }
+
+  
+    .kab-page-watermark {
+      position: fixed;
+      right: 18px;
+      bottom: 74px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.085;
+    }
+    @media (min-width: 768px) {
+      .kab-page-watermark { bottom: 20px; right: 24px; }
+    }
+    .kab-page-watermark svg {
+      height: 112px;
+      width: auto;
+      display: block;
+    }
+    .kab-section-stamp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+      padding: 7px 14px;
+      width: fit-content;
+      border: 1px solid var(--border);
+      background: rgba(12, 12, 14, 0.78);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .kab-section-stamp svg {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .duo-logo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .duo-logo-tag svg {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="tech-grid"></div>
+<div class="grain-overlay"></div>
+<canvas id="confettiCanvas"></canvas>
+<div id="reactionsStage" aria-hidden="true"></div>
+<div class="kab-page-watermark" aria-hidden="true"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
+  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+</svg></div>
+
+<!-- Industrial SVG Icon Sprite -->
+<svg style="display:none;" aria-hidden="true">
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18M4 15l-1-9 5.5 4L12 4l3.5 6L21 6l-1 9H4z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c.5 4.5-3 6.5-3 10a5 5 0 0 0 10 0c0-4-3-6.5-3-10-1 2-2.5 3-4 0z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14H5V6m3 0V4h8v2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4H3v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H2V9h20v9h-4"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16"/><path d="M22 6l-10 7L2 6"/></symbol>
+</svg>
+
+<!-- Acid-Volt Streetwear Marquee Tape -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span>KAB // ANTWERP</span>
+    <span>한복 콘테스트 ‘26</span>
+    <span>DE ARK // 51.2194°N 4.4025°E</span>
+    <span>12.12.2026 // 21:00 CET</span>
+    <span>KING & QUEEN VOTE</span>
+    <span>KAB // ANTWERP</span>
+    <span>한복 콘테스트 ‘26</span>
+    <span>DE ARK // 51.2194°N 4.4025°E</span>
+    <span>12.12.2026 // 21:00 CET</span>
+    <span>KING & QUEEN VOTE</span>
+  </div>
+</div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand-left">
+      <div class="kab-mini-logo" id="kabLogoTrigger" title="KAB">
+        <svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
+          <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+          <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+          <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+          <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+          <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+          <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+        </svg>
+      </div>
+      <div class="kab-assoc-label">
+        <span class="kab-assoc-name">KAB • KOREAN ADOPTEES IN BELGIUM</span>
+        <span class="kab-assoc-sub">OFFICIAL GALA EVENT // ANTWERP</span>
+      </div>
+      <div class="live-pill">
+        <span class="dot" id="syncDot"></span>
+        <span id="syncText"></span>
+      </div>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="nl">NL</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="hero-spec-row">
+      <span>KOREAN ADOPTEES IN BELGIUM (KAB) // GALA ‘26</span>
+      <span>DE ARK, ANTWERP // 12.12.2026</span>
+    </div>
+    <div class="hero-main-row">
+      <div class="kab-hero-badge"><span class="dot-kab"></span> KAB — KOREAN ADOPTEES IN BELGIUM</div>
+      <h1>KAB HANBOK<br/><span class="h1-stroke">CONTEST ‘26</span></h1>
+      <div class="kr-stamp">한복 // 축제</div>
+    </div>
+    <div class="hero-bottom-bar">
+      <p class="subtitle" data-i18n="headerSubtitle"></p>
+      <div class="hero-chips">
+        <span class="chip"><svg class="ico ico-sm"><use href="#i-crown"/></svg> <span data-i18n="infoRule"></span></span>
+        <span class="chip timer" id="countdownPill"><svg class="ico ico-sm"><use href="#i-clock"/></svg> <span id="countdownText"></span></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-dock">
+    <button class="tab-btn active" data-tab="vote"><svg class="ico"><use href="#i-sparkles"/></svg> <span data-i18n="tabVote"></span></button>
+    <button class="tab-btn results-hidden" id="resultsTabBtn" data-tab="results"><svg class="ico"><use href="#i-trophy"/></svg> <span data-i18n="tabResults"></span></button>
+    <button class="tab-btn staff-hidden" id="staffTabBtn" data-tab="admin"><svg class="ico"><use href="#i-sliders"/></svg> <span data-i18n="tabAdmin"></span></button>
+  </nav>
+
+  <!-- Live Flash Announcement Banner (Controlled by Staff) -->
+  <div class="flash-banner" id="flashBanner">
+    <svg class="ico ico-sm"><use href="#i-zap"/></svg>
+    <span id="flashBannerText"></span>
+  </div>
+
+  <!-- 1. VOTE TAB -->
+  <section id="view-vote" class="view-section active">
+    <div class="kab-section-stamp"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
+  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+</svg><span>KAB • HANBOK CONTEST</span></div>
+    <div id="votingClosedBanner" class="banner-closed">
+      <svg class="ico"><use href="#i-lock"/></svg>
+      <span data-i18n="votingClosedMsg"></span>
+    </div>
+
+    <div class="stepper-wrap">
+      <div class="stepper">
+        <button class="step-btn step-queen active" data-step="queen" id="stepBtnQueen">
+          <span class="step-check"><svg class="ico" style="width:11px;height:11px;stroke-width:3;"><use href="#i-check"/></svg></span>
+          <span>01 // <span data-i18n="stepQueen"></span></span>
+          <span class="kr-small">여왕</span>
+        </button>
+        <button class="step-btn step-king" data-step="king" id="stepBtnKing">
+          <span class="step-check"><svg class="ico" style="width:11px;height:11px;stroke-width:3;"><use href="#i-check"/></svg></span>
+          <span>02 // <span data-i18n="stepKing"></span></span>
+          <span class="kr-small">왕</span>
+        </button>
+        <button class="step-btn step-duo" data-step="duo" id="stepBtnDuo">
+          <span class="step-check"><svg class="ico" style="width:11px;height:11px;stroke-width:3;"><use href="#i-check"/></svg></span>
+          <span>03 // <span data-i18n="stepDuo"></span></span>
+          <span class="kr-small">PASS</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-wrap" id="searchWrap">
+      <span class="search-icon"><svg class="ico"><use href="#i-search"/></svg></span>
+      <input type="search" id="searchInput" class="search-input" data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
+    </div>
+
+    <div id="voteGrid" class="grid"></div>
+
+    <!-- Step 3: Backstage Pass + PNG Export + Live Crowd Reactions -->
+    <div id="royalDuoView" style="display: none;">
+      <div class="royal-duo-card">
+        <div class="duo-top-meta">
+          <span>KAB • HANBOK CONTEST ‘26</span>
+          <span>@korean_adoptees_in_belgium</span>
+        </div>
+        <div class="duo-logo-tag"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
+  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+</svg><span>KOREAN ADOPTEES IN BELGIUM</span></div>
+        <div class="duo-title" data-i18n="duoTitle"></div>
+        <p style="font-size:0.74rem; color:var(--ink-2);" data-i18n="duoSubtitle"></p>
+
+        <div class="duo-grid" id="duoGrid"></div>
+
+        <div style="display:grid; grid-template-columns: 1fr; gap:8px;">
+          <button class="btn-primary" id="downloadPassPngBtn">
+            <svg class="ico ico-sm"><use href="#i-download"/></svg>
+            <span data-i18n="downloadPassBtn"></span>
+          </button>
+          <button class="btn-ghost" id="backToBrowseBtn" style="width:100%;" data-i18n="browseAllBtn"></button>
+        </div>
+
+        <!-- Live Reactions to Projector -->
+        <div class="react-box">
+          <div class="react-label" data-i18n="liveReactTitle"></div>
+          <div class="react-btns">
+            <button class="react-btn" data-react="fire"><svg class="ico ico-sm" style="color:var(--queen);"><use href="#i-flame"/></svg> HYPE</button>
+            <button class="react-btn" data-react="clap"><svg class="ico ico-sm" style="color:var(--volt);"><use href="#i-zap"/></svg> BRAVO</button>
+            <button class="react-btn" data-react="crown"><svg class="ico ico-sm"><use href="#i-crown"/></svg> ROYAL</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:10px;">
+          <a class="ig-link-pill" style="margin-top:0;" href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer">
+            <svg class="ico ico-sm"><use href="#i-camera"/></svg>
+            <span>Instagram // @korean_adoptees_in_belgium</span>
+          </a>
+          <a class="ig-link-pill" style="margin-top:0;" href="https://www.facebook.com/KoreanAdopteesinBelgium" target="_blank" rel="noopener noreferrer">
+            <svg class="ico ico-sm"><use href="#i-sparkles"/></svg>
+            <span>Facebook // KoreanAdopteesinBelgium</span>
+          </a>
+        </div>
+
+        <div class="barcode-strip">
+          <div style="font-size:0.64rem; color:var(--ink-2); line-height:1.35;">
+            DE ARK // ANTWERP<br/>51.2194°N 4.4025°E<br/>12.12.2026 // 21:00
+          </div>
+          <div class="barcode-bars" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LIVE RESULTS TAB -->
+  <section id="view-results" class="view-section">
+    <div class="kab-section-stamp"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
+  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+</svg><span>KAB • LIVE RESULTS</span></div>
+    <div class="results-bar">
+      <div class="total-box">
+        <span data-i18n="resultsPercentOnlyLabel"></span>
+      </div>
+      <div class="actions-row">
+        <button class="btn-ghost volt-accent" id="openSlideshowBtn"><svg class="ico ico-sm"><use href="#i-play"/></svg> <span data-i18n="slideshowBtn"></span></button>
+        <button class="btn-ghost" id="soundToggleBtn"></button>
+        <button class="btn-ghost" id="toggleSuspenseBtn"></button>
+        <button class="btn-ghost q-accent" id="revealQueenBtn"><svg class="ico ico-sm"><use href="#i-crown"/></svg> <span data-i18n="revealQueenBtn"></span></button>
+        <button class="btn-ghost k-accent" id="revealKingBtn"><svg class="ico ico-sm"><use href="#i-crown"/></svg> <span data-i18n="revealKingBtn"></span></button>
+        <button class="btn-ghost" id="fullscreenBtn"><svg class="ico ico-sm"><use href="#i-expand"/></svg> <span data-i18n="fullscreen"></span></button>
+      </div>
+    </div>
+
+    <div class="results-wrap" id="resultsWrapper">
+      <div class="suspense-layer">
+        <div style="font-size:0.74rem; letter-spacing:0.2em; color:var(--volt); margin-bottom:6px;">KAB // ANTWERP // LIVE</div>
+        <h3 style="font-family:'Syne',sans-serif; font-size: clamp(1.6rem,4vw,2.6rem); font-weight:800; text-transform:uppercase;" data-i18n="suspenseTitle"></h3>
+        <p style="color: var(--ink-2); max-width: 400px; font-size:0.82rem; margin-top:6px;" data-i18n="suspenseDesc"></p>
+        <div class="qr-box"><img id="projectorQrImg" alt="QR Code Vote" /></div>
+        <p style="color: var(--volt); font-size: 0.8rem; font-weight: 700; text-transform:uppercase;" data-i18n="scanToVote"></p>
+      </div>
+
+      <div class="results-inner">
+        <div class="dual-grid">
+          <div class="res-col">
+            <div class="res-col-head">
+              <h2><span class="sq-q"></span> <span data-i18n="resultsQueenTitle"></span></h2>
+              <span style="font-size:0.72rem; color:var(--volt); font-weight:700;" id="queenTotalLabel">%</span>
+            </div>
+            <div id="queenSpotlight"></div>
+            <div id="queenLeaderboard" class="lb-list"></div>
+          </div>
+
+          <div class="res-col">
+            <div class="res-col-head">
+              <h2><span class="sq-k"></span> <span data-i18n="resultsKingTitle"></span></h2>
+              <span style="font-size:0.72rem; color:var(--volt); font-weight:700;" id="kingTotalLabel">%</span>
+            </div>
+            <div id="kingSpotlight"></div>
+            <div id="kingLeaderboard" class="lb-list"></div>
+          </div>
+        </div>
+
+        <div class="notes-wall" id="notesWall" style="display:none;">
+          <div class="notes-title"><svg class="ico ico-sm"><use href="#i-mail"/></svg> <span data-i18n="notesWallTitle"></span></div>
+          <div class="notes-row" id="notesGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STAFF / ADMIN TAB -->
+  <section id="view-admin" class="view-section">
+    <div class="kab-section-stamp"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
+  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+</svg><span>KAB • STAFF CONSOLE</span></div>
+    <div id="adminPinCard" class="admin-box" style="max-width: 380px; text-align: center;">
+      <h2 style="justify-content:center;"><svg class="ico"><use href="#i-lock"/></svg> <span data-i18n="staffAccess"></span></h2>
+      <p style="color: var(--ink-2); font-size: 0.8rem; margin-bottom: 16px;" data-i18n="enterPin"></p>
+      <div class="fg">
+        <input type="password" inputmode="numeric" id="pinInput" class="input" data-i18n-placeholder="pinPlaceholder" style="text-align: center; letter-spacing: 0.35em; font-size: 1.2rem;" />
+      </div>
+      <button class="btn-primary" id="unlockAdminBtn" data-i18n="unlock"></button>
+    </div>
+
+    <div id="adminDashboard" style="display: none;">
+      <div class="admin-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+          <h2 style="margin: 0;"><svg class="ico"><use href="#i-sliders"/></svg> <span data-i18n="liveControlsTitle"></span></h2>
+          <button class="btn-ghost" id="lockAdminBtn"><svg class="ico ico-sm"><use href="#i-lock"/></svg> <span data-i18n="lockBtn"></span></button>
+        </div>
+        <div class="actions-row">
+          <button class="btn-ghost" id="toggleVotingLockBtn"></button>
+          <button class="btn-ghost" id="toggleGlobalSuspenseBtn"></button>
+          <button class="btn-ghost" id="printQrPosterBtn"><svg class="ico ico-sm"><use href="#i-printer"/></svg> <span data-i18n="printQrBtn"></span></button>
+          <button class="btn-ghost" id="exportCsvBtn"><svg class="ico ico-sm"><use href="#i-download"/></svg> <span data-i18n="exportCsvBtn"></span></button>
+          <button class="btn-ghost" id="exportNotesBtn"><svg class="ico ico-sm"><use href="#i-download"/></svg> <span data-i18n="exportNotesBtn"></span></button>
+          <button class="btn-ghost" id="resetMyVoteBtn"><svg class="ico ico-sm"><use href="#i-refresh"/></svg> <span data-i18n="resetMyDevice"></span></button>
+          <button class="btn-ghost danger" id="resetAllVotesBtn"><svg class="ico ico-sm"><use href="#i-trash"/></svg> <span data-i18n="resetAllBtn"></span></button>
+        </div>
+        <div style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
+          <div class="fg" style="margin-bottom:8px;">
+            <label data-i18n="flashLabel"></label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="flashInput" class="input" maxlength="110" data-i18n-placeholder="flashPlaceholder" />
+              <button type="button" class="btn-primary" id="publishFlashBtn" style="width:auto; padding:0 16px;" data-i18n="flashSendBtn"></button>
+              <button type="button" class="btn-ghost danger" id="clearFlashBtn" style="padding:0 12px;" data-i18n="flashClearBtn"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h2><svg class="ico"><use href="#i-plus"/></svg> <span data-i18n="addContestant"></span></h2>
+        <form id="addContestantForm">
+          <div class="row-3">
+            <div class="fg">
+              <label data-i18n="categoryLabel"></label>
+              <select id="cCategory" class="input">
+                <option value="queen" data-i18n="stepQueen"></option>
+                <option value="king" data-i18n="stepKing"></option>
+              </select>
+            </div>
+            <div class="fg">
+              <label data-i18n="numberLabel"></label>
+              <input type="text" id="cNumber" class="input" placeholder="01" maxlength="4" required />
+            </div>
+            <div class="fg full-m">
+              <label data-i18n="nameLabel"></label>
+              <input type="text" id="cName" class="input" placeholder="Min-ji Kim" required />
+            </div>
+          </div>
+
+          <div class="fg">
+            <label data-i18n="photoLabel"></label>
+            <input type="file" id="cPhoto" class="input" accept="image/*" capture="environment" required />
+            <div id="photoPreviewBox" class="preview-row">
+              <img id="photoPreviewImg" src="" alt="Preview" />
+              <div style="font-size: 0.74rem; color: var(--ink-2);" id="photoSizeInfo"></div>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label data-i18n="videoLabel"></label>
+            <input type="url" id="cVideoUrl" class="input" placeholder="https://.../hanbok-clip.mp4" />
+            <p style="font-size:0.7rem; color:var(--ink-3); margin-top:5px;" data-i18n="videoHint"></p>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitContestantBtn" data-i18n="saveContestant"></button>
+        </form>
+      </div>
+
+      <div class="admin-box">
+        <h2 style="margin-bottom: 8px;"><span data-i18n="manageList"></span></h2>
+        <p style="font-size:0.72rem; color:var(--ink-2); margin-bottom:12px;" data-i18n="backupVoteHint"></p>
+        <div id="adminContestantsList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Fullscreen Dinner Slideshow Overlay (No Scores + Corner QR) -->
+<div class="slideshow-stage" id="slideshowStage">
+  <div class="slide-top">
+    <div style="display:flex;align-items:center;gap:10px;"><svg style="height:34px;width:auto;" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
+  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+</svg><span style="font-size:0.82rem; font-weight:700; letter-spacing:0.14em; color:var(--volt);">KAB — KOREAN ADOPTEES IN BELGIUM // HANBOK CONTEST ‘26</span></div>
+    <button class="btn-ghost" id="closeSlideshowBtn"><svg class="ico ico-sm"><use href="#i-close"/></svg> <span data-i18n="closeReveal"></span></button>
+  </div>
+
+  <div class="slide-body">
+    <div class="slide-photo-frame" id="slideContent"></div>
+    <div class="slide-qr-corner">
+      <div style="font-size:0.64rem; font-weight:800; color:#050505; background:var(--volt); padding:3px 6px; margin-bottom:10px; letter-spacing:0.08em;">HANBOK CONTEST</div>
+      <img id="slideshowQrImg" alt="QR Code" />
+      <div style="font-size:0.74rem; font-weight:700; color:var(--volt); text-transform:uppercase;" data-i18n="scanToVote"></div>
+      <div style="font-size:0.62rem; color:var(--ink-2); margin-top:4px;">IG: @korean_adoptees_in_belgium<br/>FB: KoreanAdopteesinBelgium</div>
+    </div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--ink-2); border-top:1px solid var(--border); padding-top:10px;">
+    <span>DE ARK // ANTWERP // 12.12.2026</span>
+    <span id="slideCounter">01 / 04</span>
+  </div>
+</div>
+
+<!-- Fullscreen Stories Swipe Modal -->
+<div class="story-modal" id="storyModal">
+  <div class="story-frame">
+    <div class="story-top">
+      <span class="story-counter" id="storyCounter">01 / 04</span>
+      <button class="story-close" id="closeStoryBtn" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="story-media-wrap" id="storyMediaWrap">
+      <button class="story-nav-btn story-prev" id="storyPrevBtn" aria-label="Previous"><svg class="ico"><use href="#i-chev-l"/></svg></button>
+      <div id="storyMediaSlot" style="width:100%;height:100%;"></div>
+      <button class="story-nav-btn story-next" id="storyNextBtn" aria-label="Next"><svg class="ico"><use href="#i-chev-r"/></svg></button>
+    </div>
+    <div class="story-caption">
+      <div style="min-width:0;">
+        <div style="font-size:0.72rem; color:var(--volt); font-weight:700;" id="storyNum"></div>
+        <div class="story-name" id="storyName"></div>
+      </div>
+      <button class="btn-primary" id="storyVoteBtn" style="width:auto; padding:10px 16px;"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Vote Modal -->
+<div class="modal-bg" id="confirmModal">
+  <div class="modal-card">
+    <img id="modalImg" class="prev" src="" alt="" />
+    <h3 id="modalTitle"></h3>
+    <p style="font-size: 0.78rem; color: var(--ink-2); margin-bottom: 12px;" data-i18n="confirmVoteMsg"></p>
+    <textarea id="voteNoteInput" class="input" rows="2" maxlength="120" data-i18n-placeholder="notePlaceholder"></textarea>
+    <div class="modal-btns">
+      <button class="btn-ghost" id="cancelVoteBtn" data-i18n="cancel"></button>
+      <button class="btn-primary" id="confirmVoteBtn" data-i18n="confirm"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Contestant Modal -->
+<div class="modal-bg" id="editModal">
+  <div class="modal-card" style="text-align:left;">
+    <h3 style="text-align:center; margin-bottom:14px;" data-i18n="editTitle"></h3>
+    <form id="editContestantForm">
+      <input type="hidden" id="eId" />
+      <div class="row-3">
+        <div class="fg">
+          <label data-i18n="categoryLabel"></label>
+          <select id="eCategory" class="input">
+            <option value="queen" data-i18n="stepQueen"></option>
+            <option value="king" data-i18n="stepKing"></option>
+          </select>
+        </div>
+        <div class="fg">
+          <label data-i18n="numberLabel"></label>
+          <input type="text" id="eNumber" class="input" maxlength="4" required />
+        </div>
+        <div class="fg full-m">
+          <label data-i18n="nameLabel"></label>
+          <input type="text" id="eName" class="input" required />
+        </div>
+      </div>
+      <div class="fg">
+        <label data-i18n="editPhotoLabel"></label>
+        <input type="file" id="ePhoto" class="input" accept="image/*" capture="environment" />
+      </div>
+      <div class="fg">
+        <label data-i18n="videoLabel"></label>
+        <input type="url" id="eVideoUrl" class="input" />
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="btn-ghost" id="cancelEditBtn" data-i18n="cancel"></button>
+        <button type="submit" class="btn-primary" id="saveEditBtn" data-i18n="saveEditBtn"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Dramatic 10-Second Reveal Stage (Supports Ties!) -->
+<div class="reveal-stage" id="revealStage">
+  <div id="revealStageInner"></div>
+  <button class="btn-ghost" id="closeRevealBtn" style="margin-top: 26px; display:none;" data-i18n="closeReveal"></button>
+</div>
+
+  <footer class="kab-footer-credit">
+    <div><strong>KAB</strong> • Korean Adoptees in Belgium</div>
+    <div>
+      <a href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer" style="color:var(--volt);text-decoration:none;font-weight:700;">Instagram</a>
+       • 
+      <a href="https://www.facebook.com/KoreanAdopteesinBelgium" target="_blank" rel="noopener noreferrer" style="color:var(--volt);text-decoration:none;font-weight:700;">Facebook</a>
+    </div>
+  </footer>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, deleteDoc, doc, setDoc,
+    onSnapshot, updateDoc, increment, query, orderBy, getDocs, writeBatch, limit
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // =========================================================================
+  // CONFIGURATION FIREBASE — REMPLACEZ PAR VOS CLÉS (voir README.md)
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyCLXjvUZzTi0_An9Og3RxJXffZJ82nZmFU",
+    authDomain: "kab-gala-2026-hanbok-contest.firebaseapp.com",
+    databaseURL: "https://kab-gala-2026-hanbok-contest-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "kab-gala-2026-hanbok-contest",
+    storageBucket: "kab-gala-2026-hanbok-contest.firebasestorage.app",
+    messagingSenderId: "80188394921",
+    appId: "1:80188394921:web:f65f7715401cbd5b4148b8"
+  };
+  const ADMIN_PIN = "2026";
+  const COLLECTION_NAME = "kab_gala_2026_contestants";
+  const NOTES_COLLECTION = "kab_gala_2026_notes";
+  const SETTINGS_COLLECTION = "kab_gala_2026_settings";
+  const REACTIONS_COLLECTION = "kab_gala_2026_reactions";
+  const VOTE_KEY_QUEEN = "kab_gala_2026_voted_queen";
+  const VOTE_KEY_KING = "kab_gala_2026_voted_king";
+  const DEMO_STORAGE_KEY = "kab_gala_2026_demo_v18";
+  const DEMO_NOTES_KEY = "kab_gala_2026_notes_v18";
+  const DEMO_SETTINGS_KEY = "kab_gala_2026_settings_v18";
+  const LANG_STORAGE_KEY = "kab_gala_2026_lang";
+  const DEADLINE_ISO = "2026-12-12T21:00:00+01:00";
+
+  const I18N = {
+    fr: {
+      infoRule: "1 Reine + 1 Roi",
+      deadlineLabel: "Jusqu'à 21:00",
+      countdownPrefix: "Fin dans",
+      votingClosedPill: "Clôturé",
+      votingClosedMsg: "Les votes sont clôturés — rendez-vous devant l'écran pour la révélation.",
+      headerSubtitle: "Vote for your Hanbok Yeowang (여왕) & Hanbok Wang (왕) — Chukje ‘26 live at De Ark, Antwerp.",
+      syncLive: "LIVE",
+      syncDemo: "DEMO",
+      tabVote: "Voter",
+      tabResults: "Live",
+      tabAdmin: "Staff",
+      stepQueen: "Hanbok Yeowang",
+      stepKing: "Hanbok Wang",
+      stepDuo: "Royal Pass",
+      searchPlaceholder: "Filtrer par numéro (#04) ou prénom…",
+      duoTitle: "CHUKJE ROYAL PICK",
+      duoSubtitle: "Vote enregistré. Révélation sur scène à 21:00.",
+      duoQueenRole: "01 // HANBOK YEOWANG 여왕",
+      duoKingRole: "02 // HANBOK WANG 왕",
+      duoPickQueen: "Pick Yeowang 여왕",
+      duoPickKing: "Pick Wang 왕",
+      downloadPassBtn: "Télécharger mon Pass (PNG Story)",
+      browseAllBtn: "Revoir tous les candidats",
+      liveReactTitle: "Envoyer une réaction sur l'écran géant",
+      resultsQueenTitle: "Hanbok Yeowang // 여왕",
+      resultsKingTitle: "Hanbok Wang // 왕",
+      leaderTag: "LEADER",
+      voteBtn: "Voter [+]",
+      votedBtn: "Validé [✓]",
+      totalVotes: "Total votes :",
+      resultsPercentOnlyLabel: "RÉSULTATS EN POURCENTAGE (%)",
+      slideshowBtn: "Diaporama",
+      hideResults: "Suspense",
+      revealResults: "Révéler",
+      revealQueenBtn: "Reveal Yeowang (10s)",
+      revealKingBtn: "Reveal Wang (10s)",
+      soundOn: "Son ON",
+      soundOff: "Son OFF",
+      fullscreen: "Plein écran",
+      suspenseTitle: "Votes en cours",
+      suspenseDesc: "Révélation du Roi et de la Reine en direct à 21:00.",
+      scanToVote: "Scannez pour voter",
+      notesWallTitle: "Petits mots du public",
+      notePlaceholder: "Un petit mot pour ce candidat ? (optionnel)",
+      closeReveal: "Fermer",
+      winnerQueenBanner: "CHUKJE ‘26 // HANBOK YEOWANG 여왕",
+      winnerKingBanner: "CHUKJE ‘26 // HANBOK WANG 왕",
+      tieLabel: "EX-ÆQUO // ÉGALITÉ PARFAITE",
+      staffAccess: "Accès Staff",
+      enterPin: "Code PIN requis pour gérer la soirée.",
+      pinPlaceholder: "PIN",
+      unlock: "Déverrouiller",
+      lockBtn: "Lock",
+      liveControlsTitle: "Contrôles Live",
+      closeVotesBtn: "Clôturer votes",
+      reopenVotesBtn: "Rouvrir votes",
+      suspenseOnBtn: "Résultats : CACHÉS (cliquer pour publier)",
+      suspenseOffBtn: "Résultats : VISIBLES (cliquer pour cacher)",
+      printQrBtn: "Affiche QR (A4)",
+      exportCsvBtn: "Export CSV",
+      exportNotesBtn: "Export mots (.txt)",
+      flashLabel: "Message Flash (écrans & téléphones)",
+      flashPlaceholder: "Ex. Plus que 10 min pour voter !",
+      flashSendBtn: "Diffuser",
+      flashClearBtn: "Effacer",
+      addContestant: "Ajouter un participant",
+      categoryLabel: "Catégorie",
+      numberLabel: "N°",
+      nameLabel: "Nom / Prénom",
+      photoLabel: "Photo prise à l'arrivée (compression auto)",
+      videoLabel: "Lien vidéo court optionnel (.mp4)",
+      videoHint: "Optionnel : lien .mp4 direct pour aperçu en boucle.",
+      saveContestant: "Publier en direct",
+      manageList: "Participants",
+      backupVoteHint: "Bouton [+1] = vote de secours pour un invité sans batterie.",
+      editTitle: "Modifier le participant",
+      editPhotoLabel: "Nouvelle photo (optionnel)",
+      saveEditBtn: "Enregistrer",
+      resetMyDevice: "Reset local",
+      resetAllBtn: "Reset tout",
+      noContestantsAdmin: "Aucun participant enregistré.",
+      confirmVoteMsg: "Confirmez-vous votre vote ? (Interdit de voter pour soi-même)",
+      cancel: "Annuler",
+      confirm: "Confirmer",
+      noContestants: "Aucun participant trouvé.",
+      votesWord: "votes",
+      voteWord: "vote",
+      wrongPin: "Code PIN incorrect",
+      photoReady: (kb) => `OK // Photo optimisée (~${kb} Ko)`,
+      toastFirestoreErr: "Erreur Firestore : vérifiez vos règles.",
+      toastVoteOkNext: (num) => `#${num} validé — étape suivante`,
+      toastVoteOkDone: (num) => `#${num} validé — voici votre Pass`,
+      toastVoteErr: "Erreur lors du vote.",
+      toastNeedPhoto: "Ajoutez une photo d'abord.",
+      toastAdded: (num) => `#${num} publié en direct`,
+      toastEdited: "Fiche mise à jour (votes conservés)",
+      toastBackupVote: (num) => `+1 vote de secours -> #${num}`,
+      toastAddErr: "Erreur lors de l'enregistrement.",
+      confirmResetOne: "Remettre les votes de ce participant à 0 ?",
+      toastResetOne: "Votes remis à 0",
+      confirmDelete: "Supprimer définitivement ce participant ?",
+      toastDeleted: "Participant supprimé",
+      confirmResetAll: "Remettre TOUS les votes à 0 ?",
+      toastResetAll: "Tous les votes remis à 0",
+      toastLocalReset: "Votes locaux réinitialisés",
+      toastNoWinner: "Aucun vote dans cette catégorie.",
+      toastNoNotes: "Aucun petit mot à exporter.",
+      toastStaffUnlocked: "Onglet Staff déverrouillé",
+      toastPassSaved: "Image Story PNG enregistrée !",
+      toastReactSent: "Réaction envoyée sur l'écran !"
+    },
+    nl: {
+      infoRule: "1 Vrouw + 1 Man",
+      deadlineLabel: "Tot 21:00",
+      countdownPrefix: "Einde in",
+      votingClosedPill: "Gesloten",
+      votingClosedMsg: "Stemming gesloten — kijk naar het grote scherm voor de onthulling.",
+      headerSubtitle: "Vote for your Hanbok Yeowang (여왕) & Hanbok Wang (왕) — Chukje ‘26 live at De Ark, Antwerp.",
+      syncLive: "LIVE",
+      syncDemo: "DEMO",
+      tabVote: "Stemmen",
+      tabResults: "Live",
+      tabAdmin: "Staff",
+      stepQueen: "Hanbok Yeowang",
+      stepKing: "Hanbok Wang",
+      stepDuo: "Royal Pass",
+      searchPlaceholder: "Zoek op nummer (#04) of naam…",
+      duoTitle: "CHUKJE ROYAL PICK",
+      duoSubtitle: "Stem opgeslagen. Onthulling op het podium om 21:00.",
+      duoQueenRole: "01 // HANBOK YEOWANG 여왕",
+      duoKingRole: "02 // HANBOK WANG 왕",
+      duoPickQueen: "Pick Yeowang 여왕",
+      duoPickKing: "Pick Wang 왕",
+      downloadPassBtn: "Download mijn Pass (PNG Story)",
+      browseAllBtn: "Bekijk alle deelnemers",
+      liveReactTitle: "Stuur een live reactie naar het grote scherm",
+      resultsQueenTitle: "Hanbok Yeowang // 여왕",
+      resultsKingTitle: "Hanbok Wang // 왕",
+      leaderTag: "LEADER",
+      voteBtn: "Stem [+]",
+      votedBtn: "Gestemd [✓]",
+      totalVotes: "Totaal stemmen:",
+      resultsPercentOnlyLabel: "RESULTATEN IN PERCENTAGE (%)",
+      slideshowBtn: "Diavoorstelling",
+      hideResults: "Spanning",
+      revealResults: "Tonen",
+      revealQueenBtn: "Reveal Yeowang (10s)",
+      revealKingBtn: "Reveal Wang (10s)",
+      soundOn: "Geluid ON",
+      soundOff: "Geluid OFF",
+      fullscreen: "Volledig scherm",
+      suspenseTitle: "Stemming bezig",
+      suspenseDesc: "Live onthulling van Koning & Koningin om 21:00.",
+      scanToVote: "Scan om te stemmen",
+      notesWallTitle: "Woordjes van het publiek",
+      notePlaceholder: "Een woordje voor deze deelnemer? (optioneel)",
+      closeReveal: "Sluiten",
+      winnerQueenBanner: "CHUKJE ‘26 // HANBOK YEOWANG 여왕",
+      winnerKingBanner: "CHUKJE ‘26 // HANBOK WANG 왕",
+      tieLabel: "EX-AEQUO // GELIJKSPEL",
+      staffAccess: "Staff Toegang",
+      enterPin: "Voer pincode in om de avond te beheren.",
+      pinPlaceholder: "PIN",
+      unlock: "Ontgrendelen",
+      lockBtn: "Lock",
+      liveControlsTitle: "Live Bediening",
+      closeVotesBtn: "Stemming sluiten",
+      reopenVotesBtn: "Heropenen",
+      suspenseOnBtn: "Resultaten: VERBORGEN (klik om te tonen)",
+      suspenseOffBtn: "Resultaten: ZICHTBAAR (klik om te verbergen)",
+      printQrBtn: "QR Poster (A4)",
+      exportCsvBtn: "Export CSV",
+      exportNotesBtn: "Export woordjes",
+      flashLabel: "Flashbericht (schermen & telefoons)",
+      flashPlaceholder: "Bv. Nog 10 min om te stemmen!",
+      flashSendBtn: "Verstuur",
+      flashClearBtn: "Wissen",
+      addContestant: "Deelnemer toevoegen",
+      categoryLabel: "Categorie",
+      numberLabel: "Nr.",
+      nameLabel: "Naam",
+      photoLabel: "Foto bij aankomst (auto-compressie)",
+      videoLabel: "Optionele videolink (.mp4)",
+      videoHint: "Optioneel: directe .mp4-link.",
+      saveContestant: "Live publiceren",
+      manageList: "Deelnemers",
+      backupVoteHint: "Knop [+1] = reservestem als iemands batterij leeg is.",
+      editTitle: "Deelnemer bewerken",
+      editPhotoLabel: "Nieuwe foto (optioneel)",
+      saveEditBtn: "Opslaan",
+      resetMyDevice: "Reset lokaal",
+      resetAllBtn: "Reset alles",
+      noContestantsAdmin: "Nog geen deelnemers.",
+      confirmVoteMsg: "Bevestig je stem? (Niet op uzelf stemmen)",
+      cancel: "Annuleren",
+      confirm: "Bevestigen",
+      noContestants: "Geen deelnemers gevonden.",
+      votesWord: "stemmen",
+      voteWord: "stem",
+      wrongPin: "Onjuiste pincode",
+      photoReady: (kb) => `OK // Foto geoptimaliseerd (~${kb} KB)`,
+      toastFirestoreErr: "Firestore-fout: controleer regels.",
+      toastVoteOkNext: (num) => `#${num} opgeslagen — volgende stap`,
+      toastVoteOkDone: (num) => `#${num} opgeslagen — jouw Pass`,
+      toastVoteErr: "Fout bij stemmen.",
+      toastNeedPhoto: "Kies eerst een foto.",
+      toastAdded: (num) => `#${num} live gepubliceerd`,
+      toastEdited: "Bijgewerkt (stemmen behouden)",
+      toastBackupVote: (num) => `+1 reservestem -> #${num}`,
+      toastAddErr: "Fout bij opslaan.",
+      confirmResetOne: "Stemmen terugzetten op 0?",
+      toastResetOne: "Stemmen op 0 gezet",
+      confirmDelete: "Deelnemer verwijderen?",
+      toastDeleted: "Deelnemer verwijderd",
+      confirmResetAll: "ALLE stemmen terugzetten op 0?",
+      toastResetAll: "Alle stemmen op 0 gezet",
+      toastLocalReset: "Lokale stemmen gereset",
+      toastNoWinner: "Nog geen stemmen.",
+      toastNoNotes: "Nog geen woordjes.",
+      toastStaffUnlocked: "Staff-tabblad zichtbaar",
+      toastPassSaved: "Story PNG opgeslagen!",
+      toastReactSent: "Reactie verstuurd!"
+    },
+    en: {
+      infoRule: "1 Queen + 1 King",
+      deadlineLabel: "Until 21:00",
+      countdownPrefix: "Ends in",
+      votingClosedPill: "Closed",
+      votingClosedMsg: "Voting is closed — watch the big screen for the reveal.",
+      headerSubtitle: "Vote for your Hanbok Yeowang (여왕) & Hanbok Wang (왕) — Chukje ‘26 live at De Ark, Antwerp.",
+      syncLive: "LIVE",
+      syncDemo: "DEMO",
+      tabVote: "Vote",
+      tabResults: "Live",
+      tabAdmin: "Staff",
+      stepQueen: "Hanbok Yeowang",
+      stepKing: "Hanbok Wang",
+      stepDuo: "Royal Pass",
+      searchPlaceholder: "Filter by number (#04) or name…",
+      duoTitle: "CHUKJE ROYAL PICK",
+      duoSubtitle: "Vote saved. Live stage reveal at 21:00.",
+      duoQueenRole: "01 // HANBOK YEOWANG 여왕",
+      duoKingRole: "02 // HANBOK WANG 왕",
+      duoPickQueen: "Pick Yeowang 여왕",
+      duoPickKing: "Pick Wang 왕",
+      downloadPassBtn: "Download Pass (PNG Story)",
+      browseAllBtn: "Browse all contestants",
+      liveReactTitle: "Send live reaction to big screen",
+      resultsQueenTitle: "Hanbok Yeowang // 여왕",
+      resultsKingTitle: "Hanbok Wang // 왕",
+      leaderTag: "LEADER",
+      voteBtn: "Vote [+]",
+      votedBtn: "Picked [✓]",
+      totalVotes: "Total votes:",
+      resultsPercentOnlyLabel: "RESULTS IN PERCENTAGE (%)",
+      slideshowBtn: "Slideshow",
+      hideResults: "Suspense",
+      revealResults: "Reveal",
+      revealQueenBtn: "Reveal Yeowang (10s)",
+      revealKingBtn: "Reveal Wang (10s)",
+      soundOn: "Sound ON",
+      soundOff: "Sound OFF",
+      fullscreen: "Fullscreen",
+      suspenseTitle: "Voting in Progress",
+      suspenseDesc: "Live King & Queen reveal at 21:00.",
+      scanToVote: "Scan to vote",
+      notesWallTitle: "Guest Notes",
+      notePlaceholder: "Short note for this contestant? (optional)",
+      closeReveal: "Close",
+      winnerQueenBanner: "CHUKJE ‘26 // HANBOK YEOWANG 여왕",
+      winnerKingBanner: "CHUKJE ‘26 // HANBOK WANG 왕",
+      tieLabel: "TIE // CO-WINNERS",
+      staffAccess: "Staff Access",
+      enterPin: "PIN required to manage the event.",
+      pinPlaceholder: "PIN",
+      unlock: "Unlock",
+      lockBtn: "Lock",
+      liveControlsTitle: "Live Controls",
+      closeVotesBtn: "Close Voting",
+      reopenVotesBtn: "Reopen Voting",
+      suspenseOnBtn: "Results: HIDDEN (click to publish)",
+      suspenseOffBtn: "Results: VISIBLE (click to hide)",
+      printQrBtn: "QR Poster (A4)",
+      exportCsvBtn: "Export CSV",
+      exportNotesBtn: "Export notes (.txt)",
+      flashLabel: "Flash Announcement (screens & phones)",
+      flashPlaceholder: "E.g. 10 minutes left to vote!",
+      flashSendBtn: "Broadcast",
+      flashClearBtn: "Clear",
+      addContestant: "Add Contestant",
+      categoryLabel: "Category",
+      numberLabel: "No.",
+      nameLabel: "Full Name",
+      photoLabel: "Arrival photo (auto-compressed)",
+      videoLabel: "Optional short video (.mp4)",
+      videoHint: "Optional: direct .mp4 URL for looping preview.",
+      saveContestant: "Publish Live",
+      manageList: "Contestants",
+      backupVoteHint: "Button [+1] = backup vote if a guest's phone died.",
+      editTitle: "Edit Contestant",
+      editPhotoLabel: "New photo (optional)",
+      saveEditBtn: "Save",
+      resetMyDevice: "Reset local",
+      resetAllBtn: "Reset all",
+      noContestantsAdmin: "No contestants yet.",
+      confirmVoteMsg: "Confirm your vote? (Self-voting is not allowed)",
+      cancel: "Cancel",
+      confirm: "Confirm",
+      noContestants: "No contestants found.",
+      votesWord: "votes",
+      voteWord: "vote",
+      wrongPin: "Incorrect PIN",
+      photoReady: (kb) => `OK // Optimized photo (~${kb} KB)`,
+      toastFirestoreErr: "Firestore error: check rules.",
+      toastVoteOkNext: (num) => `#${num} saved — next step`,
+      toastVoteOkDone: (num) => `#${num} saved — here is your Pass`,
+      toastVoteErr: "Error submitting vote.",
+      toastNeedPhoto: "Add a photo first.",
+      toastAdded: (num) => `#${num} published live`,
+      toastEdited: "Updated (votes preserved)",
+      toastBackupVote: (num) => `+1 backup vote -> #${num}`,
+      toastAddErr: "Error saving.",
+      confirmResetOne: "Reset this contestant's votes to 0?",
+      toastResetOne: "Votes reset to 0",
+      confirmDelete: "Permanently delete this contestant?",
+      toastDeleted: "Contestant deleted",
+      confirmResetAll: "Reset ALL votes to 0?",
+      toastResetAll: "All votes reset to 0",
+      toastLocalReset: "Local votes reset",
+      toastNoWinner: "No votes in this category.",
+      toastNoNotes: "No guest notes to export.",
+      toastStaffUnlocked: "Staff tab unlocked",
+      toastPassSaved: "Story PNG saved!",
+      toastReactSent: "Reaction sent to screen!"
+    }
+  };
+
+  function detectInitialLanguage() {
+    const urlLang = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
+    if (["fr", "nl", "en"].includes(urlLang)) return urlLang;
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (["fr", "nl", "en"].includes(saved)) return saved;
+    const b = (navigator.language || navigator.userLanguage || "fr").slice(0, 2).toLowerCase();
+    return b === "nl" ? "nl" : b === "en" ? "en" : "fr";
+  }
+
+  let shuffleSeed = parseInt(sessionStorage.getItem("kab_shuffle_seed") || "0", 10);
+  if (!shuffleSeed) {
+    shuffleSeed = Math.floor(Math.random() * 1000000) + 1;
+    sessionStorage.setItem("kab_shuffle_seed", String(shuffleSeed));
+  }
+  function hashScore(id) {
+    let h = shuffleSeed;
+    for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 2654435761);
+    return (h >>> 0);
+  }
+
+  let currentLang = detectInitialLanguage();
+  let activeStep = "queen";
+  let searchQuery = "";
+  let contestants = [];
+  let isDataLoaded = false;
+  let guestNotes = [];
+  let isVotingClosed = false;
+  let flashMessage = "";
+  let isSuspenseHidden = true;
+  let isFinalRevealed = false;
+  let isSoundEnabled = false;
+  let pendingVoteContestant = null;
+  let compressedPhotoBase64 = null;
+  let editPhotoBase64 = null;
+  let lastPhotoKb = null;
+  let storyList = [];
+  let storyIndex = 0;
+  let slideshowTimer = null;
+  let slideshowIdx = 0;
+  let lastReactionTs = Date.now();
+  let db = null;
+  const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "VOTRE_API_KEY";
+  const demoChannel = new BroadcastChannel("kab_gala_demo_sync_v11");
+
+  function getVoteKey(cat) { return cat === "king" ? VOTE_KEY_KING : VOTE_KEY_QUEEN; }
+
+  // =========================================================================
+  // WEB AUDIO CLUB SYNTH (10s Countdown Accelerating Rhythm + Fanfare)
+  // =========================================================================
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function playCountdownBeep(countNum) {
+    if (!isSoundEnabled) return;
+    try {
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const isUrgent = countNum <= 3;
+      osc.type = isUrgent ? "sawtooth" : "square";
+      osc.frequency.setValueAtTime(isUrgent ? 660 + (4 - countNum) * 90 : 380, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(isUrgent ? 0.15 : 0.09, ctx.currentTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isUrgent ? 0.28 : 0.16));
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.32);
+    } catch {}
+  }
+  function playWinnerFanfare() {
+    if (!isSoundEnabled) return;
+    try {
+      const ctx = getAudioCtx();
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const start = ctx.currentTime + idx * 0.09;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.85);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(start); osc.stop(start + 0.9);
+      });
+    } catch {}
+  }
+
+  // =========================================================================
+  // LIVE FLOATING CROWD REACTIONS
+  // =========================================================================
+  function spawnFloatingReaction(type) {
+    const stage = document.getElementById("reactionsStage");
+    const el = document.createElement("div");
+    const labels = { fire: "HYPE", clap: "BRAVO", crown: "ROYAL" };
+    const icons = { fire: "#i-flame", clap: "#i-zap", crown: "#i-crown" };
+    el.className = `float-react r-${type}`;
+    el.style.left = `${10 + Math.random() * 76}%`;
+    el.innerHTML = `<svg class="ico ico-sm"><use href="${icons[type] || "#i-zap"}"/></svg> ${labels[type] || "LIVE"}`;
+    stage.appendChild(el);
+    setTimeout(() => el.remove(), 3300);
+  }
+
+  let lastReactSentAt = 0;
+  async function sendCrowdReaction(type) {
+    const now = Date.now();
+    if (now - lastReactSentAt < 650) return; // gentle anti-spam
+    lastReactSentAt = now;
+    spawnFloatingReaction(type);
+    if (isFirebaseConfigured) {
+      try { await addDoc(collection(db, REACTIONS_COLLECTION), { type, createdAt: now }); } catch {}
+    } else {
+      demoChannel.postMessage({ kind: "reaction", type });
+    }
+    showToast(I18N[currentLang].toastReactSent);
+  }
+
+  function launchConfetti(count = 100) {
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ["#d4ff00", "#ff2a4b", "#2962ff", "#f4f4f0"];
+    const pieces = Array.from({ length: count }, () => ({
+      x: canvas.width / 2 + (Math.random() - 0.5) * 240,
+      y: canvas.height * 0.45,
+      vx: (Math.random() - 0.5) * 16,
+      vy: Math.random() * -15 - 4,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      vrot: (Math.random() - 0.5) * 14,
+      life: 1
+    }));
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      for (const p of pieces) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vrot; p.life -= 0.013;
+        if (p.life > 0) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(p.life, 0);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.55);
+          ctx.restore();
+        }
+      }
+      if (alive) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  let displayedTotalVotes = 0;
+  function animateTotalVotes(target) {
+    const el = document.getElementById("totalVotesCount");
+    const start = displayedTotalVotes;
+    if (start === target) { el.textContent = target; return; }
+    const startTime = performance.now();
+    function tick(now) {
+      const p = Math.min((now - startTime) / 420, 1);
+      el.textContent = Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+      else displayedTotalVotes = target;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function updateCountdown() {
+    const pill = document.getElementById("countdownPill");
+    const txt = document.getElementById("countdownText");
+    const t = I18N[currentLang];
+    if (isVotingClosed) {
+      pill.classList.remove("timer"); pill.classList.add("closed");
+      txt.textContent = t.votingClosedPill; return;
+    }
+    pill.classList.remove("closed"); pill.classList.add("timer");
+    const diff = new Date(DEADLINE_ISO).getTime() - Date.now();
+    if (diff > 0 && diff < 86400000) {
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      txt.textContent = `${t.countdownPrefix} ${h}:${m}:${s}`;
+    } else {
+      txt.textContent = t.deadlineLabel;
+    }
+  }
+  setInterval(updateCountdown, 1000);
+
+  function updateProjectorQr() {
+    const baseUrl = window.location.origin + window.location.pathname;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(baseUrl)}`;
+    document.getElementById("projectorQrImg").src = qrUrl;
+    document.getElementById("slideshowQrImg").src = qrUrl;
+  }
+
+  function updateSyncBadge() {
+    const dot = document.getElementById("syncDot");
+    const txt = document.getElementById("syncText");
+    const t = I18N[currentLang];
+    if (isFirebaseConfigured) { dot.classList.add("live"); txt.textContent = t.syncLive; }
+    else { dot.classList.remove("live"); txt.textContent = t.syncDemo; }
+  }
+
+  function renderSkeletons() {
+    document.getElementById("voteGrid").innerHTML = Array.from({ length: 4 }).map(() => `
+      <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-bar"></div></div>`).join("");
+  }
+
+  function initBackend() {
+    updateSyncBadge();
+    updateProjectorQr();
+    renderSkeletons();
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      onSnapshot(query(collection(db, COLLECTION_NAME), orderBy("number", "asc")), (snap) => {
+        contestants = snap.docs.map(d => ({ category: "queen", id: d.id, ...d.data() }));
+        isDataLoaded = true;
+        renderAll();
+      }, (err) => { console.error(err); showToast(I18N[currentLang].toastFirestoreErr); });
+
+      onSnapshot(query(collection(db, NOTES_COLLECTION), orderBy("createdAt", "desc")), (snap) => {
+        guestNotes = snap.docs.map(d => d.data());
+        renderNotesWall();
+      });
+
+      onSnapshot(doc(db, SETTINGS_COLLECTION, "voting"), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          isVotingClosed = Boolean(data.closed);
+          flashMessage = data.flash || "";
+          isSuspenseHidden = data.suspense !== undefined ? Boolean(data.suspense) : true;
+        }
+        applyGlobalSettingsUI();
+        renderVoteStep();
+      });
+
+      onSnapshot(query(collection(db, REACTIONS_COLLECTION), orderBy("createdAt", "desc"), limit(5)), (snap) => {
+        snap.docChanges().forEach(change => {
+          if (change.type === "added") {
+            const data = change.doc.data();
+            if (data.createdAt && data.createdAt > lastReactionTs) {
+              lastReactionTs = data.createdAt;
+              spawnFloatingReaction(data.type || "clap");
+            }
+          }
+        });
+      });
+    } else {
+      setTimeout(() => {
+        loadDemoData();
+        demoChannel.onmessage = (e) => {
+          if (e.data && e.data.kind === "reaction") spawnFloatingReaction(e.data.type);
+          else loadDemoData();
+        };
+      }, 240);
+    }
+  }
+
+  function loadDemoData() {
+    const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+    if (raw) { contestants = JSON.parse(raw); }
+    else {
+      contestants = [
+        { id: "q-1", category: "queen", number: "01", name: "Soo-jin Park", votes: 24, photo: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=75", videoUrl: "" },
+        { id: "q-2", category: "queen", number: "02", name: "Hana De Vries", votes: 31, photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=75", videoUrl: "" },
+        { id: "k-1", category: "king", number: "01", name: "Ji-hoon Lee", votes: 27, photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75", videoUrl: "" },
+        { id: "k-2", category: "king", number: "02", name: "Lucas Peeters", votes: 19, photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75", videoUrl: "" }
+      ];
+      localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(contestants));
+    }
+    guestNotes = JSON.parse(localStorage.getItem(DEMO_NOTES_KEY) || "[]");
+    const settings = JSON.parse(localStorage.getItem(DEMO_SETTINGS_KEY) || '{"closed":false,"suspense":true,"revealed":false,"flash":""}');
+    isVotingClosed = Boolean(settings.closed);
+    flashMessage = settings.flash || "";
+    isFinalRevealed = Boolean(settings.revealed);
+    isSuspenseHidden = !isFinalRevealed;
+    isDataLoaded = true;
+    renderAll();
+  }
+
+  function saveDemoData() {
+    localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(contestants));
+    localStorage.setItem(DEMO_NOTES_KEY, JSON.stringify(guestNotes));
+    localStorage.setItem(DEMO_SETTINGS_KEY, JSON.stringify({ closed: isVotingClosed, suspense: isSuspenseHidden, revealed: isFinalRevealed, flash: flashMessage }));
+    demoChannel.postMessage("update");
+    renderAll();
+  }
+
+  function compressImage(file, maxWidth = 650, quality = 0.74) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject; img.src = e.target.result;
+      };
+      reader.onerror = reject; reader.readAsDataURL(file);
+    });
+  }
+
+  function suggestNextNumber() {
+    const input = document.getElementById("cNumber");
+    const cat = document.getElementById("cCategory")?.value || "queen";
+    if (!input || document.activeElement === input) return;
+    const nums = contestants.filter(c => (c.category || "queen") === cat).map(c => parseInt(c.number, 10)).filter(n => !isNaN(n));
+    const next = nums.length ? Math.max(...nums) + 1 : 1;
+    input.value = String(next).padStart(2, "0");
+  }
+
+  function setStep(step) {
+    activeStep = step;
+    document.querySelectorAll(".step-btn").forEach(b => b.classList.toggle("active", b.dataset.step === step));
+    renderVoteStep();
+  }
+
+  function renderAll() {
+    applyGlobalSettingsUI();
+    renderStepperChecks();
+    if (isDataLoaded) renderVoteStep();
+    renderDualResults();
+    renderNotesWall();
+    renderAdminList();
+    suggestNextNumber();
+    updateCountdown();
+  }
+
+  function isStaffSession() {
+    return sessionStorage.getItem("kab_admin_ok") === "1" || new URLSearchParams(window.location.search).get("tab") === "results";
+  }
+
+  function applyGlobalSettingsUI() {
+    const t = I18N[currentLang];
+    document.getElementById("votingClosedBanner").style.display = isVotingClosed ? "flex" : "none";
+    const fb = document.getElementById("flashBanner");
+    const fbt = document.getElementById("flashBannerText");
+    if (fb && fbt) { fb.style.display = flashMessage.trim() ? "flex" : "none"; fbt.textContent = flashMessage.trim(); }
+    document.getElementById("resultsWrapper").classList.toggle("is-hidden", isSuspenseHidden);
+
+    // Hide the Live/Results tab from the public dock until Staff publishes results!
+    const canSeeResultsTab = !isSuspenseHidden || isStaffSession();
+    const resTabBtn = document.getElementById("resultsTabBtn");
+    if (resTabBtn) resTabBtn.classList.toggle("results-hidden", !canSeeResultsTab);
+
+    // If public is somehow on the results view while hidden, keep scores stripped
+    renderDualResults();
+
+    const lockBtn = document.getElementById("toggleVotingLockBtn");
+    if (lockBtn) lockBtn.innerHTML = isVotingClosed ? `<svg class="ico ico-sm"><use href="#i-unlock"/></svg> ${t.reopenVotesBtn}` : `<svg class="ico ico-sm"><use href="#i-lock"/></svg> ${t.closeVotesBtn}`;
+
+    const suspAdminBtn = document.getElementById("toggleGlobalSuspenseBtn");
+    if (suspAdminBtn) suspAdminBtn.innerHTML = isSuspenseHidden ? `<svg class="ico ico-sm"><use href="#i-eye-off"/></svg> ${t.suspenseOnBtn}` : `<svg class="ico ico-sm"><use href="#i-eye"/></svg> ${t.suspenseOffBtn}`;
+
+    const suspProjBtn = document.getElementById("toggleSuspenseBtn");
+    if (suspProjBtn) suspProjBtn.innerHTML = isSuspenseHidden ? `<svg class="ico ico-sm"><use href="#i-eye"/></svg> ${t.revealResults}` : `<svg class="ico ico-sm"><use href="#i-eye-off"/></svg> ${t.hideResults}`;
+
+    const soundBtn = document.getElementById("soundToggleBtn");
+    if (soundBtn) {
+      soundBtn.classList.toggle("active-sound", isSoundEnabled);
+      soundBtn.innerHTML = isSoundEnabled ? `<svg class="ico ico-sm"><use href="#i-volume"/></svg> ${t.soundOn}` : `<svg class="ico ico-sm"><use href="#i-volume-x"/></svg> ${t.soundOff}`;
+    }
+  }
+
+  function renderStepperChecks() {
+    const hasQ = Boolean(localStorage.getItem(VOTE_KEY_QUEEN));
+    const hasK = Boolean(localStorage.getItem(VOTE_KEY_KING));
+    document.getElementById("stepBtnQueen").classList.toggle("done", hasQ);
+    document.getElementById("stepBtnKing").classList.toggle("done", hasK);
+    document.getElementById("stepBtnDuo").classList.toggle("done", hasQ && hasK);
+  }
+
+  function getFilteredCategoryList(category) {
+    const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
+    return contestants
+      .filter(c => (c.category || "queen") === category)
+      .filter(c => !q || c.number.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))
+      .sort((a, b) => hashScore(a.id) - hashScore(b.id));
+  }
+
+  function renderVoteStep() {
+    const grid = document.getElementById("voteGrid");
+    const searchWrap = document.getElementById("searchWrap");
+    const duoView = document.getElementById("royalDuoView");
+
+    if (activeStep === "duo") {
+      searchWrap.style.display = "none";
+      grid.style.display = "none";
+      duoView.style.display = "block";
+      renderRoyalDuoCard();
+      return;
+    }
+
+    searchWrap.style.display = "block";
+    grid.style.display = "grid";
+    duoView.style.display = "none";
+
+    const t = I18N[currentLang];
+    const votedId = localStorage.getItem(getVoteKey(activeStep));
+    const filtered = getFilteredCategoryList(activeStep);
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">${t.noContestants}</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((c, idx) => {
+      const isMyChoice = votedId === c.id;
+      const isDisabled = Boolean(votedId) || isVotingClosed;
+      const hasVideo = Boolean(c.videoUrl && c.videoUrl.trim());
+      const mediaHtml = hasVideo
+        ? `<video src="${escapeHtml(c.videoUrl)}" poster="${c.photo}" autoplay loop muted playsinline></video>`
+        : `<img src="${c.photo}" alt="${escapeHtml(c.name)}" loading="lazy" />`;
+
+      return `
+        <article class="photocard ${isMyChoice ? "is-picked" : ""}">
+          <div class="media-box" data-story-idx="${idx}">
+            ${mediaHtml}
+            <div class="media-scrim"></div>
+            <span class="num-pill">NO.${escapeHtml(c.number)}</span>
+            <span class="expand-pill"><svg class="ico ico-sm"><use href="#i-expand"/></svg></span>
+            <div class="name-overlay"><div class="c-name">${escapeHtml(c.name)}</div></div>
+          </div>
+          <div class="card-foot">
+            <button class="btn-primary ${isMyChoice ? "picked" : ""}" data-vote-id="${c.id}" ${isDisabled ? "disabled" : ""}>
+              ${isMyChoice ? t.votedBtn : t.voteBtn}
+            </button>
+          </div>
+        </article>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-vote-id]").forEach(btn => btn.addEventListener("click", () => {
+      const c = contestants.find(item => item.id === btn.dataset.voteId);
+      if (c && !isVotingClosed) openVoteModal(c);
+    }));
+    grid.querySelectorAll("[data-story-idx]").forEach(el => el.addEventListener("click", () => {
+      openStoryViewer(filtered, parseInt(el.dataset.storyIdx, 10));
+    }));
+  }
+
+  function renderRoyalDuoCard() {
+    const t = I18N[currentLang];
+    const queen = contestants.find(c => c.id === localStorage.getItem(VOTE_KEY_QUEEN));
+    const king = contestants.find(c => c.id === localStorage.getItem(VOTE_KEY_KING));
+
+    const buildSlot = (c, roleLabel, slotClass, emptyLabel, targetStep) => {
+      if (c) {
+        return `
+          <div class="duo-slot ${slotClass}">
+            <img class="duo-photo" src="${c.photo}" alt="${escapeHtml(c.name)}" />
+            <div class="duo-role">${roleLabel}</div>
+            <div class="duo-name">#${escapeHtml(c.number)} ${escapeHtml(c.name)}</div>
+          </div>`;
+      }
+      return `
+        <div class="duo-slot ${slotClass}">
+          <div class="duo-empty" data-goto="${targetStep}">
+            <svg class="ico ico-lg"><use href="#i-plus"/></svg>
+            <span>${emptyLabel}</span>
+          </div>
+          <div class="duo-role">${roleLabel}</div>
+          <div class="duo-name" style="color:var(--ink-3);">—</div>
+        </div>`;
+    };
+
+    const duoGrid = document.getElementById("duoGrid");
+    duoGrid.innerHTML =
+      buildSlot(queen, t.duoQueenRole, "queen-slot", t.duoPickQueen, "queen") +
+      buildSlot(king, t.duoKingRole, "king-slot", t.duoPickKing, "king");
+    duoGrid.querySelectorAll("[data-goto]").forEach(el => el.addEventListener("click", () => setStep(el.dataset.goto)));
+  }
+
+  // =========================================================================
+  // DIRECT PNG EXPORT OF "MY ROYAL PICK" PASS (1080 x 1920 INSTAGRAM STORY)
+  // =========================================================================
+  function loadImageSafe(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function drawCoverImage(ctx, img, x, y, w, h) {
+    if (!img) return;
+    const scale = Math.max(w / img.width, h / img.height);
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    ctx.restore();
+  }
+
+  async function downloadPassAsPng() {
+    const queen = contestants.find(c => c.id === localStorage.getItem(VOTE_KEY_QUEEN));
+    const king = contestants.find(c => c.id === localStorage.getItem(VOTE_KEY_KING));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1920;
+    const ctx = canvas.getContext("2d");
+
+    // Background & grid
+    ctx.fillStyle = "#050505";
+    ctx.fillRect(0, 0, 1080, 1920);
+    ctx.strokeStyle = "rgba(255,255,255,0.04)";
+    ctx.lineWidth = 2;
+    for (let x = 0; x < 1080; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
+    for (let y = 0; y < 1920; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+
+    // Top volt tape
+    ctx.fillStyle = "#d4ff00";
+    ctx.fillRect(0, 0, 1080, 56);
+    ctx.fillStyle = "#050505";
+    ctx.font = "700 22px monospace";
+    ctx.fillText("KAB HANBOK CONTEST ‘26   •   KOREAN ADOPTEES IN BELGIUM   •   12.12.2026", 48, 36);
+
+    // Outer Pass Card
+    ctx.fillStyle = "#0c0c0e";
+    ctx.fillRect(72, 160, 936, 1560);
+    ctx.strokeStyle = "#f4f4f0";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(72, 160, 936, 1560);
+
+    // Offset Volt Shadow
+    ctx.fillStyle = "#d4ff00";
+    ctx.fillRect(1008, 178, 18, 1560);
+    ctx.fillRect(90, 1720, 936, 18);
+
+    // Header text
+    ctx.fillStyle = "#9a9aa6";
+    ctx.font = "700 24px monospace";
+    ctx.fillText("KAB // ANTWERP ‘26", 120, 236);
+    ctx.fillText("OFFICIAL VOTE PASS", 690, 236);
+
+    ctx.fillStyle = "#f4f4f0";
+    ctx.font = "800 76px sans-serif";
+    ctx.fillText("MY ROYAL PICK", 120, 345);
+    ctx.fillStyle = "#d4ff00";
+    ctx.font = "700 28px monospace";
+    ctx.fillText("HANBOK CONTEST // 한복 콘테스트", 120, 396);
+
+    // Two slots
+    const qImg = queen ? await loadImageSafe(queen.photo) : null;
+    const kImg = king ? await loadImageSafe(king.photo) : null;
+
+    // Queen slot
+    ctx.fillStyle = "#141418";
+    ctx.fillRect(120, 460, 405, 860);
+    ctx.fillStyle = "#ff2a4b";
+    ctx.fillRect(120, 460, 405, 10);
+    if (qImg) drawCoverImage(ctx, qImg, 138, 488, 369, 640);
+    ctx.fillStyle = "#ff2a4b";
+    ctx.font = "700 24px monospace";
+    ctx.fillText("01 // HANBOK YEOWANG 여왕", 138, 1185);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 36px sans-serif";
+    ctx.fillText(queen ? `#${queen.number} ${queen.name.toUpperCase()}`.slice(0, 18) : "—", 138, 1245);
+
+    // King slot
+    ctx.fillStyle = "#141418";
+    ctx.fillRect(555, 460, 405, 860);
+    ctx.fillStyle = "#2962ff";
+    ctx.fillRect(555, 460, 405, 10);
+    if (kImg) drawCoverImage(ctx, kImg, 573, 488, 369, 640);
+    ctx.fillStyle = "#7aa7ff";
+    ctx.font = "700 24px monospace";
+    ctx.fillText("02 // HANBOK WANG 왕", 573, 1185);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 36px sans-serif";
+    ctx.fillText(king ? `#${king.number} ${king.name.toUpperCase()}`.slice(0, 18) : "—", 573, 1245);
+
+    // Footer barcode & GPS
+    ctx.fillStyle = "#9a9aa6";
+    ctx.font = "600 24px monospace";
+    ctx.fillText("DE ARK // ANTWERP", 120, 1460);
+    ctx.fillText("51.2194°N 4.4025°E", 120, 1500);
+    ctx.fillText("12.12.2026 // 21:00 CET", 120, 1540);
+
+    // Draw crisp barcode
+    let bx = 660;
+    const widths = [6, 4, 10, 4, 6, 12, 4, 8, 4, 10, 6, 4, 12, 6, 8, 4, 6, 10, 4, 8];
+    widths.forEach((w, i) => {
+      if (i % 2 === 0) { ctx.fillStyle = "#f4f4f0"; ctx.fillRect(bx, 1440, w, 105); }
+      bx += w + 4;
+    });
+
+    ctx.fillStyle = "#d4ff00";
+    ctx.font = "700 24px monospace";
+    ctx.fillText("IG: @korean_adoptees_in_belgium  •  FB: KoreanAdopteesinBelgium", 120, 1650);
+
+    try {
+      const link = document.createElement("a");
+      link.download = "KAB_Gala_2026_My_Royal_Pick.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast(I18N[currentLang].toastPassSaved);
+    } catch {
+      showToast("Capturez cet écran pour partager en Story !");
+    }
+  }
+
+  // =========================================================================
+  // DINNER LIVE SLIDESHOW ON PROJECTOR (No Scores + Corner QR)
+  // =========================================================================
+  function openSlideshow() {
+    if (!contestants.length) { showToast(I18N[currentLang].noContestants); return; }
+    slideshowIdx = 0;
+    document.getElementById("slideshowStage").classList.add("open");
+    renderSlideshowSlide();
+    clearInterval(slideshowTimer);
+    slideshowTimer = setInterval(() => {
+      slideshowIdx = (slideshowIdx + 1) % contestants.length;
+      renderSlideshowSlide();
+    }, 5500);
+  }
+
+  function closeSlideshow() {
+    clearInterval(slideshowTimer);
+    document.getElementById("slideshowStage").classList.remove("open");
+  }
+
+  function renderSlideshowSlide() {
+    if (!contestants.length) return;
+    const t = I18N[currentLang];
+    const c = contestants[slideshowIdx % contestants.length];
+    const catLabel = (c.category || "queen") === "king" ? "02 // HANBOK WANG 왕" : "01 // HANBOK YEOWANG 여왕";
+    document.getElementById("slideCounter").textContent = `${String((slideshowIdx % contestants.length) + 1).padStart(2, "0")} / ${String(contestants.length).padStart(2, "0")}`;
+    document.getElementById("slideContent").innerHTML = `
+      <img src="${c.photo}" alt="${escapeHtml(c.name)}" />
+      <div>
+        <div class="slide-meta-num">HANBOK CONTEST // NO.${escapeHtml(c.number)} // ${catLabel}</div>
+        <div class="slide-meta-name">${escapeHtml(c.name)}</div>
+        <div style="font-size:0.95rem; color:var(--ink-2); text-transform:uppercase;">${t.headerSubtitle}</div>
+      </div>`;
+  }
+
+  // Fullscreen Stories Swipe Viewer
+  function openStoryViewer(list, index) {
+    storyList = list; storyIndex = index;
+    renderStorySlide();
+    document.getElementById("storyModal").classList.add("open");
+  }
+  function closeStoryViewer() {
+    document.getElementById("storyModal").classList.remove("open");
+    document.getElementById("storyMediaSlot").innerHTML = "";
+  }
+  function renderStorySlide() {
+    if (!storyList.length) return;
+    const c = storyList[storyIndex];
+    const t = I18N[currentLang];
+    const votedId = localStorage.getItem(getVoteKey(c.category || "queen"));
+    const isMyChoice = votedId === c.id;
+    const isDisabled = Boolean(votedId) || isVotingClosed;
+
+    document.getElementById("storyCounter").textContent = `${String(storyIndex + 1).padStart(2, "0")} / ${String(storyList.length).padStart(2, "0")}`;
+    document.getElementById("storyNum").textContent = `NO.${c.number}`;
+    document.getElementById("storyName").textContent = c.name;
+
+    const slot = document.getElementById("storyMediaSlot");
+    const hasVideo = Boolean(c.videoUrl && c.videoUrl.trim());
+    slot.innerHTML = hasVideo
+      ? `<video src="${escapeHtml(c.videoUrl)}" poster="${c.photo}" controls autoplay loop playsinline></video>`
+      : `<img src="${c.photo}" alt="${escapeHtml(c.name)}" />`;
+
+    const vBtn = document.getElementById("storyVoteBtn");
+    vBtn.disabled = isDisabled;
+    vBtn.className = `btn-primary ${isMyChoice ? "picked" : ""}`;
+    vBtn.textContent = isMyChoice ? t.votedBtn : t.voteBtn;
+    vBtn.onclick = () => { if (!isDisabled) { closeStoryViewer(); openVoteModal(c); } };
+  }
+  function nextStory() { if (storyList.length) { storyIndex = (storyIndex + 1) % storyList.length; renderStorySlide(); } }
+  function prevStory() { if (storyList.length) { storyIndex = (storyIndex - 1 + storyList.length) % storyList.length; renderStorySlide(); } }
+
+  let touchStartX = 0;
+  const storyWrap = document.getElementById("storyMediaWrap");
+  storyWrap.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  storyWrap.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (dx < -45) nextStory();
+    else if (dx > 45) prevStory();
+  }, { passive: true });
+
+  // Results
+  function renderCategoryLeaderboard(category, spotlightId, listId, totalLabelId) {
+    const spotlightEl = document.getElementById(spotlightId);
+    const listEl = document.getElementById(listId);
+    const totalLabel = document.getElementById(totalLabelId);
+    const t = I18N[currentLang];
+    const fillClass = category === "king" ? "fill-k" : "fill-q";
+
+    const list = contestants
+      .filter(c => (c.category || "queen") === category)
+      .sort((a, b) => ((b.votes || 0) !== (a.votes || 0) ? (b.votes || 0) - (a.votes || 0) : a.number.localeCompare(b.number, undefined, { numeric: true })));
+
+    const catTotal = list.reduce((sum, c) => sum + (c.votes || 0), 0);
+    totalLabel.textContent = "%";
+
+    if (!list.length) {
+      spotlightEl.innerHTML = "";
+      listEl.innerHTML = `<div class="empty" style="padding: 24px 16px;">${t.noContestants}</div>`;
+      return;
+    }
+
+    const leader = list[0];
+    if (leader && (leader.votes || 0) > 0) {
+      const topScore = leader.votes;
+      const tiedLeaders = list.filter(c => (c.votes || 0) === topScore);
+      const pct = ((topScore / catTotal) * 100).toFixed(1);
+      spotlightEl.innerHTML = `
+        <div class="leader-hero">
+          <img src="${leader.photo}" alt="${escapeHtml(leader.name)}" />
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.68rem; letter-spacing:0.14em; color:var(--volt); font-weight:700;">
+              ${tiedLeaders.length > 1 ? t.tieLabel : `${t.leaderTag} // NO.${escapeHtml(leader.number)}`}
+            </div>
+            <div style="font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:800; text-transform:uppercase; margin:2px 0;">
+              ${tiedLeaders.map(x => escapeHtml(x.name)).join(" & ")}
+            </div>
+            <div style="font-family:'Syne',sans-serif; font-size:1.15rem; color:var(--volt); font-weight:800;">
+              ${pct}%
+            </div>
+          </div>
+        </div>`;
+    } else {
+      spotlightEl.innerHTML = "";
+    }
+
+    const maxVotes = Math.max(...list.map(c => c.votes || 0), 1);
+    listEl.innerHTML = list.map((c, idx) => {
+      const votes = c.votes || 0;
+      const pct = catTotal > 0 ? ((votes / catTotal) * 100).toFixed(1) : "0.0";
+      const barWidth = catTotal > 0 ? (votes / maxVotes) * 100 : 0;
+      return `
+        <div class="lb-row">
+          <div class="lb-rank">${String(idx + 1).padStart(2, "0")}</div>
+          <img class="lb-thumb" src="${c.photo}" alt="${escapeHtml(c.name)}" />
+          <div class="lb-info">
+            <div class="lb-title">
+              <span class="lb-num">#${escapeHtml(c.number)}</span>
+              <span class="lb-name">${escapeHtml(c.name)}</span>
+            </div>
+            <div class="track"><div class="fill ${fillClass}" style="width:${barWidth}%"></div></div>
+          </div>
+          <div class="lb-stats">
+            <div class="lb-pct">${pct}%</div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function renderDualResults() {
+    const total = contestants.reduce((sum, c) => sum + (c.votes || 0), 0);
+    if (isSuspenseHidden || !isFinalRevealed) {
+      const tv = document.getElementById("totalVotesCount"); if (tv) tv.textContent = "—";
+      document.getElementById("queenSpotlight").innerHTML = "";
+      document.getElementById("queenLeaderboard").innerHTML = "";
+      document.getElementById("kingSpotlight").innerHTML = "";
+      document.getElementById("kingLeaderboard").innerHTML = "";
+      return;
+    }
+    animateTotalVotes(total);
+    renderCategoryLeaderboard("queen", "queenSpotlight", "queenLeaderboard", "queenTotalLabel");
+    renderCategoryLeaderboard("king", "kingSpotlight", "kingLeaderboard", "kingTotalLabel");
+  }
+
+  function renderNotesWall() {
+    const wall = document.getElementById("notesWall");
+    const grid = document.getElementById("notesGrid");
+    if (!guestNotes.length) { wall.style.display = "none"; return; }
+    wall.style.display = "block";
+    grid.innerHTML = guestNotes.slice(0, 20).map(n => `
+      <div class="note-pill">
+        <strong>#${escapeHtml(n.contestantNumber)} ${escapeHtml(n.contestantName)}</strong>
+        “${escapeHtml(n.text)}”
+      </div>`).join("");
+  }
+
+  function renderAdminList() {
+    const container = document.getElementById("adminContestantsList");
+    const t = I18N[currentLang];
+    if (!contestants.length) {
+      container.innerHTML = `<p style="color: var(--ink-2); font-size: 0.82rem;">${t.noContestantsAdmin}</p>`;
+      return;
+    }
+    const sorted = [...contestants].sort((a, b) => {
+      if ((a.category || "queen") !== (b.category || "queen")) return (a.category || "queen") === "queen" ? -1 : 1;
+      return a.number.localeCompare(b.number, undefined, { numeric: true });
+    });
+    container.innerHTML = sorted.map(c => {
+      const cat = c.category || "queen";
+      const votes = c.votes || 0;
+      return `
+      <div class="adm-item">
+        <div class="adm-left">
+          <img src="${c.photo}" alt="" />
+          <div>
+            <strong>#${escapeHtml(c.number)} ${escapeHtml(c.name)}</strong>
+            <span class="tag-cat ${cat}">${cat === "king" ? t.stepKing : t.stepQueen}</span>
+            <div style="font-size: 0.74rem; color: var(--ink-2);">${votes} ${votes <= 1 ? t.voteWord : t.votesWord}</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-ghost" style="padding:6px 10px; border-color:var(--volt); color:var(--volt);" data-plus-id="${c.id}">+1</button>
+          <button class="btn-ghost" style="padding:6px 10px;" data-edit-id="${c.id}"><svg class="ico ico-sm"><use href="#i-edit"/></svg></button>
+          <button class="btn-ghost" style="padding:6px 10px;" data-reset-id="${c.id}">0</button>
+          <button class="btn-ghost danger" style="padding:6px 10px;" data-del-id="${c.id}"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>`;
+    }).join("");
+
+    container.querySelectorAll("[data-plus-id]").forEach(b => b.addEventListener("click", () => backupVote(b.dataset.plusId)));
+    container.querySelectorAll("[data-edit-id]").forEach(b => b.addEventListener("click", () => openEditModal(b.dataset.editId)));
+    container.querySelectorAll("[data-reset-id]").forEach(b => b.addEventListener("click", () => resetContestantVotes(b.dataset.resetId)));
+    container.querySelectorAll("[data-del-id]").forEach(b => b.addEventListener("click", () => deleteContestant(b.dataset.delId)));
+  }
+
+  async function backupVote(id) {
+    const target = contestants.find(c => c.id === id);
+    if (!target) return;
+    if (isFirebaseConfigured) await updateDoc(doc(db, COLLECTION_NAME, id), { votes: increment(1) });
+    else { target.votes = (target.votes || 0) + 1; saveDemoData(); }
+    showToast(I18N[currentLang].toastBackupVote(target.number));
+  }
+
+  function openEditModal(id) {
+    const c = contestants.find(item => item.id === id);
+    if (!c) return;
+    editPhotoBase64 = null;
+    document.getElementById("eId").value = c.id;
+    document.getElementById("eCategory").value = c.category || "queen";
+    document.getElementById("eNumber").value = c.number;
+    document.getElementById("eName").value = c.name;
+    document.getElementById("eVideoUrl").value = c.videoUrl || "";
+    document.getElementById("ePhoto").value = "";
+    document.getElementById("editModal").classList.add("open");
+  }
+
+  async function saveEditContestant(e) {
+    e.preventDefault();
+    const id = document.getElementById("eId").value;
+    const updates = {
+      category: document.getElementById("eCategory").value,
+      number: document.getElementById("eNumber").value.trim().padStart(2, "0"),
+      name: document.getElementById("eName").value.trim(),
+      videoUrl: document.getElementById("eVideoUrl").value.trim()
+    };
+    if (editPhotoBase64) updates.photo = editPhotoBase64;
+    if (isFirebaseConfigured) await updateDoc(doc(db, COLLECTION_NAME, id), updates);
+    else {
+      const idx = contestants.findIndex(c => c.id === id);
+      if (idx !== -1) contestants[idx] = { ...contestants[idx], ...updates };
+      saveDemoData();
+    }
+    document.getElementById("editModal").classList.remove("open");
+    showToast(I18N[currentLang].toastEdited);
+  }
+
+  function exportResultsCsv() {
+    const t = I18N[currentLang];
+    const qTotal = contestants.filter(c => (c.category || "queen") === "queen").reduce((s, c) => s + (c.votes || 0), 0);
+    const kTotal = contestants.filter(c => (c.category || "queen") === "king").reduce((s, c) => s + (c.votes || 0), 0);
+    const rows = [["Category", "Number", "Name", "Votes", "Percentage"].join(",")];
+    [...contestants]
+      .sort((a, b) => (b.votes || 0) - (a.votes || 0))
+      .forEach(c => {
+        const cat = c.category || "queen";
+        const denom = cat === "king" ? kTotal : qTotal;
+        const pct = denom > 0 ? (((c.votes || 0) / denom) * 100).toFixed(1) + "%" : "0.0%";
+        const safeName = `"${String(c.name || "").replace(/"/g, '""')}"`;
+        rows.push([cat === "king" ? t.stepKing : t.stepQueen, `"#${c.number}"`, safeName, c.votes || 0, pct].join(","));
+      });
+    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "KAB_Gala_2026_Resultats.csv"; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportGuestNotes() {
+    const t = I18N[currentLang];
+    if (!guestNotes.length) { showToast(t.toastNoNotes); return; }
+    const lines = ["KAB // ANTWERP 2026 — HANBOK CONTEST — PETITS MOTS", "==================================================", ""];
+    guestNotes.forEach(n => lines.push(`[#${n.contestantNumber} ${n.contestantName}] : "${n.text}"`));
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "KAB_Gala_2026_Petits_Mots.txt"; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function openPrintableQrPoster() {
+    const voteUrl = window.location.origin + window.location.pathname;
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=520x520&margin=10&data=${encodeURIComponent(voteUrl)}`;
+    const win = window.open("", "_blank");
+    if (!win) { showToast("Autorisez les pop-ups pour imprimer."); return; }
+    win.document.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>KAB // HANBOK CONTEST ‘26 — A4 POSTER</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    body { margin: 0; font-family: 'JetBrains Mono', monospace; background: #050505; color: #f4f4f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { width: 210mm; height: 297mm; padding: 18mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; background: #050505; border: 8px solid #d4ff00; }
+    .top { display: flex; justify-content: space-between; font-size: 11pt; color: #d4ff00; border-bottom: 2px solid #f4f4f0; padding-bottom: 10px; }
+    h1 { font-family: 'Syne', sans-serif; font-size: 46pt; line-height: 0.92; margin: 14px 0 6px; text-transform: uppercase; }
+    .stroke { color: transparent; -webkit-text-stroke: 2px #f4f4f0; }
+    .qr-center { display: flex; flex-direction: column; align-items: center; }
+    .qr-wrap { background: #fff; padding: 16px; border: 4px solid #d4ff00; box-shadow: 10px 10px 0px #ff2a4b; }
+    .qr-wrap img { width: 88mm; height: 88mm; display: block; }
+    .tri { display: grid; gap: 8px; font-size: 12pt; border-top: 2px dashed rgba(255,255,255,0.4); padding-top: 14px; }
+    .tri strong { background: #d4ff00; color: #050505; padding: 1px 6px; margin-right: 6px; }
+    .foot { display: flex; justify-content: space-between; font-size: 9.5pt; color: #9a9aa6; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 10px; }
+    @media print { .no-print { display: none; } }
+    .print-btn { position: fixed; top: 16px; right: 16px; padding: 12px 20px; border: none; background: #d4ff00; color: #050505; font-weight: 800; cursor: pointer; font-family: inherit; }
+  
+    .kab-assoc-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .kab-assoc-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .kab-assoc-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .kab-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .kab-hero-badge .dot-kab {
+      width: 8px;
+      height: 8px;
+      background: var(--volt);
+      display: inline-block;
+    }
+    .flash-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      background: var(--volt);
+      color: #050505;
+      border: 1.5px solid #050505;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 4px 4px 0px rgba(212, 255, 0, 0.25);
+    }
+    .kab-footer-credit {
+      margin-top: 34px;
+      padding: 16px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.68rem;
+      color: var(--ink-2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .kab-footer-credit strong {
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+    }
+
+  
+    .ig-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--volt);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.15s;
+    }
+    .ig-link-pill:hover {
+      background: var(--volt);
+      color: #050505;
+      border-color: var(--volt);
+    }
+
+  
+    .kab-page-watermark {
+      position: fixed;
+      right: 18px;
+      bottom: 74px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.085;
+    }
+    @media (min-width: 768px) {
+      .kab-page-watermark { bottom: 20px; right: 24px; }
+    }
+    .kab-page-watermark svg {
+      height: 112px;
+      width: auto;
+      display: block;
+    }
+    .kab-section-stamp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+      padding: 7px 14px;
+      width: fit-content;
+      border: 1px solid var(--border);
+      background: rgba(12, 12, 14, 0.78);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .kab-section-stamp svg {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .duo-logo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .duo-logo-tag svg {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+  <button class="print-btn no-print" onclick="window.print()">IMPRIMER / PDF</button>
+  <div class="sheet">
+    <div><div class="top"><span>KAB // ANTWERP ‘26</span><span>DE ARK // 12.12.2026</span></div><h1>HANBOK<br/><span class="stroke">CONTEST ‘26</span></h1></div>
+    <div class="qr-center"><div class="qr-wrap"><img src="${qrSrc}" alt="QR Code" /></div></div>
+    <div class="tri">
+      <div><strong>FR</strong> Scannez pour élire le Roi & la Reine (jusqu'à 21:00)</div>
+      <div><strong>NL</strong> Scan om de Koning & Koningin te kiezen (tot 21:00)</div>
+      <div><strong>EN</strong> Scan to vote for King & Queen (until 21:00)</div>
+    </div>
+    <div class="foot"><span>51.2194°N 4.4025°E // 한복 콘테스트</span><span>${voteUrl}</span></div>
+  </div>
+</body>
+</html>`);
+    win.document.close();
+  }
+
+  // =========================================================================
+  // 10-SECOND DRAMATIC REVEAL (WITH AUTOMATIC TIE / EX-ÆQUO HANDLING!)
+  // =========================================================================
+  let revealTimer = null;
+  function triggerDramaticReveal(category) {
+    const t = I18N[currentLang];
+    const ranked = contestants.filter(c => (c.category || "queen") === category && (c.votes || 0) > 0).sort((a, b) => (b.votes || 0) - (a.votes || 0));
+    if (!ranked.length) { showToast(t.toastNoWinner); return; }
+
+    const catTotal = contestants.filter(c => (c.category || "queen") === category).reduce((s, c) => s + (c.votes || 0), 0);
+    const topVotes = ranked[0].votes;
+    const winners = ranked.filter(c => c.votes === topVotes);
+    const isTie = winners.length > 1;
+
+    const stage = document.getElementById("revealStage");
+    const inner = document.getElementById("revealStageInner");
+    const closeBtn = document.getElementById("closeRevealBtn");
+    closeBtn.style.display = "none";
+    stage.classList.add("open");
+    clearTimeout(revealTimer);
+
+    let count = 10;
+    const step = () => {
+      if (count > 0) {
+        playCountdownBeep(count);
+        const urgentClass = count <= 3 ? "urgent" : "";
+        inner.innerHTML = `<div class="count-big ${urgentClass}">${String(count).padStart(2, "0")}</div>`;
+        const delay = count <= 3 ? 820 : 950;
+        count--;
+        revealTimer = setTimeout(step, delay);
+      } else {
+        playWinnerFanfare();
+        isFinalRevealed = true;
+        isSuspenseHidden = false;
+        saveGlobalSettings();
+        const banner = category === "king" ? t.winnerKingBanner : t.winnerQueenBanner;
+        inner.innerHTML = `
+          <div style="color:var(--volt); font-weight:700; letter-spacing:0.2em; font-size:0.9rem; margin-bottom:6px;">${banner}</div>
+          ${isTie ? `<div style="display:inline-block; background:var(--queen); color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; margin-bottom:16px;">${t.tieLabel}</div>` : `<div style="height:10px;"></div>`}
+          <div class="winners-row">
+            ${winners.map(w => `
+              <div class="winner-big">
+                <img src="${w.photo}" alt="${escapeHtml(w.name)}" />
+                <div style="color:var(--ink-2); font-weight:700;">NO.${escapeHtml(w.number)}</div>
+                <h2>${escapeHtml(w.name)}</h2>
+                <div style="color:var(--volt); font-family:'Syne',sans-serif; font-size:1.45rem; font-weight:800;">${catTotal > 0 ? ((w.votes / catTotal) * 100).toFixed(1) : "0.0"}%</div>
+              </div>
+            `).join("")}
+          </div>`;
+        closeBtn.style.display = "inline-flex";
+        launchConfetti(180);
+        setTimeout(() => launchConfetti(130), 600);
+      }
+    };
+    step();
+  }
+
+  function openVoteModal(c) {
+    pendingVoteContestant = c;
+    document.getElementById("modalImg").src = c.photo;
+    document.getElementById("modalTitle").textContent = `NO.${c.number} // ${c.name}`;
+    document.getElementById("voteNoteInput").value = "";
+    document.getElementById("confirmModal").classList.add("open");
+  }
+  function closeVoteModal() { pendingVoteContestant = null; document.getElementById("confirmModal").classList.remove("open"); }
+
+  async function submitVote() {
+    if (!pendingVoteContestant || isVotingClosed) { closeVoteModal(); return; }
+    const target = pendingVoteContestant;
+    const cat = target.category || "queen";
+    const storageKey = getVoteKey(cat);
+    if (localStorage.getItem(storageKey)) { closeVoteModal(); return; }
+    const noteText = document.getElementById("voteNoteInput").value.trim();
+    const btn = document.getElementById("confirmVoteBtn");
+    const t = I18N[currentLang];
+    btn.disabled = true;
+    try {
+      if (isFirebaseConfigured) {
+        await updateDoc(doc(db, COLLECTION_NAME, target.id), { votes: increment(1) });
+        if (noteText) await addDoc(collection(db, NOTES_COLLECTION), { contestantNumber: target.number, contestantName: target.name, text: noteText, createdAt: Date.now() });
+      } else {
+        const item = contestants.find(c => c.id === target.id);
+        if (item) item.votes = (item.votes || 0) + 1;
+        if (noteText) guestNotes.unshift({ contestantNumber: target.number, contestantName: target.name, text: noteText, createdAt: Date.now() });
+        saveDemoData();
+      }
+      localStorage.setItem(storageKey, target.id);
+      launchConfetti(90);
+      renderStepperChecks();
+
+      const hasQ = Boolean(localStorage.getItem(VOTE_KEY_QUEEN));
+      const hasK = Boolean(localStorage.getItem(VOTE_KEY_KING));
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+
+      if (hasQ && hasK) { showToast(t.toastVoteOkDone(target.number)); setTimeout(() => setStep("duo"), 300); }
+      else if (cat === "queen" && !hasK) { showToast(t.toastVoteOkNext(target.number)); setTimeout(() => setStep("king"), 300); }
+      else if (cat === "king" && !hasQ) { showToast(t.toastVoteOkNext(target.number)); setTimeout(() => setStep("queen"), 300); }
+      else renderVoteStep();
+    } catch (err) { console.error(err); showToast(t.toastVoteErr); }
+    finally { btn.disabled = false; closeVoteModal(); }
+  }
+
+  async function saveGlobalSettings() {
+    if (isFirebaseConfigured) await setDoc(doc(db, SETTINGS_COLLECTION, "voting"), { closed: isVotingClosed, suspense: isSuspenseHidden, revealed: isFinalRevealed, flash: flashMessage }, { merge: true });
+    else saveDemoData();
+    applyGlobalSettingsUI(); renderVoteStep(); updateCountdown();
+  }
+
+  async function addContestant(e) {
+    e.preventDefault();
+    const t = I18N[currentLang];
+    if (!compressedPhotoBase64) { showToast(t.toastNeedPhoto); return; }
+    const category = document.getElementById("cCategory").value;
+    const number = document.getElementById("cNumber").value.trim().padStart(2, "0");
+    const name = document.getElementById("cName").value.trim();
+    const videoUrl = document.getElementById("cVideoUrl").value.trim();
+    const btn = document.getElementById("submitContestantBtn");
+    btn.disabled = true;
+    const newRecord = { category, number, name, photo: compressedPhotoBase64, videoUrl, votes: 0, createdAt: Date.now() };
+    try {
+      if (isFirebaseConfigured) await addDoc(collection(db, COLLECTION_NAME), newRecord);
+      else { contestants.push({ id: "demo-" + Date.now(), ...newRecord }); saveDemoData(); }
+      document.getElementById("addContestantForm").reset();
+      document.getElementById("cCategory").value = category;
+      document.getElementById("photoPreviewBox").style.display = "none";
+      compressedPhotoBase64 = null; lastPhotoKb = null;
+      showToast(t.toastAdded(number));
+      suggestNextNumber();
+    } catch (err) { console.error(err); showToast(t.toastAddErr); }
+    finally { btn.disabled = false; }
+  }
+
+  async function resetContestantVotes(id) {
+    const t = I18N[currentLang];
+    if (!confirm(t.confirmResetOne)) return;
+    if (isFirebaseConfigured) await updateDoc(doc(db, COLLECTION_NAME, id), { votes: 0 });
+    else { const item = contestants.find(c => c.id === id); if (item) item.votes = 0; saveDemoData(); }
+    showToast(t.toastResetOne);
+  }
+
+  async function deleteContestant(id) {
+    const t = I18N[currentLang];
+    if (!confirm(t.confirmDelete)) return;
+    if (isFirebaseConfigured) await deleteDoc(doc(db, COLLECTION_NAME, id));
+    else { contestants = contestants.filter(c => c.id !== id); saveDemoData(); }
+    showToast(t.toastDeleted);
+  }
+
+  async function resetAllVotes() {
+    const t = I18N[currentLang];
+    if (!confirm(t.confirmResetAll)) return;
+    if (isFirebaseConfigured) {
+      const snap = await getDocs(collection(db, COLLECTION_NAME));
+      const batch = writeBatch(db);
+      snap.forEach(d => batch.update(d.ref, { votes: 0 }));
+      await batch.commit();
+    } else { contestants.forEach(c => c.votes = 0); guestNotes = []; saveDemoData(); }
+    isFinalRevealed = false;
+    isSuspenseHidden = true;
+    await saveGlobalSettings();
+    showToast(t.toastResetAll);
+  }
+
+  function revealStaffTab() { document.getElementById("staffTabBtn").classList.remove("staff-hidden"); }
+  function switchTab(tabName) {
+    if (tabName === "admin") revealStaffTab();
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+    document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${tabName}`));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function applyTranslations() {
+    const t = I18N[currentLang];
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
+    document.querySelectorAll("[data-i18n]").forEach(el => { if (typeof t[el.dataset.i18n] === "string") el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { if (typeof t[el.dataset.i18nPlaceholder] === "string") el.placeholder = t[el.dataset.i18nPlaceholder]; });
+    if (lastPhotoKb !== null) document.getElementById("photoSizeInfo").textContent = t.photoReady(lastPhotoKb);
+    updateSyncBadge(); renderAll();
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
+  }
+
+  // Secret Triple-Tap on KAB Logo
+  let logoTapCount = 0, logoTapTimer = null;
+  document.getElementById("kabLogoTrigger").addEventListener("click", () => {
+    logoTapCount++;
+    clearTimeout(logoTapTimer);
+    logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 700);
+    if (logoTapCount >= 3) {
+      logoTapCount = 0;
+      revealStaffTab(); switchTab("admin");
+      showToast(I18N[currentLang].toastStaffUnlocked);
+    }
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.querySelectorAll(".step-btn").forEach(b => b.addEventListener("click", () => setStep(b.dataset.step)));
+  document.getElementById("backToBrowseBtn").addEventListener("click", () => setStep("queen"));
+  document.getElementById("downloadPassPngBtn").addEventListener("click", downloadPassAsPng);
+  document.querySelectorAll("[data-react]").forEach(b => b.addEventListener("click", () => sendCrowdReaction(b.dataset.react)));
+
+  document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderVoteStep(); });
+  document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
+    currentLang = b.dataset.lang; localStorage.setItem(LANG_STORAGE_KEY, currentLang); applyTranslations();
+  }));
+
+  document.getElementById("cCategory").addEventListener("change", () => { document.getElementById("cNumber").value = ""; suggestNextNumber(); });
+  document.getElementById("cancelVoteBtn").addEventListener("click", closeVoteModal);
+  document.getElementById("confirmVoteBtn").addEventListener("click", submitVote);
+
+  document.getElementById("openSlideshowBtn").addEventListener("click", openSlideshow);
+  document.getElementById("closeSlideshowBtn").addEventListener("click", closeSlideshow);
+
+  document.getElementById("closeStoryBtn").addEventListener("click", closeStoryViewer);
+  document.getElementById("storyNextBtn").addEventListener("click", nextStory);
+  document.getElementById("storyPrevBtn").addEventListener("click", prevStory);
+  document.addEventListener("keydown", (e) => {
+    if (document.getElementById("slideshowStage").classList.contains("open") && e.key === "Escape") closeSlideshow();
+    if (!document.getElementById("storyModal").classList.contains("open")) return;
+    if (e.key === "ArrowRight") nextStory();
+    if (e.key === "ArrowLeft") prevStory();
+    if (e.key === "Escape") closeStoryViewer();
+  });
+
+  document.getElementById("cancelEditBtn").addEventListener("click", () => document.getElementById("editModal").classList.remove("open"));
+  document.getElementById("editContestantForm").addEventListener("submit", saveEditContestant);
+  document.getElementById("ePhoto").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (file) editPhotoBase64 = await compressImage(file, 650, 0.74);
+  });
+
+  async function toggleGlobalSuspense() {
+    const wasHidden = isSuspenseHidden || !isFinalRevealed;
+    if (wasHidden) {
+      isFinalRevealed = true;
+      isSuspenseHidden = false;
+    } else {
+      isFinalRevealed = false;
+      isSuspenseHidden = true;
+    }
+    await saveGlobalSettings();
+    if (wasHidden && !(isSuspenseHidden || !isFinalRevealed)) { playWinnerFanfare(); launchConfetti(100); }
+  }
+  document.getElementById("toggleSuspenseBtn").addEventListener("click", toggleGlobalSuspense);
+  document.getElementById("toggleGlobalSuspenseBtn").addEventListener("click", toggleGlobalSuspense);
+
+  document.getElementById("soundToggleBtn").addEventListener("click", () => {
+    isSoundEnabled = !isSoundEnabled;
+    if (isSoundEnabled) playCountdownBeep(1);
+    applyGlobalSettingsUI();
+  });
+
+  document.getElementById("revealQueenBtn").addEventListener("click", () => triggerDramaticReveal("queen"));
+  document.getElementById("revealKingBtn").addEventListener("click", () => triggerDramaticReveal("king"));
+  document.getElementById("closeRevealBtn").addEventListener("click", () => {
+    clearTimeout(revealTimer);
+    document.getElementById("revealStage").classList.remove("open");
+  });
+  document.getElementById("fullscreenBtn").addEventListener("click", () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  function setAdminUnlocked(unlocked) {
+    document.getElementById("adminPinCard").style.display = unlocked ? "none" : "block";
+    document.getElementById("adminDashboard").style.display = unlocked ? "block" : "none";
+    if (unlocked) { sessionStorage.setItem("kab_admin_ok", "1"); revealStaffTab(); applyGlobalSettingsUI(); }
+    else sessionStorage.removeItem("kab_admin_ok");
+  }
+  if (sessionStorage.getItem("kab_admin_ok") === "1") setAdminUnlocked(true);
+  document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+    if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) { document.getElementById("pinInput").value = ""; setAdminUnlocked(true); }
+    else showToast(I18N[currentLang].wrongPin);
+  });
+  document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("unlockAdminBtn").click(); });
+  document.getElementById("lockAdminBtn").addEventListener("click", () => setAdminUnlocked(false));
+
+  document.getElementById("toggleVotingLockBtn").addEventListener("click", async () => { isVotingClosed = !isVotingClosed; await saveGlobalSettings(); });
+  document.getElementById("printQrPosterBtn").addEventListener("click", openPrintableQrPoster);
+  document.getElementById("exportNotesBtn").addEventListener("click", exportGuestNotes);
+  document.getElementById("exportCsvBtn").addEventListener("click", exportResultsCsv);
+  document.getElementById("publishFlashBtn").addEventListener("click", async () => {
+    flashMessage = document.getElementById("flashInput").value.trim();
+    await saveGlobalSettings();
+    showToast(flashMessage ? "Message Flash diffusé !" : "Message Flash effacé.");
+  });
+  document.getElementById("clearFlashBtn").addEventListener("click", async () => {
+    flashMessage = "";
+    document.getElementById("flashInput").value = "";
+    await saveGlobalSettings();
+  });
+
+
+  document.getElementById("cPhoto").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    compressedPhotoBase64 = await compressImage(file, 650, 0.74);
+    lastPhotoKb = Math.round((compressedPhotoBase64.length * 3) / 4 / 1024);
+    document.getElementById("photoPreviewImg").src = compressedPhotoBase64;
+    document.getElementById("photoSizeInfo").textContent = I18N[currentLang].photoReady(lastPhotoKb);
+    document.getElementById("photoPreviewBox").style.display = "flex";
+  });
+
+  document.getElementById("addContestantForm").addEventListener("submit", addContestant);
+  document.getElementById("resetAllVotesBtn").addEventListener("click", resetAllVotes);
+  document.getElementById("resetMyVoteBtn").addEventListener("click", () => {
+    localStorage.removeItem(VOTE_KEY_QUEEN);
+    localStorage.removeItem(VOTE_KEY_KING);
+    setStep("queen"); renderStepperChecks();
+    showToast(I18N[currentLang].toastLocalReset);
+  });
+
+  if (localStorage.getItem(VOTE_KEY_QUEEN) && localStorage.getItem(VOTE_KEY_KING)) activeStep = "duo";
+  const urlTab = new URLSearchParams(window.location.search).get("tab");
+  if (["vote", "results", "admin"].includes(urlTab)) switchTab(urlTab);
+
+  applyTranslations();
+  setStep(activeStep);
+  initBackend();
+</script>
+</body>
+</html>
