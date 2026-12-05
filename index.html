@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KAB // HANBOK YEOWANG & WANG ‘26 — ANTWERP</title>
+  <title>KAB // HANBOK QUEEN & KING ‘26 — ANTWERP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* KNTXT (Charlotte de Witte) x GUDU/Kirin (Peggy Gou) Streetwear Palette */
+      /* KNTXT x GUDU/Kirin Streetwear Palette */
       --bg: #050505;
       --surface: #0c0c0e;
       --surface-2: #141418;
@@ -61,7 +61,7 @@
 
     #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
-    /* Live Floating Reactions Layer (Projector & Public) */
+    /* Live Floating Reactions Layer */
     #reactionsStage {
       position: fixed;
       inset: 0;
@@ -139,10 +139,10 @@
       z-index: 2;
       max-width: 1140px;
       margin: 0 auto;
-      padding: 16px 14px 112px;
+      padding: 16px 14px 118px;
     }
 
-    /* Brutalist Top Spec Bar */
+    /* Top Spec Bar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -151,6 +151,7 @@
       padding-bottom: 14px;
       margin-bottom: 20px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .brand-left { display: inline-flex; align-items: center; gap: 10px; }
@@ -167,6 +168,22 @@
     }
     .kab-mini-logo:hover { border-color: var(--volt); }
     .kab-mini-logo svg { height: 30px; width: auto; display: block; }
+
+    .kab-assoc-label { display: flex; flex-direction: column; line-height: 1.15; }
+    .kab-assoc-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .kab-assoc-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
 
     .live-pill {
       display: inline-flex;
@@ -201,7 +218,7 @@
     .lang-btn:last-child { border-right: none; }
     .lang-btn.active { background: var(--ink); color: #050505; }
 
-    /* Streetwear Merch / Tour-Tee Header */
+    /* Hero Header */
     header {
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -226,6 +243,27 @@
     }
 
     .hero-main-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+
+    .kab-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .kab-hero-badge .dot-kab {
+      width: 8px;
+      height: 8px;
+      background: var(--volt);
+      display: inline-block;
+    }
 
     h1 {
       font-family: 'Syne', sans-serif;
@@ -278,43 +316,111 @@
       color: var(--ink);
     }
     .chip.timer { border-color: var(--volt); color: var(--volt); }
+    .chip.urgent { border-color: var(--queen); color: var(--queen); animation: blink 1s infinite; }
     .chip.closed { border-color: var(--danger); background: var(--danger); color: #fff; }
 
-    /* Sharp Brutalist Floating Navigation Dock */
+    /* Prominent Live Hourglass Countdown Strip */
+    .big-countdown-bar {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #050505;
+      border: 1.5px solid var(--volt);
+      box-shadow: 4px 4px 0px rgba(212, 255, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .big-countdown-bar.urgent {
+      border-color: var(--queen);
+      box-shadow: 4px 4px 0px rgba(255, 42, 75, 0.35);
+      animation: blink 1.1s infinite;
+    }
+    .big-countdown-bar.closed {
+      border-color: var(--danger);
+      background: rgba(255, 42, 75, 0.12);
+      box-shadow: none;
+    }
+    .big-cd-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .big-cd-digits {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.15rem, 4.2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--volt);
+      line-height: 1;
+    }
+    .big-countdown-bar.urgent .big-cd-digits { color: var(--queen); }
+    .big-countdown-bar.closed .big-cd-digits { color: var(--danger); }
+
+    /* Responsive Navigation Dock (Mobile Full-Width Grid / Desktop Sticky Top) */
     .nav-dock {
       position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 0;
+      left: 0;
+      right: 0;
       z-index: 60;
       display: flex;
-      background: #050505;
-      border: 1.5px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--volt);
-    }
-
-    @media (min-width: 768px) {
-      .nav-dock { position: sticky; top: 14px; bottom: auto; transform: none; width: fit-content; margin: 0 auto 24px; }
-      .app { padding-bottom: 60px; }
+      width: 100%;
+      background: rgba(5, 5, 5, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 2px solid var(--ink);
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.65);
     }
 
     .tab-btn {
+      flex: 1 1 0;
+      min-width: 0;
       background: transparent;
       border: none;
       border-right: 1px solid var(--border);
       color: var(--ink-2);
       font-family: inherit;
-      padding: 11px 18px;
-      font-size: 0.76rem;
+      padding: 9px 4px 10px;
+      font-size: 0.62rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 4px;
       white-space: nowrap;
       transition: all 0.15s;
+    }
+
+    @media (min-width: 820px) {
+      .nav-dock {
+        position: sticky;
+        top: 14px;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        width: fit-content;
+        margin: 0 auto 24px;
+        border: 1.5px solid var(--ink);
+        box-shadow: 4px 4px 0px var(--volt);
+      }
+      .tab-btn {
+        flex: 0 0 auto;
+        flex-direction: row;
+        padding: 11px 15px;
+        font-size: 0.72rem;
+        gap: 6px;
+      }
+      .app { padding-bottom: 60px; }
     }
     .tab-btn:last-child { border-right: none; }
     .tab-btn:hover { color: var(--ink); background: var(--surface-2); }
@@ -324,6 +430,23 @@
     .view-section { display: none; }
     .view-section.active { display: block; animation: snapIn 0.2s ease; }
     @keyframes snapIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .flash-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      background: var(--volt);
+      color: #050505;
+      border: 1.5px solid #050505;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 4px 4px 0px rgba(212, 255, 0, 0.25);
+    }
 
     /* 3-Step Streetwear Index Bar */
     .stepper-wrap { margin-bottom: 14px; }
@@ -361,7 +484,6 @@
     }
     .step-btn.done .step-check { display: flex; }
 
-    /* Industrial Search Bar */
     .search-wrap { margin-bottom: 18px; position: relative; }
     .search-input {
       width: 100%; padding: 11px 14px 11px 40px; border: 1px solid var(--border-strong);
@@ -448,9 +570,9 @@
     .btn-ghost.danger:hover { background: var(--danger); color: #fff; }
     .btn-ghost.active-sound { border-color: var(--volt); color: var(--volt); }
 
-    /* STEP 3: BACKSTAGE PASS + PNG DOWNLOAD + LIVE REACTIONS */
+    /* STEP 3: CHUKJE ROYAL PICK PASS + PNG DOWNLOAD + LIVE REACTIONS */
     .royal-duo-card {
-      max-width: 440px; margin: 0 auto; background: #0a0a0c; border: 2px solid var(--ink);
+      max-width: 460px; margin: 0 auto; background: #0a0a0c; border: 2px solid var(--ink);
       box-shadow: 6px 6px 0px var(--volt); padding: 20px 18px; position: relative; overflow: hidden;
     }
     .royal-duo-card::before {
@@ -461,6 +583,21 @@
       display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--ink-2);
       letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px dashed var(--border-strong);
     }
+    .duo-logo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .duo-logo-tag svg { height: 22px; width: auto; display: block; }
     .duo-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 4px; }
     .duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
     .duo-slot { background: var(--surface); border: 1px solid var(--border-strong); padding: 8px; display: flex; flex-direction: column; }
@@ -477,7 +614,6 @@
     .king-slot  .duo-role { color: #7aa7ff; }
     .duo-name { font-family: 'Syne', sans-serif; font-size: 0.94rem; font-weight: 800; text-transform: uppercase; }
 
-    /* Live Crowd Reactions Bar */
     .react-box {
       margin-top: 16px;
       padding: 12px;
@@ -511,6 +647,244 @@
     .barcode-bars {
       height: 26px; width: 110px; opacity: 0.85;
       background: repeating-linear-gradient(90deg, var(--ink) 0px, var(--ink) 2px, transparent 2px, transparent 4px, var(--ink) 4px, var(--ink) 5px, transparent 5px, transparent 8px, var(--ink) 8px, var(--ink) 11px, transparent 11px, transparent 13px);
+    }
+
+    .ig-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--volt);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.15s;
+    }
+    .ig-link-pill:hover { background: var(--volt); color: #050505; border-color: var(--volt); }
+
+    /* PROGRAMME, DJ, WALL & BLIND TEST CARDS */
+    .gala-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .gala-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-volt {
+      background: var(--volt);
+      color: #050505;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      text-transform: uppercase;
+    }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      align-items: start;
+    }
+    .tl-row:last-child { border-bottom: none; }
+    .tl-time {
+      background: var(--bg);
+      border: 1px solid var(--volt);
+      color: var(--volt);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .song-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .song-row.played { opacity: 0.45; border-style: dashed; }
+    .like-pill {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      cursor: pointer;
+    }
+    .like-pill.liked {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: #050505;
+    }
+    .mode-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-choice-btn {
+      padding: 10px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .mode-choice-btn.active.mode-dj {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: #050505;
+    }
+    .mode-choice-btn.active.mode-karaoke {
+      background: var(--queen);
+      border-color: var(--queen);
+      color: #ffffff;
+    }
+    .filter-pills-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .filter-pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #050505;
+    }
+    .tag-mode {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      margin-right: 6px;
+    }
+    .tag-mode.dj { background: var(--volt); color: #050505; }
+    .tag-mode.karaoke { background: var(--queen); color: #ffffff; }
+
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .wall-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .wall-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+    .wall-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .wall-cap {
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      color: var(--ink-2);
+    }
+
+    .bt-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bt-opt.chosen { border-color: var(--volt); background: rgba(212,255,0,0.12); color: var(--volt); }
+    .bt-opt.correct { border-color: var(--success); background: rgba(0,230,118,0.18); color: var(--success); }
+    .bt-opt.wrong { border-color: var(--danger); background: rgba(255,42,75,0.18); color: var(--danger); }
+    .buzzer-btn {
+      width: 100%;
+      padding: 26px 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--volt);
+      color: #050505;
+      border: 3px solid #ffffff;
+      box-shadow: 6px 6px 0px var(--queen);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .buzzer-btn:active { transform: scale(0.96); }
+    .buzzer-btn:disabled {
+      background: var(--surface-2);
+      color: var(--ink-3);
+      border-color: var(--border);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .slide-flash-bar {
+      display: none;
+      background: var(--volt);
+      color: #050505;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin-top: 10px;
+      border: 2px solid #050505;
     }
 
     /* FULLSCREEN STORIES SWIPE MODAL */
@@ -580,7 +954,6 @@
     .fill-k { background: var(--king); }
     .lb-stats { text-align: right; white-space: nowrap; }
     .lb-pct { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--ink); }
-    .lb-cnt { font-size: 0.7rem; color: var(--ink-2); }
 
     .notes-wall { margin-top: 18px; background: var(--surface); border: 1px solid var(--border-strong); padding: 14px; }
     .notes-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--volt); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
@@ -588,7 +961,7 @@
     .note-pill { flex: 0 0 auto; max-width: 260px; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; font-size: 0.78rem; }
     .note-pill strong { color: var(--volt); font-size: 0.7rem; display: block; margin-bottom: 3px; text-transform: uppercase; }
 
-    /* FULLSCREEN DINNER SLIDESHOW OVERLAY (No scores, big photos + corner QR) */
+    /* FULLSCREEN DINNER SLIDESHOW OVERLAY (Desktop & Projector) */
     .slideshow-stage {
       display: none;
       position: fixed;
@@ -627,6 +1000,7 @@
       gap: 28px;
       min-height: 0;
     }
+    @media (max-width: 780px) { .slide-photo-frame { flex-direction: column; } }
     .slide-photo-frame img {
       height: 62vh;
       max-width: 48vh;
@@ -658,14 +1032,16 @@
       padding: 16px;
       text-align: center;
       width: 210px;
+      margin: 0 auto;
     }
     .slide-qr-corner img { width: 160px; height: 160px; background: #fff; padding: 8px; display: block; margin: 0 auto 10px; }
 
-    /* DRAMATIC 10-SECOND REVEAL STAGE (Supports Ties!) */
+    /* DRAMATIC 10-SECOND REVEAL STAGE (Single OR Royal Couple Together!) */
     .reveal-stage {
       display: none; position: fixed; inset: 0; z-index: 300;
       background: #050505;
       flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      overflow-y: auto;
     }
     .reveal-stage.open { display: flex; }
 
@@ -690,7 +1066,7 @@
       justify-content: center;
       align-items: stretch;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 28px;
       margin-top: 10px;
     }
     .winner-big { max-width: 280px; }
@@ -698,10 +1074,12 @@
       width: 210px; height: 265px; object-fit: cover; object-position: 50% 18%;
       border: 3px solid var(--volt); box-shadow: 8px 8px 0px var(--volt); margin-bottom: 14px;
     }
-    .winner-big h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 4.5vw, 2.5rem); font-weight: 800; text-transform: uppercase; margin: 4px 0; }
+    .winner-big.queen-win img { border-color: var(--queen); box-shadow: 8px 8px 0px var(--queen); }
+    .winner-big.king-win img { border-color: var(--king); box-shadow: 8px 8px 0px var(--king); }
+    .winner-big h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 800; text-transform: uppercase; margin: 4px 0; }
 
     /* Admin Panel */
-    .admin-box { background: var(--surface); border: 1px solid var(--border-strong); padding: 20px; max-width: 680px; margin: 0 auto 16px; }
+    .admin-box { background: var(--surface); border: 1px solid var(--border-strong); padding: 20px; max-width: 720px; margin: 0 auto 16px; }
     .admin-box h2 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
     .fg { margin-bottom: 12px; }
     .fg label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin-bottom: 5px; font-weight: 700; }
@@ -737,62 +1115,7 @@
       box-shadow: 4px 4px 0px #050505; transition: transform 0.25s ease; z-index: 350; max-width: 92vw; text-align: center;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
-  
-    .kab-assoc-label {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .kab-assoc-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .kab-assoc-sub {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--volt);
-    }
-    .kab-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .kab-hero-badge .dot-kab {
-      width: 8px;
-      height: 8px;
-      background: var(--volt);
-      display: inline-block;
-    }
-    .flash-banner {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      margin-bottom: 16px;
-      background: var(--volt);
-      color: #050505;
-      border: 1.5px solid #050505;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      box-shadow: 4px 4px 0px rgba(212, 255, 0, 0.25);
-    }
+
     .kab-footer-credit {
       margin-top: 34px;
       padding: 16px 14px;
@@ -807,35 +1130,8 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    .kab-footer-credit strong {
-      color: var(--ink);
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-    }
+    .kab-footer-credit strong { color: var(--ink); font-family: 'Syne', sans-serif; font-weight: 800; }
 
-  
-    .ig-link-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding: 6px 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--volt);
-      text-decoration: none;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      transition: all 0.15s;
-    }
-    .ig-link-pill:hover {
-      background: var(--volt);
-      color: #050505;
-      border-color: var(--volt);
-    }
-
-  
     .kab-page-watermark {
       position: fixed;
       right: 18px;
@@ -844,14 +1140,9 @@
       pointer-events: none;
       opacity: 0.085;
     }
-    @media (min-width: 768px) {
-      .kab-page-watermark { bottom: 20px; right: 24px; }
-    }
-    .kab-page-watermark svg {
-      height: 112px;
-      width: auto;
-      display: block;
-    }
+    @media (min-width: 820px) { .kab-page-watermark { bottom: 20px; right: 24px; } }
+    .kab-page-watermark svg { height: 112px; width: auto; display: block; }
+
     .kab-section-stamp {
       display: flex;
       align-items: center;
@@ -868,31 +1159,7 @@
       text-transform: uppercase;
       color: var(--ink-2);
     }
-    .kab-section-stamp svg {
-      height: 24px;
-      width: auto;
-      display: block;
-    }
-    .duo-logo-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 10px;
-      padding: 5px 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .duo-logo-tag svg {
-      height: 22px;
-      width: auto;
-      display: block;
-    }
-
+    .kab-section-stamp svg { height: 24px; width: auto; display: block; }
   </style>
 </head>
 <body>
@@ -939,6 +1206,9 @@
   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H2V9h20v9h-4"/><rect x="6" y="14" width="12" height="8"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16"/><path d="M22 6l-10 7L2 6"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
 </svg>
 
 <!-- Acid-Volt Streetwear Marquee Tape -->
@@ -993,8 +1263,10 @@
       <span>DE ARK, ANTWERP // 12.12.2026</span>
     </div>
     <div class="hero-main-row">
-      <div class="kab-hero-badge"><span class="dot-kab"></span> KAB — KOREAN ADOPTEES IN BELGIUM</div>
-      <h1>KAB HANBOK<br/><span class="h1-stroke">CONTEST ‘26</span></h1>
+      <div>
+        <div class="kab-hero-badge"><span class="dot-kab"></span> KAB — KOREAN ADOPTEES IN BELGIUM</div>
+        <h1>KAB HANBOK<br/><span class="h1-stroke">CONTEST ‘26</span></h1>
+      </div>
       <div class="kr-stamp">한복 // 축제</div>
     </div>
     <div class="hero-bottom-bar">
@@ -1004,10 +1276,17 @@
         <span class="chip timer" id="countdownPill"><svg class="ico ico-sm"><use href="#i-clock"/></svg> <span id="countdownText"></span></span>
       </div>
     </div>
+    <div class="big-countdown-bar" id="bigCountdownBar">
+      <div class="big-cd-label">⏳ <span data-i18n="bigCountdownLabel"></span></div>
+      <div class="big-cd-digits" id="bigCountdownDigits">-- : -- : --</div>
+    </div>
   </header>
 
   <nav class="nav-dock">
     <button class="tab-btn active" data-tab="vote"><svg class="ico"><use href="#i-sparkles"/></svg> <span data-i18n="tabVote"></span></button>
+    <button class="tab-btn" data-tab="program"><svg class="ico"><use href="#i-calendar"/></svg> <span data-i18n="tabProgram"></span></button>
+    <button class="tab-btn" data-tab="dj"><svg class="ico"><use href="#i-music"/></svg> <span data-i18n="tabDj"></span></button>
+    <button class="tab-btn" data-tab="wall"><svg class="ico"><use href="#i-camera"/></svg> <span data-i18n="tabWall"></span></button>
     <button class="tab-btn results-hidden" id="resultsTabBtn" data-tab="results"><svg class="ico"><use href="#i-trophy"/></svg> <span data-i18n="tabResults"></span></button>
     <button class="tab-btn staff-hidden" id="staffTabBtn" data-tab="admin"><svg class="ico"><use href="#i-sliders"/></svg> <span data-i18n="tabAdmin"></span></button>
   </nav>
@@ -1021,13 +1300,14 @@
   <!-- 1. VOTE TAB -->
   <section id="view-vote" class="view-section active">
     <div class="kab-section-stamp"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
-  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
-  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
-  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
-  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
-  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
-  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
-</svg><span>KAB • HANBOK CONTEST</span></div>
+      <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+      <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+      <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+      <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+      <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+      <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+    </svg><span>KAB • HANBOK CONTEST</span></div>
+
     <div id="votingClosedBanner" class="banner-closed">
       <svg class="ico"><use href="#i-lock"/></svg>
       <span data-i18n="votingClosedMsg"></span>
@@ -1060,7 +1340,7 @@
 
     <div id="voteGrid" class="grid"></div>
 
-    <!-- Step 3: Backstage Pass + PNG Export + Live Crowd Reactions -->
+    <!-- Step 3: CHUKJE ROYAL PICK PASS + PNG Export + Live Crowd Reactions -->
     <div id="royalDuoView" style="display: none;">
       <div class="royal-duo-card">
         <div class="duo-top-meta">
@@ -1068,13 +1348,13 @@
           <span>@korean_adoptees_in_belgium</span>
         </div>
         <div class="duo-logo-tag"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
-  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
-  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
-  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
-  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
-  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
-  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
-</svg><span>KOREAN ADOPTEES IN BELGIUM</span></div>
+          <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+          <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+          <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+          <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+          <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+          <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+        </svg><span>KOREAN ADOPTEES IN BELGIUM</span></div>
         <div class="duo-title" data-i18n="duoTitle"></div>
         <p style="font-size:0.74rem; color:var(--ink-2);" data-i18n="duoSubtitle"></p>
 
@@ -1099,11 +1379,11 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:10px;">
-          <a class="ig-link-pill" style="margin-top:0;" href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer">
+          <a class="ig-link-pill" href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer">
             <svg class="ico ico-sm"><use href="#i-camera"/></svg>
             <span>Instagram // @korean_adoptees_in_belgium</span>
           </a>
-          <a class="ig-link-pill" style="margin-top:0;" href="https://www.facebook.com/KoreanAdopteesinBelgium" target="_blank" rel="noopener noreferrer">
+          <a class="ig-link-pill" href="https://www.facebook.com/KoreanAdopteesinBelgium" target="_blank" rel="noopener noreferrer">
             <svg class="ico ico-sm"><use href="#i-sparkles"/></svg>
             <span>Facebook // KoreanAdopteesinBelgium</span>
           </a>
@@ -1119,26 +1399,166 @@
     </div>
   </section>
 
-  <!-- 2. LIVE RESULTS TAB -->
+  <!-- 2. PROGRAMME GALA & AGENDA KAB 2027 TAB (FR / NL / EN) -->
+  <section id="view-program" class="view-section">
+    <!-- Agenda KAB 2027 mis en avant -->
+    <div class="panel-box" style="border-color: var(--volt); box-shadow: 5px 5px 0px var(--volt);">
+      <div class="panel-head">
+        <h2><svg class="ico" style="color:var(--volt);"><use href="#i-sparkles"/></svg> <span data-i18n="agenda2027Title"></span></h2>
+        <span class="badge-volt">2027 // SAVE THE DATES</span>
+      </div>
+      <p style="font-size:0.78rem; color:var(--ink-2); margin-bottom:14px;" data-i18n="agenda2027Intro"></p>
+      <div id="agenda2027List"></div>
+      <div style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--border-strong); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <span style="font-size:0.74rem; color:var(--volt); font-weight:700; text-transform:uppercase;" data-i18n="agenda2027Cta"></span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a class="ig-link-pill" href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer">
+            <svg class="ico ico-sm"><use href="#i-camera"/></svg>
+            <span>@korean_adoptees_in_belgium</span>
+          </a>
+          <a class="ig-link-pill" href="https://www.facebook.com/KoreanAdopteesinBelgium" target="_blank" rel="noopener noreferrer">
+            <svg class="ico ico-sm"><use href="#i-sparkles"/></svg>
+            <span>Facebook // KAB</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gala-grid gala-grid-2">
+      <div class="panel-box">
+        <div class="panel-head">
+          <h2><svg class="ico"><use href="#i-calendar"/></svg> <span data-i18n="progTitle"></span></h2>
+          <span class="badge-volt">12.12.2026</span>
+        </div>
+        <div id="programTimelineList"></div>
+      </div>
+
+      <div>
+        <div class="panel-box">
+          <div class="panel-head">
+            <h2><svg class="ico"><use href="#i-crown"/></svg> <span data-i18n="highlightsTitle"></span></h2>
+            <span class="badge-volt">21:00</span>
+          </div>
+          <div id="highlightsContent" style="font-size:0.78rem; color:var(--ink-2); line-height:1.6;"></div>
+        </div>
+
+        <div class="panel-box" style="border-color: var(--volt);">
+          <div class="panel-head">
+            <h2><svg class="ico" style="color:var(--volt);"><use href="#i-camera"/></svg> <span data-i18n="socialContestTitle"></span></h2>
+            <span class="badge-volt">INSTAGRAM & FB</span>
+          </div>
+          <div id="photoContestContent" style="font-size:0.78rem; color:var(--ink-2); line-height:1.6;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DJ / SONG REQUESTS TAB -->
+  <section id="view-dj" class="view-section">
+    <div class="gala-grid gala-grid-2">
+      <div class="panel-box">
+        <div class="panel-head">
+          <h2><svg class="ico"><use href="#i-music"/></svg> <span data-i18n="djTitle"></span></h2>
+          <span class="badge-volt">22:00 LET'S DANCE</span>
+        </div>
+        <p style="font-size:0.76rem; color:var(--ink-2); margin-bottom:12px;" data-i18n="djSubtitle"></p>
+        <div class="fg">
+          <label data-i18n="songModeLabel"></label>
+          <div class="mode-switch-bar">
+            <button type="button" class="mode-choice-btn mode-dj active" id="modePickDj" data-song-mode="dj">🎧 <span data-i18n="modeDjLabel"></span></button>
+            <button type="button" class="mode-choice-btn mode-karaoke" id="modePickKaraoke" data-song-mode="karaoke">🎤 <span data-i18n="modeKaraokeLabel"></span></button>
+          </div>
+        </div>
+        <div class="fg">
+          <label data-i18n="songTitleLabel"></label>
+          <input type="text" id="songTitleInput" class="input" maxlength="60" placeholder="Ex: APT. / Gangnam Style / Alors on danse" />
+        </div>
+        <div class="fg">
+          <label data-i18n="songArtistLabel"></label>
+          <input type="text" id="songArtistInput" class="input" maxlength="50" placeholder="Ex: ROSÉ & Bruno Mars" />
+        </div>
+        <button class="btn-primary" id="submitSongBtn"><svg class="ico ico-sm"><use href="#i-plus"/></svg> <span data-i18n="songSubmitBtn"></span></button>
+        <p style="font-size:0.68rem; color:var(--ink-2); margin-top:8px;" id="songQuotaText"></p>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-head" style="flex-wrap:wrap;">
+          <h2><span data-i18n="djPlaylistTitle"></span></h2>
+          <span class="badge-volt" id="songsCountBadge">0</span>
+        </div>
+        <div class="filter-pills-row" style="margin-bottom:12px;">
+          <button type="button" class="filter-pill-btn active" id="filterSongsAll" data-song-filter="all" data-i18n="filterAll"></button>
+          <button type="button" class="filter-pill-btn" id="filterSongsDj" data-song-filter="dj">🎧 DJ</button>
+          <button type="button" class="filter-pill-btn" id="filterSongsKaraoke" data-song-filter="karaoke">🎤 Karaoké</button>
+        </div>
+        <div id="songsListContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PHOTO WALL & BLIND TEST TAB -->
+  <section id="view-wall" class="view-section">
+    <!-- Live Blind Test par Table / Équipe (Buzzer DJ) -->
+    <div class="panel-box" style="border-color: var(--volt);">
+      <div class="panel-head">
+        <h2><svg class="ico" style="color:var(--volt);"><use href="#i-zap"/></svg> <span>BLIND TEST // PAR TABLE</span></h2>
+        <span class="badge-volt" id="btBadge">EN ATTENTE</span>
+      </div>
+      <p style="font-size:0.74rem; color:var(--ink-2); margin-bottom:10px;" data-i18n="btTeamIntro"></p>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <input type="text" id="btTeamInput" class="input" maxlength="28" data-i18n-placeholder="btTeamPlaceholder" style="margin-bottom:0;" />
+        <button class="btn-ghost volt-accent" id="btSaveTeamBtn" style="white-space:nowrap;">OK</button>
+      </div>
+      <div id="btGuestContainer"></div>
+      <div id="btLeaderboardBox" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border); display:none;">
+        <div style="font-size:0.68rem; font-weight:700; color:var(--volt); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">🏆 CLASSEMENT DES TABLES</div>
+        <div id="btLeaderboardList"></div>
+      </div>
+    </div>
+
+    <!-- Photo Wall Live -->
+    <div class="panel-box">
+      <div class="panel-head" style="flex-wrap:wrap;">
+        <h2><svg class="ico"><use href="#i-camera"/></svg> <span>PHOTO WALL // #KABGala2026</span></h2>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn-ghost volt-accent" id="openWallSlideshowBtn" style="padding:5px 10px; font-size:0.68rem;">
+            <svg class="ico ico-sm"><use href="#i-play"/></svg> <span data-i18n="wallSlideshowBtn"></span>
+          </button>
+          <span class="badge-volt" id="wallPhotosBadge">0</span>
+        </div>
+      </div>
+      <p style="font-size:0.76rem; color:var(--ink-2); margin-bottom:12px;" data-i18n="wallDesc"></p>
+      <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:16px;">
+        <input type="file" id="wallPhotoInput" class="input" accept="image/*" />
+        <input type="text" id="wallCaptionInput" class="input" maxlength="60" data-i18n-placeholder="wallCaptionPlaceholder" />
+        <button class="btn-primary" id="uploadWallPhotoBtn"><svg class="ico ico-sm"><use href="#i-plus"/></svg> <span data-i18n="wallUploadBtn"></span></button>
+      </div>
+      <div class="wall-grid" id="wallPhotosGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. LIVE RESULTS TAB (SCREEN / PROJECTOR MODE) -->
   <section id="view-results" class="view-section">
     <div class="kab-section-stamp"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
-  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
-  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
-  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
-  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
-  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
-  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
-</svg><span>KAB • LIVE RESULTS</span></div>
+      <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+      <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+      <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+      <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+      <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+      <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+    </svg><span>KAB • LIVE RESULTS</span></div>
+
     <div class="results-bar">
       <div class="total-box">
-        <span data-i18n="resultsPercentOnlyLabel"></span>
+        <span data-i18n="totalVotes"></span>
+        <strong id="totalVotesCount">0</strong>
       </div>
       <div class="actions-row">
         <button class="btn-ghost volt-accent" id="openSlideshowBtn"><svg class="ico ico-sm"><use href="#i-play"/></svg> <span data-i18n="slideshowBtn"></span></button>
+        <button class="btn-ghost" id="openWallSlideshowResBtn"><svg class="ico ico-sm"><use href="#i-camera"/></svg> <span data-i18n="wallSlideshowBtn"></span></button>
         <button class="btn-ghost" id="soundToggleBtn"></button>
         <button class="btn-ghost" id="toggleSuspenseBtn"></button>
-        <button class="btn-ghost q-accent" id="revealQueenBtn"><svg class="ico ico-sm"><use href="#i-crown"/></svg> <span data-i18n="revealQueenBtn"></span></button>
-        <button class="btn-ghost k-accent" id="revealKingBtn"><svg class="ico ico-sm"><use href="#i-crown"/></svg> <span data-i18n="revealKingBtn"></span></button>
+        <button class="btn-ghost volt-accent" id="revealCoupleBtn"><svg class="ico ico-sm"><use href="#i-crown"/></svg> <span data-i18n="revealCoupleBtn"></span></button>
         <button class="btn-ghost" id="fullscreenBtn"><svg class="ico ico-sm"><use href="#i-expand"/></svg> <span data-i18n="fullscreen"></span></button>
       </div>
     </div>
@@ -1147,7 +1567,10 @@
       <div class="suspense-layer">
         <div style="font-size:0.74rem; letter-spacing:0.2em; color:var(--volt); margin-bottom:6px;">KAB // ANTWERP // LIVE</div>
         <h3 style="font-family:'Syne',sans-serif; font-size: clamp(1.6rem,4vw,2.6rem); font-weight:800; text-transform:uppercase;" data-i18n="suspenseTitle"></h3>
-        <p style="color: var(--ink-2); max-width: 400px; font-size:0.82rem; margin-top:6px;" data-i18n="suspenseDesc"></p>
+        <p style="color: var(--ink-2); max-width: 420px; font-size:0.82rem; margin-top:6px;" data-i18n="suspenseDesc"></p>
+        <div style="margin-top:12px; padding:8px 16px; border:1px solid var(--volt); background:#050505; color:var(--volt); font-size:0.85rem; font-weight:700;">
+          <span data-i18n="totalVotes"></span> <span id="suspenseVotesCount">0</span>
+        </div>
         <div class="qr-box"><img id="projectorQrImg" alt="QR Code Vote" /></div>
         <p style="color: var(--volt); font-size: 0.8rem; font-weight: 700; text-transform:uppercase;" data-i18n="scanToVote"></p>
       </div>
@@ -1181,16 +1604,17 @@
     </div>
   </section>
 
-  <!-- 3. STAFF / ADMIN TAB -->
+  <!-- 6. STAFF / ADMIN TAB -->
   <section id="view-admin" class="view-section">
     <div class="kab-section-stamp"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
-  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
-  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
-  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
-  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
-  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
-  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
-</svg><span>KAB • STAFF CONSOLE</span></div>
+      <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+      <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+      <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+      <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+      <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+      <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+    </svg><span>KAB • STAFF CONSOLE</span></div>
+
     <div id="adminPinCard" class="admin-box" style="max-width: 380px; text-align: center;">
       <h2 style="justify-content:center;"><svg class="ico"><use href="#i-lock"/></svg> <span data-i18n="staffAccess"></span></h2>
       <p style="color: var(--ink-2); font-size: 0.8rem; margin-bottom: 16px;" data-i18n="enterPin"></p>
@@ -1209,12 +1633,16 @@
         <div class="actions-row">
           <button class="btn-ghost" id="toggleVotingLockBtn"></button>
           <button class="btn-ghost" id="toggleGlobalSuspenseBtn"></button>
+          <button class="btn-ghost volt-accent" id="adminRevealCoupleBtn"><svg class="ico ico-sm"><use href="#i-crown"/></svg> <span data-i18n="revealCoupleBtn"></span></button>
+          <button class="btn-ghost" id="adminSlideshowBtn"><svg class="ico ico-sm"><use href="#i-play"/></svg> <span data-i18n="slideshowBtn"></span></button>
+          <button class="btn-ghost" id="adminWallSlideshowBtn"><svg class="ico ico-sm"><use href="#i-camera"/></svg> <span data-i18n="wallSlideshowBtn"></span></button>
           <button class="btn-ghost" id="printQrPosterBtn"><svg class="ico ico-sm"><use href="#i-printer"/></svg> <span data-i18n="printQrBtn"></span></button>
           <button class="btn-ghost" id="exportCsvBtn"><svg class="ico ico-sm"><use href="#i-download"/></svg> <span data-i18n="exportCsvBtn"></span></button>
           <button class="btn-ghost" id="exportNotesBtn"><svg class="ico ico-sm"><use href="#i-download"/></svg> <span data-i18n="exportNotesBtn"></span></button>
           <button class="btn-ghost" id="resetMyVoteBtn"><svg class="ico ico-sm"><use href="#i-refresh"/></svg> <span data-i18n="resetMyDevice"></span></button>
           <button class="btn-ghost danger" id="resetAllVotesBtn"><svg class="ico ico-sm"><use href="#i-trash"/></svg> <span data-i18n="resetAllBtn"></span></button>
         </div>
+
         <div style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
           <div class="fg" style="margin-bottom:8px;">
             <label data-i18n="flashLabel"></label>
@@ -1227,6 +1655,24 @@
         </div>
       </div>
 
+      <!-- Blind Test Staff Control (Réponses écrites Artiste + Titre par Table) -->
+      <div class="admin-box">
+        <h2><svg class="ico"><use href="#i-zap"/></svg> <span>BLIND TEST // RÉPONSES PAR TABLE</span></h2>
+        <p style="font-size:0.72rem; color:var(--ink-2); margin-bottom:10px;">
+          1. Le DJ lance un morceau. 2. Cliquez sur <strong>Nouvelle manche</strong> : les tables écrivent <em>Artiste + Titre</em>. 3. Leurs réponses arrivent ci-dessous (du plus rapide au plus lent) : cliquez <strong>+1 pt</strong> sur les bonnes réponses !
+        </p>
+        <div class="actions-row" style="margin-bottom:10px;">
+          <button class="btn-ghost volt-accent" id="btNewRoundBtn">🔔 Nouvelle manche (Ouvrir)</button>
+          <button class="btn-ghost danger" id="btCloseRoundBtn">🔒 Fermer manche</button>
+          <button class="btn-ghost" id="btResetScoresBtn">🗑️ Reset scores</button>
+        </div>
+        <div id="adminBtStatus" style="padding:10px 12px; background:var(--bg); border:1px solid var(--border); font-size:0.8rem; font-weight:700; color:var(--volt); margin-bottom:10px;">
+          Blind test en pause.
+        </div>
+        <div id="adminBtAnswersList" style="max-height:260px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- Add Contestant -->
       <div class="admin-box">
         <h2><svg class="ico"><use href="#i-plus"/></svg> <span data-i18n="addContestant"></span></h2>
         <form id="addContestantForm">
@@ -1267,28 +1713,42 @@
         </form>
       </div>
 
+      <!-- Contestants Management -->
       <div class="admin-box">
         <h2 style="margin-bottom: 8px;"><span data-i18n="manageList"></span></h2>
         <p style="font-size:0.72rem; color:var(--ink-2); margin-bottom:12px;" data-i18n="backupVoteHint"></p>
         <div id="adminContestantsList"></div>
       </div>
+
+      <!-- Backend Vote Audit (Qui a voté pour qui) -->
+      <div class="admin-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <h2 style="margin:0;"><svg class="ico"><use href="#i-eye"/></svg> <span>BACKEND AUDIT // QUI A VOTÉ POUR QUI</span></h2>
+          <button class="btn-ghost" id="refreshAuditBtn"><svg class="ico ico-sm"><use href="#i-refresh"/></svg> Refresh</button>
+        </div>
+        <p style="font-size:0.72rem; color:var(--ink-2); margin-bottom:10px;">
+          Historique détaillé enregistré dans Firestore (<code>kab_gala_2026_vote_logs</code>) : appareil, heure et candidat choisi.
+        </p>
+        <div id="voteAuditContainer" style="max-height:260px; overflow-y:auto;"></div>
+      </div>
     </div>
   </section>
 </div>
 
-<!-- Fullscreen Dinner Slideshow Overlay (No Scores + Corner QR) -->
+<!-- Fullscreen Dinner Slideshow Overlay (Desktop & Projector) -->
 <div class="slideshow-stage" id="slideshowStage">
   <div class="slide-top">
     <div style="display:flex;align-items:center;gap:10px;"><svg style="height:34px;width:auto;" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="KAB">
-  <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
-  <circle cx="67" cy="74" r="14" fill="#2962FF"/>
-  <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
-  <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
-  <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
-  <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
-</svg><span style="font-size:0.82rem; font-weight:700; letter-spacing:0.14em; color:var(--volt);">KAB — KOREAN ADOPTEES IN BELGIUM // HANBOK CONTEST ‘26</span></div>
+      <circle cx="94" cy="34" r="26" fill="#D4FF00"/>
+      <circle cx="67" cy="74" r="14" fill="#2962FF"/>
+      <circle cx="107" cy="68" r="19" fill="#FF2A4B"/>
+      <text x="64" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#FF2A4B" text-anchor="middle">K</text>
+      <text x="90" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#F4F4F0" text-anchor="middle">A</text>
+      <text x="116" y="128" font-family="Syne, Arial, sans-serif" font-weight="800" font-size="38" fill="#D4FF00" text-anchor="middle">B</text>
+    </svg><span style="font-size:0.82rem; font-weight:700; letter-spacing:0.14em; color:var(--volt);">KAB — KOREAN ADOPTEES IN BELGIUM // HANBOK CONTEST ‘26</span></div>
     <button class="btn-ghost" id="closeSlideshowBtn"><svg class="ico ico-sm"><use href="#i-close"/></svg> <span data-i18n="closeReveal"></span></button>
   </div>
+  <div class="slide-flash-bar" id="slideFlashBar"></div>
 
   <div class="slide-body">
     <div class="slide-photo-frame" id="slideContent"></div>
@@ -1300,8 +1760,12 @@
     </div>
   </div>
 
-  <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--ink-2); border-top:1px solid var(--border); padding-top:10px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--ink-2); border-top:1px solid var(--border-strong); padding-top:12px;">
     <span>DE ARK // ANTWERP // 12.12.2026</span>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <span style="color:var(--volt); font-weight:700; border:1px solid var(--volt); padding:4px 10px;">⏳ <span id="slideCountdownText">JUSQU'À 21:00</span></span>
+      <span style="color:var(--ink); font-weight:700; border:1px solid var(--border-strong); padding:4px 10px;">🗳️ VOTES : <strong id="slideTotalVotes" style="color:var(--volt);">0</strong></span>
+    </div>
     <span id="slideCounter">01 / 04</span>
   </div>
 </div>
@@ -1381,20 +1845,20 @@
   </div>
 </div>
 
-<!-- Dramatic 10-Second Reveal Stage (Supports Ties!) -->
+<!-- Dramatic 10-Second Reveal Stage (Royal Couple Together + Individual + Ties) -->
 <div class="reveal-stage" id="revealStage">
   <div id="revealStageInner"></div>
   <button class="btn-ghost" id="closeRevealBtn" style="margin-top: 26px; display:none;" data-i18n="closeReveal"></button>
 </div>
 
-  <footer class="kab-footer-credit">
-    <div><strong>KAB</strong> • Korean Adoptees in Belgium</div>
-    <div>
-      <a href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer" style="color:var(--volt);text-decoration:none;font-weight:700;">Instagram</a>
-       • 
-      <a href="https://www.facebook.com/KoreanAdopteesinBelgium" target="_blank" rel="noopener noreferrer" style="color:var(--volt);text-decoration:none;font-weight:700;">Facebook</a>
-    </div>
-  </footer>
+<footer class="kab-footer-credit">
+  <div><strong>KAB</strong> • Korean Adoptees in Belgium</div>
+  <div>
+    <a href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer" style="color:var(--volt);text-decoration:none;font-weight:700;">Instagram</a>
+    •
+    <a href="https://www.facebook.com/KoreanAdopteesinBelgium" target="_blank" rel="noopener noreferrer" style="color:var(--volt);text-decoration:none;font-weight:700;">Facebook</a>
+  </div>
+</footer>
 
 <div class="toast" id="toast"></div>
 
@@ -1406,7 +1870,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   // =========================================================================
-  // CONFIGURATION FIREBASE — REMPLACEZ PAR VOS CLÉS (voir README.md)
+  // CONFIGURATION FIREBASE (VOTRE PROJET KAB GALA 2026)
   // =========================================================================
   const firebaseConfig = {
     apiKey: "AIzaSyCLXjvUZzTi0_An9Og3RxJXffZJ82nZmFU",
@@ -1417,11 +1881,18 @@
     messagingSenderId: "80188394921",
     appId: "1:80188394921:web:f65f7715401cbd5b4148b8"
   };
+
   const ADMIN_PIN = "2026";
   const COLLECTION_NAME = "kab_gala_2026_contestants";
   const NOTES_COLLECTION = "kab_gala_2026_notes";
   const SETTINGS_COLLECTION = "kab_gala_2026_settings";
   const REACTIONS_COLLECTION = "kab_gala_2026_reactions";
+  const VOTE_LOGS_COLLECTION = "kab_gala_2026_vote_logs";
+  const SONGS_COLLECTION = "kab_gala_2026_songs";
+  const WALL_COLLECTION = "kab_gala_2026_wall";
+  const BT_TEAMS_COLLECTION = "kab_gala_2026_bt_teams";
+  const BT_ANSWERS_COLLECTION = "kab_gala_2026_bt_answers";
+
   const VOTE_KEY_QUEEN = "kab_gala_2026_voted_queen";
   const VOTE_KEY_KING = "kab_gala_2026_voted_king";
   const DEMO_STORAGE_KEY = "kab_gala_2026_demo_v18";
@@ -1430,44 +1901,119 @@
   const LANG_STORAGE_KEY = "kab_gala_2026_lang";
   const DEADLINE_ISO = "2026-12-12T21:00:00+01:00";
 
+  // Empreinte anonyme appareil (pour le suivi backend "qui a voté pour qui")
+  function getDeviceId() {
+    let id = localStorage.getItem("kab_device_uid");
+    if (!id) {
+      id = "dev_" + Math.random().toString(36).slice(2, 8) + "_" + Date.now().toString(36).slice(-4);
+      localStorage.setItem("kab_device_uid", id);
+    }
+    return id;
+  }
+  const DEVICE_UID = getDeviceId();
+
   const I18N = {
     fr: {
       infoRule: "1 Reine + 1 Roi",
       deadlineLabel: "Jusqu'à 21:00",
+      bigCountdownLabel: "FIN DES VOTES (12.12 — 21:00)",
       countdownPrefix: "Fin dans",
       votingClosedPill: "Clôturé",
-      votingClosedMsg: "Les votes sont clôturés — rendez-vous devant l'écran pour la révélation.",
-      headerSubtitle: "Vote for your Hanbok Yeowang (여왕) & Hanbok Wang (왕) — Chukje ‘26 live at De Ark, Antwerp.",
+      votingClosedMsg: "Les votes sont clôturés (21:00) — rendez-vous devant l'écran pour la révélation.",
+      headerSubtitle: "Vote for your Hanbok Queen (여왕) & Hanbok King (왕) — Chukje ‘26 live at De Ark, Antwerp.",
       syncLive: "LIVE",
       syncDemo: "DEMO",
       tabVote: "Voter",
+      tabProgram: "Agenda",
+      tabDj: "DJ",
+      tabWall: "Wall",
       tabResults: "Live",
       tabAdmin: "Staff",
-      stepQueen: "Hanbok Yeowang",
-      stepKing: "Hanbok Wang",
+      stepQueen: "Hanbok Queen",
+      stepKing: "Hanbok King",
       stepDuo: "Royal Pass",
       searchPlaceholder: "Filtrer par numéro (#04) ou prénom…",
       duoTitle: "CHUKJE ROYAL PICK",
       duoSubtitle: "Vote enregistré. Révélation sur scène à 21:00.",
-      duoQueenRole: "01 // HANBOK YEOWANG 여왕",
-      duoKingRole: "02 // HANBOK WANG 왕",
-      duoPickQueen: "Pick Yeowang 여왕",
-      duoPickKing: "Pick Wang 왕",
+      duoQueenRole: "01 // HANBOK QUEEN 여왕",
+      duoKingRole: "02 // HANBOK KING 왕",
+      duoPickQueen: "Pick Queen 여왕",
+      duoPickKing: "Pick King 왕",
       downloadPassBtn: "Télécharger mon Pass (PNG Story)",
       browseAllBtn: "Revoir tous les candidats",
       liveReactTitle: "Envoyer une réaction sur l'écran géant",
+      progTitle: "Programme du Gala",
+      highlightsTitle: "Concours & Tombola",
+      socialContestTitle: "Concours Photo Réseaux // #KABGala2026",
+      wallSlideshowBtn: "Diaporama Wall",
+      agenda2027Title: "Programme KAB — Premier semestre 2027",
+      agenda2027Intro: "Découvrez les prochains rendez-vous de notre association pour bien démarrer l'année 2027 :",
+      agenda2027Cta: "Suivez-nous pour ne manquer aucun event 2027 :",
+      agenda2027: [
+        {
+          date: "SAM. 6 FÉV. 2027",
+          title: "KAB시다! (Spécial Seollal / 설날)",
+          desc: "Envie de lancer l'année lunaire en beauté ? Venez fêter Seollal ensemble lors de notre nouveau rendez-vous KAB시다! (« Allons-y ! »). Au programme : un moment 100 % convivialité pour se retrouver autour d'un bon dîner, d'un karaoké (Noraebang), de jeux d'arcade ou d'une sortie musée. Le concept change à chaque édition, mais la promesse reste la même : 먹자, 가자, 재미있다! (On mange, on y va, on s'amuse !). Ne manquez pas cette occasion de célébrer le Nouvel An coréen dans une ambiance survoltée — une seule règle : il faut venir !"
+        },
+        {
+          date: "20 FÉV. 2027",
+          title: "Atelier de Maedeup avec Seika Lee",
+          desc: "Initiez-vous à l'art des nœuds décoratifs traditionnels coréens (motif obeolgarakji) au KERC. Deux sessions au choix : de 10h00 à 12h00 ou de 13h00 à 15h00."
+        },
+        {
+          date: "MARS 2027",
+          title: "Atelier de cuisine & rencontre avec Ae Jin Huys (MOKJA!)",
+          desc: "Rendez-vous à Gand pour un atelier culinaire autour de la gastronomie coréenne et la présentation du dernier livre de la cheffe et auteure Ae Jin Huys (date exacte à confirmer)."
+        },
+        {
+          date: "22 MAI 2027",
+          title: "BBQ annuel et fête de fin des cours de langue",
+          desc: "Retrouvons-nous en toute convivialité pour notre traditionnel barbecue annuel et célébrer ensemble la fin de l'année des cours de langue !"
+        }
+      ],
+      timeline: [
+        { time: "18:00", title: "Ouverture des portes", sub: "Accueil à De Ark, Antwerp" },
+        { time: "18:30", title: "Réception", sub: "Verre de bienvenue & photo à l'arrivée pour les hanboks" },
+        { time: "19:00", title: "Discours de bienvenue", sub: "Par notre présidente Sophie Jonot" },
+        { time: "19:30", title: "Dîner Buffet", sub: "Bars asiatique-coréen & belge • Vins, bières et softs inclus jusqu'à 22:00" },
+        { time: "21:00", title: "Couronnement Roi & Reine + Tombola", sub: "Clôture des votes à 21h00 & tirage des lots" },
+        { time: "22:00", title: "LET'S DANCE !", sub: "Soirée dansante • Boissons non incluses (jetons disponibles)" },
+        { time: "02:00", title: "Fin de la soirée", sub: "Merci d'avoir célébré avec KAB !" }
+      ],
+      highlightsHtml: "• <strong>Concours de Hanbok :</strong> Porter un hanbok est super, mais facultatif ! Vote ouvert jusqu'à <strong>21h00</strong> pour élire le Roi & la Reine (magnifique prix à gagner).<br><br>• <strong>Tombola :</strong> Tentez votre chance pour gagner un bon pour un <strong>restaurant 2 étoiles Michelin</strong>, un <strong>atelier kimchi</strong>, et d'autres surprises !",
+      photoContestHtml: "1. Suivez <strong>@korean_adoptees_in_belgium</strong> (Instagram) ou <strong>KAB - Korean Adoptees in Belgium</strong> (Facebook).<br>2. Partagez vos photos en nous taguant avec <strong>#KABGala2026</strong>.<br>3. Gagnant annoncé la semaine prochaine ! (Compte privé ? Envoyez votre photo en DM).",
+      practicalHtml: "• <strong>Zone de basses émissions (LEZ) :</strong> Vérifiez votre véhicule sur <em>lez.antwerpen.be</em>.<br>• <strong>Parkings conseillés :</strong> Q-Park Godefriduskaai (Zeevaartstraat 11) & Parking Hangar 26 (Rijnkaai 94). Stationnement payant limité en rue.<br>• <strong>RGPD :</strong> Des photos sont prises durant la soirée pour nos réseaux sociaux.",
+      djTitle: "DJ & Karaoké",
+      djSubtitle: "Choisissez DJ (22:00 Dance) ou Karaoké, proposez un titre et votez (+1) pour les meilleures idées !",
+      songModeLabel: "Destination de la chanson",
+      modeDjLabel: "Playlist DJ (22:00)",
+      modeKaraokeLabel: "Liste Karaoké",
+      filterAll: "Tout voir",
+      songTitleLabel: "Titre de la chanson",
+      songArtistLabel: "Artiste",
+      songSubmitBtn: "Envoyer au DJ",
+      djPlaylistTitle: "Playlist des invités",
+      btStandbyMsg: "En attente du prochain morceau lancé par le DJ...",
+      btTeamIntro: "Un téléphone par table ! Choisissez votre nom d'équipe, puis écrivez l'artiste et le titre dès que le DJ lance le morceau.",
+      btArtistPlaceholder: "Artiste (ex: ROSÉ & Bruno Mars)",
+      btTitlePlaceholder: "Titre de la chanson (ex: APT.)",
+      btSendAnswerBtn: "Envoyer la réponse",
+      btTeamPlaceholder: "Nom de table (ex: Table 4 - Kimchi Gang)",
+      wallDesc: "Partagez vos photos du gala ou du photobooth en direct (max 3 photos par appareil, compression auto).",
+      wallCaptionPlaceholder: "Petit mot ou #Table (optionnel)",
+      wallUploadBtn: "Publier sur le Wall",
       resultsQueenTitle: "Hanbok Yeowang // 여왕",
       resultsKingTitle: "Hanbok Wang // 왕",
       leaderTag: "LEADER",
       voteBtn: "Voter [+]",
       votedBtn: "Validé [✓]",
       totalVotes: "Total votes :",
-      resultsPercentOnlyLabel: "RÉSULTATS EN POURCENTAGE (%)",
       slideshowBtn: "Diaporama",
       hideResults: "Suspense",
       revealResults: "Révéler",
-      revealQueenBtn: "Reveal Yeowang (10s)",
-      revealKingBtn: "Reveal Wang (10s)",
+      revealCoupleBtn: "Reveal Couple (10s)",
+      revealQueenBtn: "Reveal Queen (10s)",
+      revealKingBtn: "Reveal King (10s)",
       soundOn: "Son ON",
       soundOff: "Son OFF",
       fullscreen: "Plein écran",
@@ -1477,8 +2023,9 @@
       notesWallTitle: "Petits mots du public",
       notePlaceholder: "Un petit mot pour ce candidat ? (optionnel)",
       closeReveal: "Fermer",
-      winnerQueenBanner: "CHUKJE ‘26 // HANBOK YEOWANG 여왕",
-      winnerKingBanner: "CHUKJE ‘26 // HANBOK WANG 왕",
+      winnerCoupleBanner: "CHUKJE ‘26 // ROYAL DUO — QUEEN & KING",
+      winnerQueenBanner: "CHUKJE ‘26 // HANBOK QUEEN 여왕",
+      winnerKingBanner: "CHUKJE ‘26 // HANBOK KING 왕",
       tieLabel: "EX-ÆQUO // ÉGALITÉ PARFAITE",
       staffAccess: "Accès Staff",
       enterPin: "Code PIN requis pour gérer la soirée.",
@@ -1546,40 +2093,104 @@
     nl: {
       infoRule: "1 Vrouw + 1 Man",
       deadlineLabel: "Tot 21:00",
+      bigCountdownLabel: "EINDE STEMMING (12.12 — 21:00)",
       countdownPrefix: "Einde in",
       votingClosedPill: "Gesloten",
-      votingClosedMsg: "Stemming gesloten — kijk naar het grote scherm voor de onthulling.",
-      headerSubtitle: "Vote for your Hanbok Yeowang (여왕) & Hanbok Wang (왕) — Chukje ‘26 live at De Ark, Antwerp.",
+      votingClosedMsg: "Stemming gesloten (21:00) — kijk naar het grote scherm voor de onthulling.",
+      headerSubtitle: "Vote for your Hanbok Queen (여왕) & Hanbok King (왕) — Chukje ‘26 live at De Ark, Antwerp.",
       syncLive: "LIVE",
       syncDemo: "DEMO",
       tabVote: "Stemmen",
+      tabProgram: "Agenda",
+      tabDj: "DJ",
+      tabWall: "Wall",
       tabResults: "Live",
       tabAdmin: "Staff",
-      stepQueen: "Hanbok Yeowang",
-      stepKing: "Hanbok Wang",
+      stepQueen: "Hanbok Queen",
+      stepKing: "Hanbok King",
       stepDuo: "Royal Pass",
       searchPlaceholder: "Zoek op nummer (#04) of naam…",
       duoTitle: "CHUKJE ROYAL PICK",
       duoSubtitle: "Stem opgeslagen. Onthulling op het podium om 21:00.",
-      duoQueenRole: "01 // HANBOK YEOWANG 여왕",
-      duoKingRole: "02 // HANBOK WANG 왕",
-      duoPickQueen: "Pick Yeowang 여왕",
-      duoPickKing: "Pick Wang 왕",
+      duoQueenRole: "01 // HANBOK QUEEN 여왕",
+      duoKingRole: "02 // HANBOK KING 왕",
+      duoPickQueen: "Pick Queen 여왕",
+      duoPickKing: "Pick King 왕",
       downloadPassBtn: "Download mijn Pass (PNG Story)",
       browseAllBtn: "Bekijk alle deelnemers",
       liveReactTitle: "Stuur een live reactie naar het grote scherm",
+      progTitle: "Programma van het Gala",
+      highlightsTitle: "Wedstrijd & Tombola",
+      socialContestTitle: "Social Photo Contest // #KABGala2026",
+      wallSlideshowBtn: "Wall Diavoorstelling",
+      agenda2027Title: "KAB Agenda — Eerste semester 2027",
+      agenda2027Intro: "Ontdek de volgende afspraken van onze vereniging om 2027 goed te starten:",
+      agenda2027Cta: "Volg ons om geen enkel 2027-event te missen:",
+      agenda2027: [
+        {
+          date: "ZAT. 6 FEB. 2027",
+          title: "KAB시다! (Seollal Special / 설날)",
+          desc: "Zin om het maanjaar feestelijk in te zetten? Vier samen Seollal tijdens onze nieuwe ontmoeting KAB시다! ('Let's go!'). 100% gezelligheid: samen eten, karaoke (Noraebang), arcadespellen of een museumbezoek. Het concept wisselt per editie, maar de belofte blijft dezelfde: 먹자, 가자, 재미있다! (Eten, gaan, plezier maken!). Eén regel: kom gewoon mee vieren!"
+        },
+        {
+          date: "20 FEB. 2027",
+          title: "Maedeup-workshop met Seika Lee",
+          desc: "Maak kennis met de traditionele Koreaanse knoopkunst (obeolgarakji-motief) in het KERC. Keuze uit twee sessies: 10u00–12u00 of 13u00–15u00."
+        },
+        {
+          date: "MAART 2027",
+          title: "Kookworkshop & ontmoeting met Ae Jin Huys (MOKJA!)",
+          desc: "Afspraak in Gent voor een culinaire workshop rond de Koreaanse keuken en de voorstelling van het nieuwste boek van chef en auteur Ae Jin Huys (exacte datum volgt)."
+        },
+        {
+          date: "22 MEI 2027",
+          title: "Jaarlijkse BBQ & slotfeest taalcursussen",
+          desc: "Kom gezellig samen voor onze traditionele jaarlijkse barbecue en vier het einde van het taallesjaar!"
+        }
+      ],
+      timeline: [
+        { time: "18:00", title: "Deuren open", sub: "Welkom in De Ark, Antwerpen" },
+        { time: "18:30", title: "Receptie", sub: "Welkomstdrankje & hanbok-foto bij binnenkomst" },
+        { time: "19:00", title: "Speech", sub: "Door onze voorzitster Sophie Jonot" },
+        { time: "19:30", title: "Diner", sub: "Aziatisch-Koreaanse en Belgische foodbars • Wijn, bier en frisdrank inbegrepen tot 22:00" },
+        { time: "21:00", title: "Hanbok King & Queen kroning + Tombola", sub: "Stemmen sluit om 21u00 & prijzentrekking" },
+        { time: "22:00", title: "LET'S DANCE!", sub: "Feest! Dranken niet inbegrepen (drankbonnen verkrijgbaar)" },
+        { time: "02:00", title: "Einde", sub: "Bedankt voor een bijzondere avond!" }
+      ],
+      highlightsHtml: "• <strong>Hanbok-wedstrijd:</strong> In hanbok komen is geweldig, maar geen verplichting! Stemmen kan tot <strong>21u</strong> voor King & Queen (mooie prijs!).<br><br>• <strong>Tombola:</strong> Win een waardebon voor een <strong>tweesterren-Michelinrestaurant</strong>, een <strong>kimchi-workshop</strong> en meer!",
+      photoContestHtml: "1. Volg <strong>@korean_adoptees_in_belgium</strong> (Instagram) of <strong>KAB - Korean Adoptees in Belgium</strong> (Facebook).<br>2. Deel je foto's, tag ons en gebruik <strong>#KABGala2026</strong>.<br>3. Winnaar volgende week bekendgemaakt! (Privéaccount? Stuur via DM).",
+      practicalHtml: "• <strong>Lage-emissiezone (LEZ):</strong> Controleer je voertuig via <em>lez.antwerpen.be</em>.<br>• <strong>Parkeeropties:</strong> Q-Park Godefriduskaai (Zeevaartstraat 11) & Parking Hangar 26 (Rijnkaai 94). Beperkt betalend straatparkeren.<br>• <strong>GDPR:</strong> Tijdens de avond worden foto's genomen voor onze social media.",
+      djTitle: "DJ & Karaoke",
+      djSubtitle: "Kies DJ (22:00 Dance) of Karaoke, stuur een nummer in en like (+1) de favorieten!",
+      songModeLabel: "Bestemming van het nummer",
+      modeDjLabel: "DJ Playlist (22:00)",
+      modeKaraokeLabel: "Karaoke Lijst",
+      filterAll: "Alles tonen",
+      songTitleLabel: "Titel van het nummer",
+      songArtistLabel: "Artiest",
+      songSubmitBtn: "Stuur naar DJ",
+      djPlaylistTitle: "Gasten Playlist",
+      btStandbyMsg: "Wachten op het volgende nummer van de DJ...",
+      btTeamIntro: "Eén telefoon per tafel! Kies je teamnaam en typ de artiest + titel zodra de DJ het nummer start.",
+      btArtistPlaceholder: "Artiest (bv. ROSÉ & Bruno Mars)",
+      btTitlePlaceholder: "Titel van het nummer (bv. APT.)",
+      btSendAnswerBtn: "Antwoord versturen",
+      btTeamPlaceholder: "Tafelnaam (bv. Tafel 4 - Kimchi Gang)",
+      wallDesc: "Deel je foto's van het gala of de photobooth live (max 3 foto's per toestel).",
+      wallCaptionPlaceholder: "Kort bericht of #Tafel (optioneel)",
+      wallUploadBtn: "Plaats op de Wall",
       resultsQueenTitle: "Hanbok Yeowang // 여왕",
       resultsKingTitle: "Hanbok Wang // 왕",
       leaderTag: "LEADER",
       voteBtn: "Stem [+]",
       votedBtn: "Gestemd [✓]",
       totalVotes: "Totaal stemmen:",
-      resultsPercentOnlyLabel: "RESULTATEN IN PERCENTAGE (%)",
       slideshowBtn: "Diavoorstelling",
       hideResults: "Spanning",
       revealResults: "Tonen",
-      revealQueenBtn: "Reveal Yeowang (10s)",
-      revealKingBtn: "Reveal Wang (10s)",
+      revealCoupleBtn: "Reveal Couple (10s)",
+      revealQueenBtn: "Reveal Queen (10s)",
+      revealKingBtn: "Reveal King (10s)",
       soundOn: "Geluid ON",
       soundOff: "Geluid OFF",
       fullscreen: "Volledig scherm",
@@ -1589,8 +2200,9 @@
       notesWallTitle: "Woordjes van het publiek",
       notePlaceholder: "Een woordje voor deze deelnemer? (optioneel)",
       closeReveal: "Sluiten",
-      winnerQueenBanner: "CHUKJE ‘26 // HANBOK YEOWANG 여왕",
-      winnerKingBanner: "CHUKJE ‘26 // HANBOK WANG 왕",
+      winnerCoupleBanner: "CHUKJE ‘26 // ROYAL DUO — QUEEN & KING",
+      winnerQueenBanner: "CHUKJE ‘26 // HANBOK QUEEN 여왕",
+      winnerKingBanner: "CHUKJE ‘26 // HANBOK KING 왕",
       tieLabel: "EX-AEQUO // GELIJKSPEL",
       staffAccess: "Staff Toegang",
       enterPin: "Voer pincode in om de avond te beheren.",
@@ -1658,40 +2270,104 @@
     en: {
       infoRule: "1 Queen + 1 King",
       deadlineLabel: "Until 21:00",
+      bigCountdownLabel: "VOTING CLOSES (12.12 — 21:00)",
       countdownPrefix: "Ends in",
       votingClosedPill: "Closed",
-      votingClosedMsg: "Voting is closed — watch the big screen for the reveal.",
-      headerSubtitle: "Vote for your Hanbok Yeowang (여왕) & Hanbok Wang (왕) — Chukje ‘26 live at De Ark, Antwerp.",
+      votingClosedMsg: "Voting is closed (21:00) — watch the big screen for the reveal.",
+      headerSubtitle: "Vote for your Hanbok Queen (여왕) & Hanbok King (왕) — Chukje ‘26 live at De Ark, Antwerp.",
       syncLive: "LIVE",
       syncDemo: "DEMO",
       tabVote: "Vote",
+      tabProgram: "Agenda",
+      tabDj: "DJ",
+      tabWall: "Wall",
       tabResults: "Live",
       tabAdmin: "Staff",
-      stepQueen: "Hanbok Yeowang",
-      stepKing: "Hanbok Wang",
+      stepQueen: "Hanbok Queen",
+      stepKing: "Hanbok King",
       stepDuo: "Royal Pass",
       searchPlaceholder: "Filter by number (#04) or name…",
       duoTitle: "CHUKJE ROYAL PICK",
       duoSubtitle: "Vote saved. Live stage reveal at 21:00.",
-      duoQueenRole: "01 // HANBOK YEOWANG 여왕",
-      duoKingRole: "02 // HANBOK WANG 왕",
-      duoPickQueen: "Pick Yeowang 여왕",
-      duoPickKing: "Pick Wang 왕",
+      duoQueenRole: "01 // HANBOK QUEEN 여왕",
+      duoKingRole: "02 // HANBOK KING 왕",
+      duoPickQueen: "Pick Queen 여왕",
+      duoPickKing: "Pick King 왕",
       downloadPassBtn: "Download Pass (PNG Story)",
       browseAllBtn: "Browse all contestants",
       liveReactTitle: "Send live reaction to big screen",
+      progTitle: "Gala Program",
+      highlightsTitle: "Contest & Raffle",
+      socialContestTitle: "Social Photo Contest // #KABGala2026",
+      wallSlideshowBtn: "Wall Slideshow",
+      agenda2027Title: "KAB Agenda — First Half of 2027",
+      agenda2027Intro: "Discover our upcoming community events to kick off 2027 together:",
+      agenda2027Cta: "Follow us so you don't miss our 2027 events:",
+      agenda2027: [
+        {
+          date: "SAT. 6 FEB. 2027",
+          title: "KAB시다! (Seollal Special / 설날)",
+          desc: "Ready to kick off the Lunar New Year in style? Celebrate Seollal together at our new hangout KAB시다! ('Let's go!'). 100% good vibes: dinner, karaoke (Noraebang), arcade games, or a museum trip. The concept changes every edition, but the motto stays the same: 먹자, 가자, 재미있다! (Eat, go, have fun!). One rule only: just come!"
+        },
+        {
+          date: "20 FEB. 2027",
+          title: "Maedeup Workshop with Seika Lee",
+          desc: "Discover the traditional Korean art of decorative knots (obeolgarakji motif) at KERC. Two sessions available: 10:00–12:00 or 13:00–15:00."
+        },
+        {
+          date: "MARCH 2027",
+          title: "Cooking Workshop & Meet-up with Ae Jin Huys (MOKJA!)",
+          desc: "Join us in Ghent for a Korean culinary workshop and the presentation of chef & author Ae Jin Huys's latest book (exact date TBA)."
+        },
+        {
+          date: "22 MAY 2027",
+          title: "Annual BBQ & End of Language Classes Party",
+          desc: "Let's gather for our traditional annual barbecue and celebrate the end of the Korean language classes year together!"
+        }
+      ],
+      timeline: [
+        { time: "18:00", title: "Doors open", sub: "Welcome to De Ark, Antwerp" },
+        { time: "18:30", title: "Reception", sub: "Welcome drink & arrival photo for Hanbok guests" },
+        { time: "19:00", title: "Welcome Speech", sub: "By our president Sophie Jonot" },
+        { time: "19:30", title: "Dinner", sub: "Asian-Korean and Belgian food bars • Wine, beer & soft drinks included until 22:00" },
+        { time: "21:00", title: "Hanbok King & Queen crowning + Tombola", sub: "Voting closes at 9:00 PM & raffle draw" },
+        { time: "22:00", title: "LET'S DANCE!", sub: "Party time • Drinks not included (drink tokens available)" },
+        { time: "02:00", title: "The end", sub: "Thank you for celebrating with KAB!" }
+      ],
+      highlightsHtml: "• <strong>Hanbok Contest:</strong> Wearing a hanbok is amazing, though totally voluntary! Vote until <strong>9:00 PM (21h00)</strong> to crown the King & Queen (great prize to win!).<br><br>• <strong>Raffle:</strong> Win fantastic prizes including a voucher for a <strong>2-star Michelin restaurant</strong>, a <strong>kimchi workshop</strong>, and much more!",
+      photoContestHtml: "1. Follow <strong>@korean_adoptees_in_belgium</strong> (Instagram) or <strong>KAB - Korean Adoptees in Belgium</strong> (Facebook).<br>2. Share your favorite shots, tag us & add <strong>#KABGala2026</strong>.<br>3. Winner announced next week! (Private account? Send your photo via DM).",
+      practicalHtml: "• <strong>Low-emission zone (LEZ):</strong> Check your vehicle via <em>lez.antwerpen.be</em>.<br>• <strong>Paid Parking Garages:</strong> Parking Hangar 26 (Rijnkaai 94) or Q-Park Godefriduskaai (Zeevaartstraat 11). Limited on-street parking.<br>• <strong>GDPR:</strong> Photos will be taken during the evening and may be used for our social media.",
+      djTitle: "DJ & Karaoke",
+      djSubtitle: "Pick DJ (22:00 Dance) or Karaoke, submit a track and upvote (+1) your favorites!",
+      songModeLabel: "Track destination",
+      modeDjLabel: "DJ Playlist (22:00)",
+      modeKaraokeLabel: "Karaoke List",
+      filterAll: "Show all",
+      songTitleLabel: "Song title",
+      songArtistLabel: "Artist",
+      songSubmitBtn: "Send to DJ",
+      djPlaylistTitle: "Guest Playlist",
+      btStandbyMsg: "Waiting for the next track from the DJ...",
+      btTeamIntro: "One phone per table! Pick your team name, then type the artist & song title as soon as the DJ plays.",
+      btArtistPlaceholder: "Artist (e.g. ROSÉ & Bruno Mars)",
+      btTitlePlaceholder: "Song title (e.g. APT.)",
+      btSendAnswerBtn: "Submit Answer",
+      btTeamPlaceholder: "Table name (e.g. Table 4 - Kimchi Gang)",
+      wallDesc: "Share your gala or photobooth shots live on the wall (max 3 photos per device).",
+      wallCaptionPlaceholder: "Caption or #Table (optional)",
+      wallUploadBtn: "Post to Wall",
       resultsQueenTitle: "Hanbok Yeowang // 여왕",
       resultsKingTitle: "Hanbok Wang // 왕",
       leaderTag: "LEADER",
       voteBtn: "Vote [+]",
       votedBtn: "Picked [✓]",
       totalVotes: "Total votes:",
-      resultsPercentOnlyLabel: "RESULTS IN PERCENTAGE (%)",
       slideshowBtn: "Slideshow",
       hideResults: "Suspense",
       revealResults: "Reveal",
-      revealQueenBtn: "Reveal Yeowang (10s)",
-      revealKingBtn: "Reveal Wang (10s)",
+      revealCoupleBtn: "Reveal Couple (10s)",
+      revealQueenBtn: "Reveal Queen (10s)",
+      revealKingBtn: "Reveal King (10s)",
       soundOn: "Sound ON",
       soundOff: "Sound OFF",
       fullscreen: "Fullscreen",
@@ -1701,8 +2377,9 @@
       notesWallTitle: "Guest Notes",
       notePlaceholder: "Short note for this contestant? (optional)",
       closeReveal: "Close",
-      winnerQueenBanner: "CHUKJE ‘26 // HANBOK YEOWANG 여왕",
-      winnerKingBanner: "CHUKJE ‘26 // HANBOK WANG 왕",
+      winnerCoupleBanner: "CHUKJE ‘26 // ROYAL DUO — QUEEN & KING",
+      winnerQueenBanner: "CHUKJE ‘26 // HANBOK QUEEN 여왕",
+      winnerKingBanner: "CHUKJE ‘26 // HANBOK KING 왕",
       tieLabel: "TIE // CO-WINNERS",
       staffAccess: "Staff Access",
       enterPin: "PIN required to manage the event.",
@@ -1769,6 +2446,15 @@
     }
   };
 
+  // Questions Blind Test pré-chargées (0 lecture Firestore supplémentaire)
+  const BLIND_TEST_QUESTIONS = [
+    { q: "01 // Quel tube mondial de PSY a fait danser la planète en 2012 ?", options: ["Gentleman", "Gangnam Style", "That That", "Daddy"], answer: 1 },
+    { q: "02 // Quel duo a signé le hit planétaire 'APT.' ?", options: ["JENNIE & The Weeknd", "ROSÉ & Bruno Mars", "LISA & Rosalía", "JISOO & Zayn"], answer: 1 },
+    { q: "03 // Quel artiste belge chante 'Alors on danse' ?", options: ["Angèle", "Stromae", "Damso", "Lost Frequencies"], answer: 1 },
+    { q: "04 // Quel groupe K-pop chante 'Dynamite' et 'Butter' ?", options: ["EXO", "SEVENTEEN", "BTS", "Stray Kids"], answer: 2 },
+    { q: "05 // Quel titre de BLACKPINK commence par 'Blackpink in your area' ?", options: ["DDU-DU DDU-DU", "How You Like That", "Kill This Love", "Pink Venom"], answer: 1 }
+  ];
+
   function detectInitialLanguage() {
     const urlLang = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
     if (["fr", "nl", "en"].includes(urlLang)) return urlLang;
@@ -1795,10 +2481,20 @@
   let contestants = [];
   let isDataLoaded = false;
   let guestNotes = [];
+  let songsList = [];
+  let selectedSongMode = "dj";
+  let activeSongFilter = "all";
+  let wallPhotos = [];
   let isVotingClosed = false;
   let flashMessage = "";
   let isSuspenseHidden = true;
   let isFinalRevealed = false;
+  let btRound = 0;
+  let btRoundOpen = false;
+  let btTeams = [];
+  let btAnswers = [];
+  let wallListenerStarted = false;
+  let btListenerStarted = false;
   let isSoundEnabled = false;
   let pendingVoteContestant = null;
   let compressedPhotoBase64 = null;
@@ -1816,7 +2512,7 @@
   function getVoteKey(cat) { return cat === "king" ? VOTE_KEY_KING : VOTE_KEY_QUEEN; }
 
   // =========================================================================
-  // WEB AUDIO CLUB SYNTH (10s Countdown Accelerating Rhythm + Fanfare)
+  // WEB AUDIO CLUB SYNTH (10s Countdown + Fanfare)
   // =========================================================================
   let audioCtx = null;
   function getAudioCtx() {
@@ -1877,7 +2573,7 @@
   let lastReactSentAt = 0;
   async function sendCrowdReaction(type) {
     const now = Date.now();
-    if (now - lastReactSentAt < 650) return; // gentle anti-spam
+    if (now - lastReactSentAt < 650) return;
     lastReactSentAt = now;
     spawnFloatingReaction(type);
     if (isFirebaseConfigured) {
@@ -1927,9 +2623,17 @@
     requestAnimationFrame(frame);
   }
 
+  // =========================================================================
+  // ANONYMOUS LIVE VOTE COUNTER & HOURGLASS COUNTDOWN TO 21:00
+  // =========================================================================
   let displayedTotalVotes = 0;
   function animateTotalVotes(target) {
     const el = document.getElementById("totalVotesCount");
+    const suspEl = document.getElementById("suspenseVotesCount");
+    const slideEl = document.getElementById("slideTotalVotes");
+    if (suspEl) suspEl.textContent = target;
+    if (slideEl) slideEl.textContent = target;
+    if (!el) return;
     const start = displayedTotalVotes;
     if (start === target) { el.textContent = target; return; }
     const startTime = performance.now();
@@ -1945,21 +2649,60 @@
   function updateCountdown() {
     const pill = document.getElementById("countdownPill");
     const txt = document.getElementById("countdownText");
+    const bigBar = document.getElementById("bigCountdownBar");
+    const bigDigits = document.getElementById("bigCountdownDigits");
+    const slideCd = document.getElementById("slideCountdownText");
     const t = I18N[currentLang];
-    if (isVotingClosed) {
-      pill.classList.remove("timer"); pill.classList.add("closed");
-      txt.textContent = t.votingClosedPill; return;
+    const now = Date.now();
+    const deadlineMs = new Date(DEADLINE_ISO).getTime();
+
+    if (isVotingClosed || now >= deadlineMs) {
+      pill.classList.remove("timer", "urgent");
+      pill.classList.add("closed");
+      txt.textContent = t.votingClosedPill + " (21:00)";
+      if (bigBar && bigDigits) {
+        bigBar.classList.remove("urgent");
+        bigBar.classList.add("closed");
+        bigDigits.textContent = "🔒 " + t.votingClosedPill.toUpperCase() + " (21:00)";
+      }
+      if (slideCd) slideCd.textContent = txt.textContent;
+      if (!isVotingClosed && now >= deadlineMs) {
+        isVotingClosed = true;
+        applyGlobalSettingsUI();
+        renderVoteStep();
+      }
+      return;
     }
-    pill.classList.remove("closed"); pill.classList.add("timer");
-    const diff = new Date(DEADLINE_ISO).getTime() - Date.now();
-    if (diff > 0 && diff < 86400000) {
-      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
-      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-      txt.textContent = `${t.countdownPrefix} ${h}:${m}:${s}`;
+
+    pill.classList.remove("closed");
+    if (bigBar) bigBar.classList.remove("closed");
+
+    const diff = Math.max(0, deadlineMs - now);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+
+    const hh = String(hours).padStart(2, "0");
+    const mm = String(mins).padStart(2, "0");
+    const ss = String(secs).padStart(2, "0");
+
+    let displayStr = "";
+    if (days > 0) {
+      const dLabel = currentLang === "fr" ? "J" : "D";
+      displayStr = `${days}${dLabel} • H-${hh} • M-${mm} • S-${ss}`;
+      txt.textContent = `${days}${dLabel} ${hh}h${mm}`;
     } else {
-      txt.textContent = t.deadlineLabel;
+      displayStr = `H-${hh} • M-${mm} • S-${ss}`;
+      txt.textContent = `H-${hh} M-${mm} S-${ss}`;
     }
+
+    const isUrgent = diff <= 15 * 60 * 1000;
+    pill.classList.toggle("urgent", isUrgent);
+    pill.classList.toggle("timer", !isUrgent);
+    if (bigBar) bigBar.classList.toggle("urgent", isUrgent);
+    if (bigDigits) bigDigits.textContent = displayStr;
+    if (slideCd) slideCd.textContent = displayStr;
   }
   setInterval(updateCountdown, 1000);
 
@@ -1983,6 +2726,9 @@
       <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-bar"></div></div>`).join("");
   }
 
+  // =========================================================================
+  // BACKEND FIRESTORE LISTENERS
+  // =========================================================================
   function initBackend() {
     updateSyncBadge();
     updateProjectorQr();
@@ -1990,6 +2736,7 @@
     if (isFirebaseConfigured) {
       const app = initializeApp(firebaseConfig);
       db = getFirestore(app);
+
       onSnapshot(query(collection(db, COLLECTION_NAME), orderBy("number", "asc")), (snap) => {
         contestants = snap.docs.map(d => ({ category: "queen", id: d.id, ...d.data() }));
         isDataLoaded = true;
@@ -2007,9 +2754,13 @@
           isVotingClosed = Boolean(data.closed);
           flashMessage = data.flash || "";
           isSuspenseHidden = data.suspense !== undefined ? Boolean(data.suspense) : true;
+          isFinalRevealed = data.revealed !== undefined ? Boolean(data.revealed) : !isSuspenseHidden;
+          btRound = Number(data.btRound || 0);
+          btRoundOpen = Boolean(data.btRoundOpen);
         }
         applyGlobalSettingsUI();
         renderVoteStep();
+        renderBlindTest();
       });
 
       onSnapshot(query(collection(db, REACTIONS_COLLECTION), orderBy("createdAt", "desc"), limit(5)), (snap) => {
@@ -2023,6 +2774,14 @@
           }
         });
       });
+
+      onSnapshot(collection(db, SONGS_COLLECTION), (snap) => {
+        songsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        songsList.sort((a, b) => (a.played === b.played ? (b.likes || 0) - (a.likes || 0) : a.played ? 1 : -1));
+        renderSongsList();
+      });
+
+      // Photo Wall & Blind Test chargés en Lazy-Loading uniquement à l'ouverture de l'onglet Wall ou du Diaporama
     } else {
       setTimeout(() => {
         loadDemoData();
@@ -2105,6 +2864,9 @@
     renderDualResults();
     renderNotesWall();
     renderAdminList();
+    renderSongsList();
+    renderWallPhotos();
+    renderBlindTest();
     suggestNextNumber();
     updateCountdown();
   }
@@ -2119,14 +2881,14 @@
     const fb = document.getElementById("flashBanner");
     const fbt = document.getElementById("flashBannerText");
     if (fb && fbt) { fb.style.display = flashMessage.trim() ? "flex" : "none"; fbt.textContent = flashMessage.trim(); }
+    const sfb = document.getElementById("slideFlashBar");
+    if (sfb) { sfb.style.display = flashMessage.trim() ? "block" : "none"; sfb.textContent = "⚡ " + flashMessage.trim(); }
     document.getElementById("resultsWrapper").classList.toggle("is-hidden", isSuspenseHidden);
 
-    // Hide the Live/Results tab from the public dock until Staff publishes results!
     const canSeeResultsTab = !isSuspenseHidden || isStaffSession();
     const resTabBtn = document.getElementById("resultsTabBtn");
     if (resTabBtn) resTabBtn.classList.toggle("results-hidden", !canSeeResultsTab);
 
-    // If public is somehow on the results view while hidden, keep scores stripped
     renderDualResults();
 
     const lockBtn = document.getElementById("toggleVotingLockBtn");
@@ -2254,7 +3016,7 @@
   }
 
   // =========================================================================
-  // DIRECT PNG EXPORT OF "MY ROYAL PICK" PASS (1080 x 1920 INSTAGRAM STORY)
+  // CHUKJE ROYAL PICK PNG EXPORT (1080x1920 STORY)
   // =========================================================================
   function loadImageSafe(src) {
     return new Promise((resolve) => {
@@ -2288,7 +3050,6 @@
     canvas.height = 1920;
     const ctx = canvas.getContext("2d");
 
-    // Background & grid
     ctx.fillStyle = "#050505";
     ctx.fillRect(0, 0, 1080, 1920);
     ctx.strokeStyle = "rgba(255,255,255,0.04)";
@@ -2296,26 +3057,22 @@
     for (let x = 0; x < 1080; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
     for (let y = 0; y < 1920; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
 
-    // Top volt tape
     ctx.fillStyle = "#d4ff00";
     ctx.fillRect(0, 0, 1080, 56);
     ctx.fillStyle = "#050505";
     ctx.font = "700 22px monospace";
     ctx.fillText("KAB HANBOK CONTEST ‘26   •   KOREAN ADOPTEES IN BELGIUM   •   12.12.2026", 48, 36);
 
-    // Outer Pass Card
     ctx.fillStyle = "#0c0c0e";
     ctx.fillRect(72, 160, 936, 1560);
     ctx.strokeStyle = "#f4f4f0";
     ctx.lineWidth = 5;
     ctx.strokeRect(72, 160, 936, 1560);
 
-    // Offset Volt Shadow
     ctx.fillStyle = "#d4ff00";
     ctx.fillRect(1008, 178, 18, 1560);
     ctx.fillRect(90, 1720, 936, 18);
 
-    // Header text
     ctx.fillStyle = "#9a9aa6";
     ctx.font = "700 24px monospace";
     ctx.fillText("KAB // ANTWERP ‘26", 120, 236);
@@ -2323,16 +3080,14 @@
 
     ctx.fillStyle = "#f4f4f0";
     ctx.font = "800 76px sans-serif";
-    ctx.fillText("MY ROYAL PICK", 120, 345);
+    ctx.fillText("CHUKJE ROYAL PICK", 120, 345);
     ctx.fillStyle = "#d4ff00";
     ctx.font = "700 28px monospace";
     ctx.fillText("HANBOK CONTEST // 한복 콘테스트", 120, 396);
 
-    // Two slots
     const qImg = queen ? await loadImageSafe(queen.photo) : null;
     const kImg = king ? await loadImageSafe(king.photo) : null;
 
-    // Queen slot
     ctx.fillStyle = "#141418";
     ctx.fillRect(120, 460, 405, 860);
     ctx.fillStyle = "#ff2a4b";
@@ -2340,12 +3095,11 @@
     if (qImg) drawCoverImage(ctx, qImg, 138, 488, 369, 640);
     ctx.fillStyle = "#ff2a4b";
     ctx.font = "700 24px monospace";
-    ctx.fillText("01 // HANBOK YEOWANG 여왕", 138, 1185);
+    ctx.fillText("01 // HANBOK QUEEN 여왕", 138, 1185);
     ctx.fillStyle = "#ffffff";
     ctx.font = "800 36px sans-serif";
     ctx.fillText(queen ? `#${queen.number} ${queen.name.toUpperCase()}`.slice(0, 18) : "—", 138, 1245);
 
-    // King slot
     ctx.fillStyle = "#141418";
     ctx.fillRect(555, 460, 405, 860);
     ctx.fillStyle = "#2962ff";
@@ -2353,19 +3107,17 @@
     if (kImg) drawCoverImage(ctx, kImg, 573, 488, 369, 640);
     ctx.fillStyle = "#7aa7ff";
     ctx.font = "700 24px monospace";
-    ctx.fillText("02 // HANBOK WANG 왕", 573, 1185);
+    ctx.fillText("02 // HANBOK KING 왕", 573, 1185);
     ctx.fillStyle = "#ffffff";
     ctx.font = "800 36px sans-serif";
     ctx.fillText(king ? `#${king.number} ${king.name.toUpperCase()}`.slice(0, 18) : "—", 573, 1245);
 
-    // Footer barcode & GPS
     ctx.fillStyle = "#9a9aa6";
     ctx.font = "600 24px monospace";
     ctx.fillText("DE ARK // ANTWERP", 120, 1460);
     ctx.fillText("51.2194°N 4.4025°E", 120, 1500);
     ctx.fillText("12.12.2026 // 21:00 CET", 120, 1540);
 
-    // Draw crisp barcode
     let bx = 660;
     const widths = [6, 4, 10, 4, 6, 12, 4, 8, 4, 10, 6, 4, 12, 6, 8, 4, 6, 10, 4, 8];
     widths.forEach((w, i) => {
@@ -2379,7 +3131,7 @@
 
     try {
       const link = document.createElement("a");
-      link.download = "KAB_Gala_2026_My_Royal_Pick.png";
+      link.download = "KAB_Gala_2026_Chukje_Royal_Pick.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
       showToast(I18N[currentLang].toastPassSaved);
@@ -2389,16 +3141,48 @@
   }
 
   // =========================================================================
-  // DINNER LIVE SLIDESHOW ON PROJECTOR (No Scores + Corner QR)
+  // DINNER LIVE SLIDESHOW ON PROJECTOR (Contestants OR Photo Wall + Mot)
   // =========================================================================
-  function openSlideshow() {
-    if (!contestants.length) { showToast(I18N[currentLang].noContestants); return; }
+  function ensureWallAndBtListeners() {
+    if (!isFirebaseConfigured || !db) return;
+    if (!wallListenerStarted) {
+      wallListenerStarted = true;
+      onSnapshot(query(collection(db, WALL_COLLECTION), orderBy("createdAt", "desc"), limit(25)), (snap) => {
+        wallPhotos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderWallPhotos();
+      });
+    }
+    if (!btListenerStarted) {
+      btListenerStarted = true;
+      onSnapshot(collection(db, BT_TEAMS_COLLECTION), (snap) => {
+        btTeams = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.score || 0) - (a.score || 0));
+        renderBlindTest();
+      });
+      onSnapshot(query(collection(db, BT_ANSWERS_COLLECTION), orderBy("createdAt", "asc"), limit(120)), (snap) => {
+        btAnswers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderBlindTest();
+      });
+    }
+  }
+
+  let slideshowMode = "contestants";
+
+  function openSlideshow(mode = "contestants") {
+    slideshowMode = mode;
+    if (mode === "wall") ensureWallAndBtListeners();
+    const list = mode === "wall" ? wallPhotos : contestants;
+    if (!list.length) {
+      showToast(mode === "wall" ? "Aucune photo sur le Photo Wall pour l'instant." : I18N[currentLang].noContestants);
+      return;
+    }
     slideshowIdx = 0;
     document.getElementById("slideshowStage").classList.add("open");
     renderSlideshowSlide();
     clearInterval(slideshowTimer);
     slideshowTimer = setInterval(() => {
-      slideshowIdx = (slideshowIdx + 1) % contestants.length;
+      const currentList = slideshowMode === "wall" ? wallPhotos : contestants;
+      if (!currentList.length) return;
+      slideshowIdx = (slideshowIdx + 1) % currentList.length;
       renderSlideshowSlide();
     }, 5500);
   }
@@ -2409,10 +3193,24 @@
   }
 
   function renderSlideshowSlide() {
-    if (!contestants.length) return;
     const t = I18N[currentLang];
+    if (slideshowMode === "wall") {
+      if (!wallPhotos.length) return;
+      const p = wallPhotos[slideshowIdx % wallPhotos.length];
+      document.getElementById("slideCounter").textContent = `PHOTO WALL // ${String((slideshowIdx % wallPhotos.length) + 1).padStart(2, "0")} / ${String(wallPhotos.length).padStart(2, "0")}`;
+      document.getElementById("slideContent").innerHTML = `
+        <img src="${p.image}" alt="KAB Gala Photo" />
+        <div>
+          <div class="slide-meta-num">PHOTO WALL LIVE // #KABGala2026</div>
+          <div class="slide-meta-name" style="font-size:clamp(1.6rem, 4vw, 3rem);">${escapeHtml(p.caption || "#KABGala2026")}</div>
+          <div style="font-size:0.9rem; color:var(--ink-2); text-transform:uppercase;">IG: @korean_adoptees_in_belgium • FB: KAB</div>
+        </div>`;
+      return;
+    }
+
+    if (!contestants.length) return;
     const c = contestants[slideshowIdx % contestants.length];
-    const catLabel = (c.category || "queen") === "king" ? "02 // HANBOK WANG 왕" : "01 // HANBOK YEOWANG 여왕";
+    const catLabel = (c.category || "queen") === "king" ? "02 // HANBOK KING 왕" : "01 // HANBOK QUEEN 여왕";
     document.getElementById("slideCounter").textContent = `${String((slideshowIdx % contestants.length) + 1).padStart(2, "0")} / ${String(contestants.length).padStart(2, "0")}`;
     document.getElementById("slideContent").innerHTML = `
       <img src="${c.photo}" alt="${escapeHtml(c.name)}" />
@@ -2423,7 +3221,9 @@
       </div>`;
   }
 
-  // Fullscreen Stories Swipe Viewer
+  // =========================================================================
+  // FULLSCREEN STORIES SWIPE VIEWER
+  // =========================================================================
   function openStoryViewer(list, index) {
     storyList = list; storyIndex = index;
     renderStorySlide();
@@ -2469,7 +3269,9 @@
     else if (dx > 45) prevStory();
   }, { passive: true });
 
-  // Results
+  // =========================================================================
+  // RESULTS & LEADERBOARDS (WITH PROGRESSIVE PERCENTAGE BARS)
+  // =========================================================================
   function renderCategoryLeaderboard(category, spotlightId, listId, totalLabelId) {
     const spotlightEl = document.getElementById(spotlightId);
     const listEl = document.getElementById(listId);
@@ -2539,15 +3341,14 @@
 
   function renderDualResults() {
     const total = contestants.reduce((sum, c) => sum + (c.votes || 0), 0);
+    animateTotalVotes(total);
     if (isSuspenseHidden || !isFinalRevealed) {
-      const tv = document.getElementById("totalVotesCount"); if (tv) tv.textContent = "—";
       document.getElementById("queenSpotlight").innerHTML = "";
       document.getElementById("queenLeaderboard").innerHTML = "";
       document.getElementById("kingSpotlight").innerHTML = "";
       document.getElementById("kingLeaderboard").innerHTML = "";
       return;
     }
-    animateTotalVotes(total);
     renderCategoryLeaderboard("queen", "queenSpotlight", "queenLeaderboard", "queenTotalLabel");
     renderCategoryLeaderboard("king", "kingSpotlight", "kingLeaderboard", "kingTotalLabel");
   }
@@ -2564,6 +3365,475 @@
       </div>`).join("");
   }
 
+  // =========================================================================
+  // DRAMATIC 10-SECOND REVEAL (COUPLE TOGETHER + INDIVIDUAL + PERCENTAGE BARS)
+  // =========================================================================
+  let revealTimer = null;
+  function triggerDramaticReveal(mode) {
+    // mode = "couple" | "queen" | "king"
+    const t = I18N[currentLang];
+
+    const getWinnersForCat = (cat) => {
+      const catList = contestants.filter(c => (c.category || "queen") === cat);
+      const ranked = catList.filter(c => (c.votes || 0) > 0).sort((a, b) => (b.votes || 0) - (a.votes || 0));
+      const catTotal = catList.reduce((s, c) => s + (c.votes || 0), 0);
+      if (!ranked.length) return { winners: [], catTotal, isTie: false };
+      const topVotes = ranked[0].votes;
+      const winners = ranked.filter(c => c.votes === topVotes);
+      return { winners, catTotal, isTie: winners.length > 1 };
+    };
+
+    const qRes = getWinnersForCat("queen");
+    const kRes = getWinnersForCat("king");
+
+    if (mode === "queen" && !qRes.winners.length) { showToast(t.toastNoWinner); return; }
+    if (mode === "king" && !kRes.winners.length) { showToast(t.toastNoWinner); return; }
+    if (mode === "couple" && !qRes.winners.length && !kRes.winners.length) { showToast(t.toastNoWinner); return; }
+
+    const stage = document.getElementById("revealStage");
+    const inner = document.getElementById("revealStageInner");
+    const closeBtn = document.getElementById("closeRevealBtn");
+    closeBtn.style.display = "none";
+    stage.classList.add("open");
+    clearTimeout(revealTimer);
+
+    let count = 10;
+    const step = () => {
+      if (count > 0) {
+        playCountdownBeep(count);
+        const urgentClass = count <= 3 ? "urgent" : "";
+        inner.innerHTML = `<div class="count-big ${urgentClass}">${String(count).padStart(2, "0")}</div>`;
+        const delay = count <= 3 ? 820 : 950;
+        count--;
+        revealTimer = setTimeout(step, delay);
+      } else {
+        playWinnerFanfare();
+        isFinalRevealed = true;
+        isSuspenseHidden = false;
+        saveGlobalSettings();
+
+        const renderWinnerCard = (w, cat, catTotal, isTie) => {
+          const pct = catTotal > 0 ? ((w.votes / catTotal) * 100).toFixed(1) : "0.0";
+          const roleTag = cat === "king" ? "02 // HANBOK KING 왕" : "01 // HANBOK QUEEN 여왕";
+          const winCls = cat === "king" ? "king-win" : "queen-win";
+          return `
+            <div class="winner-big ${winCls}">
+              <div style="font-size:0.72rem; font-weight:700; color:${cat === "king" ? "#7aa7ff" : "var(--queen)"}; margin-bottom:6px;">${roleTag}</div>
+              <img src="${w.photo}" alt="${escapeHtml(w.name)}" />
+              <div style="color:var(--ink-2); font-weight:700;">NO.${escapeHtml(w.number)}</div>
+              <h2>${escapeHtml(w.name)}</h2>
+              ${isTie ? `<div style="display:inline-block; background:var(--queen); color:#fff; font-size:0.68rem; font-weight:700; padding:2px 8px; margin-bottom:6px;">${t.tieLabel}</div>` : ""}
+              <div class="track" style="height:10px; margin:8px 0;"><div class="fill ${cat === "king" ? "fill-k" : "fill-q"}" style="width:${pct}%"></div></div>
+              <div style="color:var(--volt); font-family:'Syne',sans-serif; font-size:1.55rem; font-weight:800;">${pct}%</div>
+            </div>
+          `;
+        };
+
+        let banner = t.winnerCoupleBanner;
+        let cardsHtml = "";
+
+        if (mode === "couple") {
+          banner = t.winnerCoupleBanner;
+          cardsHtml =
+            qRes.winners.map(w => renderWinnerCard(w, "queen", qRes.catTotal, qRes.isTie)).join("") +
+            kRes.winners.map(w => renderWinnerCard(w, "king", kRes.catTotal, kRes.isTie)).join("");
+        } else if (mode === "queen") {
+          banner = t.winnerQueenBanner;
+          cardsHtml = qRes.winners.map(w => renderWinnerCard(w, "queen", qRes.catTotal, qRes.isTie)).join("");
+        } else {
+          banner = t.winnerKingBanner;
+          cardsHtml = kRes.winners.map(w => renderWinnerCard(w, "king", kRes.catTotal, kRes.isTie)).join("");
+        }
+
+        inner.innerHTML = `
+          <div style="color:var(--volt); font-weight:700; letter-spacing:0.2em; font-size:0.95rem; margin-bottom:14px;">${banner}</div>
+          <div class="winners-row">${cardsHtml}</div>`;
+        closeBtn.style.display = "inline-flex";
+        launchConfetti(180);
+        setTimeout(() => launchConfetti(130), 600);
+      }
+    };
+    step();
+  }
+
+  // =========================================================================
+  // VOTE SUBMISSION + BACKEND LOG (QUI A VOTÉ POUR QUI)
+  // =========================================================================
+  function openVoteModal(c) {
+    pendingVoteContestant = c;
+    document.getElementById("modalImg").src = c.photo;
+    document.getElementById("modalTitle").textContent = `NO.${c.number} // ${c.name}`;
+    document.getElementById("voteNoteInput").value = "";
+    document.getElementById("confirmModal").classList.add("open");
+  }
+  function closeVoteModal() { pendingVoteContestant = null; document.getElementById("confirmModal").classList.remove("open"); }
+
+  async function submitVote() {
+    if (!pendingVoteContestant || isVotingClosed) { closeVoteModal(); return; }
+    const target = pendingVoteContestant;
+    const cat = target.category || "queen";
+    const storageKey = getVoteKey(cat);
+    if (localStorage.getItem(storageKey)) { closeVoteModal(); return; }
+    const noteText = document.getElementById("voteNoteInput").value.trim();
+    const btn = document.getElementById("confirmVoteBtn");
+    const t = I18N[currentLang];
+    btn.disabled = true;
+    try {
+      if (isFirebaseConfigured) {
+        await updateDoc(doc(db, COLLECTION_NAME, target.id), { votes: increment(1) });
+        // Enregistrement audit backend (qui a voté pour qui)
+        await addDoc(collection(db, VOTE_LOGS_COLLECTION), {
+          deviceUid: DEVICE_UID,
+          category: cat,
+          contestantId: target.id,
+          contestantNumber: target.number,
+          contestantName: target.name,
+          note: noteText || "",
+          createdAt: Date.now()
+        });
+        if (noteText) await addDoc(collection(db, NOTES_COLLECTION), { contestantNumber: target.number, contestantName: target.name, text: noteText, createdAt: Date.now() });
+      } else {
+        const item = contestants.find(c => c.id === target.id);
+        if (item) item.votes = (item.votes || 0) + 1;
+        if (noteText) guestNotes.unshift({ contestantNumber: target.number, contestantName: target.name, text: noteText, createdAt: Date.now() });
+        saveDemoData();
+      }
+      localStorage.setItem(storageKey, target.id);
+      launchConfetti(90);
+      renderStepperChecks();
+
+      const hasQ = Boolean(localStorage.getItem(VOTE_KEY_QUEEN));
+      const hasK = Boolean(localStorage.getItem(VOTE_KEY_KING));
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+
+      if (hasQ && hasK) { showToast(t.toastVoteOkDone(target.number)); setTimeout(() => setStep("duo"), 300); }
+      else if (cat === "queen" && !hasK) { showToast(t.toastVoteOkNext(target.number)); setTimeout(() => setStep("king"), 300); }
+      else if (cat === "king" && !hasQ) { showToast(t.toastVoteOkNext(target.number)); setTimeout(() => setStep("queen"), 300); }
+      else renderVoteStep();
+    } catch (err) { console.error(err); showToast(t.toastVoteErr); }
+    finally { btn.disabled = false; closeVoteModal(); }
+  }
+
+  async function saveGlobalSettings() {
+    if (isFirebaseConfigured) {
+      await setDoc(doc(db, SETTINGS_COLLECTION, "voting"), {
+        closed: isVotingClosed,
+        suspense: isSuspenseHidden,
+        revealed: isFinalRevealed,
+        flash: flashMessage,
+        btRound,
+        btRoundOpen
+      }, { merge: true });
+    } else saveDemoData();
+    applyGlobalSettingsUI(); renderVoteStep(); updateCountdown();
+  }
+
+  // =========================================================================
+  // DJ / SONG REQUESTS
+  // =========================================================================
+  async function submitSongRequest() {
+    const title = document.getElementById("songTitleInput").value.trim();
+    const artist = document.getElementById("songArtistInput").value.trim();
+    if (!title) return showToast("Indiquez le titre de la chanson !");
+    const sent = parseInt(localStorage.getItem("kab_songs_sent") || "0", 10);
+    if (sent >= 3) return showToast("Maximum 3 propositions par appareil !");
+
+    const songMode = selectedSongMode === "karaoke" ? "karaoke" : "dj";
+    if (isFirebaseConfigured) {
+      await addDoc(collection(db, SONGS_COLLECTION), {
+        title,
+        artist: artist || "—",
+        mode: songMode,
+        likes: 1,
+        played: false,
+        deviceUid: DEVICE_UID,
+        createdAt: Date.now()
+      });
+    } else {
+      songsList.unshift({ id: "s-" + Date.now(), title, artist: artist || "—", mode: songMode, likes: 1, played: false });
+      renderSongsList();
+    }
+    localStorage.setItem("kab_songs_sent", String(sent + 1));
+    document.getElementById("songTitleInput").value = "";
+    document.getElementById("songArtistInput").value = "";
+    showToast("Chanson envoyée au DJ !");
+  }
+
+  function renderSongsList() {
+    const container = document.getElementById("songsListContainer");
+    const badge = document.getElementById("songsCountBadge");
+    const quotaEl = document.getElementById("songQuotaText");
+    if (!container) return;
+    const sent = parseInt(localStorage.getItem("kab_songs_sent") || "0", 10);
+    const liked = JSON.parse(localStorage.getItem("kab_liked_songs") || "[]");
+    if (quotaEl) quotaEl.textContent = `Propositions utilisées : ${sent} / 3`;
+    if (badge) badge.textContent = songsList.length;
+
+    const visibleSongs = activeSongFilter === "all"
+      ? songsList
+      : songsList.filter(s => (s.mode || "dj") === activeSongFilter);
+    if (badge) badge.textContent = visibleSongs.length;
+
+    if (!visibleSongs.length) {
+      container.innerHTML = `<p style="font-size:0.76rem; color:var(--ink-2);">Aucune chanson dans cette liste pour l'instant.</p>`;
+      return;
+    }
+    const isStaff = isStaffSession();
+    container.innerHTML = visibleSongs.map(s => {
+      const isLiked = liked.includes(s.id);
+      const mode = s.mode === "karaoke" ? "karaoke" : "dj";
+      const modeTagLabel = mode === "karaoke" ? "🎤 KARAOKE" : "🎧 DJ";
+      return `
+        <div class="song-row ${s.played ? "played" : ""}">
+          <div>
+            <div style="font-weight:700; font-size:0.84rem;"><span class="tag-mode ${mode}">${modeTagLabel}</span>${escapeHtml(s.title)} ${s.played ? "✓" : ""}</div>
+            <div style="font-size:0.7rem; color:var(--ink-2); margin-top:2px;">${escapeHtml(s.artist)}</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="like-pill ${isLiked ? "liked" : ""}" data-like-song="${s.id}">▲ ${s.likes || 0}</button>
+            ${isStaff ? `<button class="btn-ghost" style="padding:5px 8px;" data-play-song="${s.id}" data-played="${s.played ? "1" : "0"}">✓</button>` : ""}
+            ${isStaff ? `<button class="btn-ghost danger" style="padding:5px 8px;" data-del-song="${s.id}">✕</button>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-like-song]").forEach(btn => btn.addEventListener("click", async () => {
+      const id = btn.dataset.likeSong;
+      const likedArr = JSON.parse(localStorage.getItem("kab_liked_songs") || "[]");
+      if (likedArr.includes(id)) return showToast("Déjà liké !");
+      if (isFirebaseConfigured) await updateDoc(doc(db, SONGS_COLLECTION, id), { likes: increment(1) });
+      else { const item = songsList.find(x => x.id === id); if (item) item.likes++; renderSongsList(); }
+      likedArr.push(id);
+      localStorage.setItem("kab_liked_songs", JSON.stringify(likedArr));
+    }));
+
+    container.querySelectorAll("[data-play-song]").forEach(btn => btn.addEventListener("click", async () => {
+      if (isFirebaseConfigured) await updateDoc(doc(db, SONGS_COLLECTION, btn.dataset.playSong), { played: btn.dataset.played !== "1" });
+    }));
+    container.querySelectorAll("[data-del-song]").forEach(btn => btn.addEventListener("click", async () => {
+      if (isFirebaseConfigured) await deleteDoc(doc(db, SONGS_COLLECTION, btn.dataset.delSong));
+    }));
+  }
+
+  // =========================================================================
+  // PHOTO WALL LIVE (COMPRESSION AUTO)
+  // =========================================================================
+  async function uploadWallPhoto() {
+    const fileInput = document.getElementById("wallPhotoInput");
+    const caption = document.getElementById("wallCaptionInput").value.trim();
+    if (!fileInput.files || !fileInput.files[0]) return showToast(I18N[currentLang].toastNeedPhoto);
+    const count = parseInt(localStorage.getItem("kab_wall_sent") || "0", 10);
+    if (count >= 3) return showToast("Maximum 3 photos par appareil !");
+
+    const btn = document.getElementById("uploadWallPhotoBtn");
+    btn.disabled = true;
+    try {
+      const compressed = await compressImage(fileInput.files[0], 800, 0.72);
+      if (isFirebaseConfigured) {
+        await addDoc(collection(db, WALL_COLLECTION), {
+          image: compressed,
+          caption: caption || "#KABGala2026",
+          deviceUid: DEVICE_UID,
+          createdAt: Date.now()
+        });
+      } else {
+        wallPhotos.unshift({ id: "w-" + Date.now(), image: compressed, caption: caption || "#KABGala2026" });
+        renderWallPhotos();
+      }
+      localStorage.setItem("kab_wall_sent", String(count + 1));
+      fileInput.value = "";
+      document.getElementById("wallCaptionInput").value = "";
+      showToast("Photo publiée sur le Wall !");
+    } catch { showToast("Erreur lors de l'envoi."); }
+    finally { btn.disabled = false; }
+  }
+
+  function renderWallPhotos() {
+    const grid = document.getElementById("wallPhotosGrid");
+    const badge = document.getElementById("wallPhotosBadge");
+    if (!grid) return;
+    if (badge) badge.textContent = wallPhotos.length;
+    if (!wallPhotos.length) {
+      grid.innerHTML = `<p style="font-size:0.76rem; color:var(--ink-2); grid-column:1/-1;">Aucune photo sur le mur pour le moment.</p>`;
+      return;
+    }
+    const isStaff = isStaffSession();
+    grid.innerHTML = wallPhotos.map(p => `
+      <div class="wall-card">
+        <img src="${p.image}" alt="Gala photo" loading="lazy" />
+        <div class="wall-cap">
+          ${escapeHtml(p.caption || "")}
+          ${isStaff ? `<br><button class="btn-ghost danger" style="padding:3px 7px; margin-top:4px; font-size:0.65rem;" data-del-wall="${p.id}">Supprimer</button>` : ""}
+        </div>
+      </div>
+    `).join("");
+
+    grid.querySelectorAll("[data-del-wall]").forEach(btn => btn.addEventListener("click", async () => {
+      if (isFirebaseConfigured) await deleteDoc(doc(db, WALL_COLLECTION, btn.dataset.delWall));
+    }));
+  }
+
+  // =========================================================================
+  // BLIND TEST LIVE — RÉPONSES ÉCRITES (ARTISTE + TITRE) PAR TABLE
+  // =========================================================================
+  function getMyTeamName() {
+    return (localStorage.getItem("kab_bt_team_name") || "").trim();
+  }
+
+  function renderBlindTest() {
+    const t = I18N[currentLang];
+    const badge = document.getElementById("btBadge");
+    const container = document.getElementById("btGuestContainer");
+    const adminInfo = document.getElementById("adminBtStatus");
+    const adminList = document.getElementById("adminBtAnswersList");
+    const teamInput = document.getElementById("btTeamInput");
+    const lbBox = document.getElementById("btLeaderboardBox");
+    const lbList = document.getElementById("btLeaderboardList");
+
+    const savedTeam = getMyTeamName();
+    if (teamInput && !teamInput.value && savedTeam) teamInput.value = savedTeam;
+
+    const currentRoundAnswers = btAnswers.filter(a => Number(a.round) === btRound);
+
+    if (adminInfo) {
+      if (btRound > 0 && btRoundOpen) {
+        adminInfo.textContent = `🟢 MANCHE #${btRound} OUVERTE — ${currentRoundAnswers.length} réponse(s) reçue(s)`;
+      } else if (btRound > 0) {
+        adminInfo.textContent = `🔒 MANCHE #${btRound} FERMÉE — ${currentRoundAnswers.length} réponse(s)`;
+      } else {
+        adminInfo.textContent = "Blind test en pause. Cliquez sur Nouvelle manche quand le DJ lance le son.";
+      }
+    }
+
+    if (adminList) {
+      if (!btRound || !currentRoundAnswers.length) {
+        adminList.innerHTML = `<p style="font-size:0.74rem; color:var(--ink-2);">Aucune réponse reçue pour cette manche.</p>`;
+      } else {
+        adminList.innerHTML = currentRoundAnswers.map((ans, idx) => {
+          const timeStr = ans.createdAt ? new Date(ans.createdAt).toLocaleTimeString("fr-BE") : "";
+          return `
+            <div class="song-row" style="padding:8px 10px; ${ans.awarded ? "border-color:var(--success);" : ""}">
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:0.8rem; color:var(--volt);">#${idx + 1} ${escapeHtml(ans.teamName)} <span style="color:var(--ink-2); font-size:0.68rem;">(${timeStr})</span></div>
+                <div style="font-size:0.82rem; color:var(--ink); margin-top:2px;">🎵 <strong>${escapeHtml(ans.artist || "—")}</strong> — ${escapeHtml(ans.title || "—")}</div>
+              </div>
+              <button class="btn-ghost ${ans.awarded ? "" : "volt-accent"}" style="padding:6px 10px; flex-shrink:0;" data-award-ans="${ans.id}" ${ans.awarded ? "disabled" : ""}>
+                ${ans.awarded ? "✓ +1" : "+1 pt"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        adminList.querySelectorAll("[data-award-ans]").forEach(btn => btn.addEventListener("click", () => awardPointToAnswer(btn.dataset.awardAns)));
+      }
+    }
+
+    if (container) {
+      const sentKey = `kab_bt_sent_r${btRound}`;
+      const mySent = btRound > 0 ? localStorage.getItem(sentKey) : null;
+
+      if (btRound > 0 && btRoundOpen) {
+        if (badge) badge.textContent = `MANCHE #${btRound}`;
+        if (mySent) {
+          container.innerHTML = `
+            <div style="padding:14px; border:1.5px solid var(--volt); background:var(--bg);">
+              <div style="font-size:0.7rem; color:var(--volt); font-weight:700; text-transform:uppercase;">✓ RÉPONSE ENVOYÉE (MANCHE #${btRound})</div>
+              <div style="font-size:0.86rem; font-weight:700; margin-top:4px;">${escapeHtml(mySent)}</div>
+            </div>`;
+        } else {
+          container.innerHTML = `
+            <input type="text" id="btArtistInput" class="input" maxlength="55" placeholder="${escapeHtml(t.btArtistPlaceholder || "Artiste")}" style="margin-bottom:8px;" />
+            <input type="text" id="btTitleInput" class="input" maxlength="55" placeholder="${escapeHtml(t.btTitlePlaceholder || "Titre")}" style="margin-bottom:10px;" />
+            <button class="btn-primary" id="btSubmitAnswerBtn" ${savedTeam ? "" : "disabled"}>⚡ ${escapeHtml(t.btSendAnswerBtn || "Envoyer")}</button>
+            ${!savedTeam ? `<p style="font-size:0.72rem; color:var(--queen); margin-top:8px; text-align:center;">Entrez d'abord votre nom de table ci-dessus puis cliquez sur OK.</p>` : ""}
+          `;
+          const subBtn = document.getElementById("btSubmitAnswerBtn");
+          if (subBtn) subBtn.addEventListener("click", submitTableBlindTestAnswer);
+        }
+      } else {
+        if (badge) badge.textContent = btRound > 0 ? `MANCHE #${btRound} CLOS` : "EN ATTENTE";
+        container.innerHTML = `<p style="font-size:0.78rem; color:var(--ink-2);">${t.btStandbyMsg}</p>`;
+      }
+    }
+
+    if (lbBox && lbList) {
+      if (btTeams.length) {
+        lbBox.style.display = "block";
+        lbList.innerHTML = btTeams.slice(0, 6).map((tm, i) => `
+          <div class="song-row" style="padding:7px 10px; margin-bottom:6px;">
+            <div style="font-weight:700; font-size:0.8rem;">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "#" + (i + 1)} ${escapeHtml(tm.name)}</div>
+            <div style="color:var(--volt); font-weight:800; font-size:0.86rem;">${tm.score || 0} pt${(tm.score || 0) > 1 ? "s" : ""}</div>
+          </div>
+        `).join("");
+      } else {
+        lbBox.style.display = "none";
+      }
+    }
+  }
+
+  async function submitTableBlindTestAnswer() {
+    const teamName = getMyTeamName();
+    if (!teamName) return showToast("Entrez d'abord votre nom de table !");
+    if (!btRoundOpen || btRound <= 0) return showToast("La manche est fermée.");
+    const artist = (document.getElementById("btArtistInput")?.value || "").trim();
+    const title = (document.getElementById("btTitleInput")?.value || "").trim();
+    if (!artist && !title) return showToast("Indiquez au moins l'artiste ou le titre !");
+
+    const btn = document.getElementById("btSubmitAnswerBtn");
+    if (btn) btn.disabled = true;
+
+    const record = {
+      round: btRound,
+      teamName,
+      deviceUid: DEVICE_UID,
+      artist: artist || "—",
+      title: title || "—",
+      awarded: false,
+      createdAt: Date.now()
+    };
+
+    try {
+      if (isFirebaseConfigured) {
+        await addDoc(collection(db, BT_ANSWERS_COLLECTION), record);
+      } else {
+        btAnswers.push({ id: "ans-" + Date.now(), ...record });
+      }
+      localStorage.setItem(`kab_bt_sent_r${btRound}`, `${record.artist} — ${record.title}`);
+      renderBlindTest();
+      showToast("⚡ Réponse envoyée !");
+    } catch {
+      if (btn) btn.disabled = false;
+      showToast("Erreur réseau, réessayez.");
+    }
+  }
+
+  async function awardPointToAnswer(ansId) {
+    const ans = btAnswers.find(a => a.id === ansId);
+    if (!ans || ans.awarded) return;
+    const teamDocId = ans.deviceUid || ans.teamName.toLowerCase().replace(/[^a-z0-9]/g, "_");
+    if (isFirebaseConfigured) {
+      await updateDoc(doc(db, BT_ANSWERS_COLLECTION, ansId), { awarded: true });
+      await setDoc(doc(db, BT_TEAMS_COLLECTION, teamDocId), {
+        name: ans.teamName,
+        score: increment(1),
+        updatedAt: Date.now()
+      }, { merge: true });
+    } else {
+      ans.awarded = true;
+      const existing = btTeams.find(x => x.name === ans.teamName);
+      if (existing) existing.score = (existing.score || 0) + 1;
+      else btTeams.push({ id: teamDocId, name: ans.teamName, score: 1 });
+      btTeams.sort((a, b) => (b.score || 0) - (a.score || 0));
+      renderBlindTest();
+    }
+    showToast(`🏆 +1 point pour ${ans.teamName} !`);
+  }
+
+  // =========================================================================
+  // ADMIN FUNCTIONS + VOTE AUDIT (QUI A VOTÉ POUR QUI)
+  // =========================================================================
   function renderAdminList() {
     const container = document.getElementById("adminContestantsList");
     const t = I18N[currentLang];
@@ -2601,6 +3871,36 @@
     container.querySelectorAll("[data-edit-id]").forEach(b => b.addEventListener("click", () => openEditModal(b.dataset.editId)));
     container.querySelectorAll("[data-reset-id]").forEach(b => b.addEventListener("click", () => resetContestantVotes(b.dataset.resetId)));
     container.querySelectorAll("[data-del-id]").forEach(b => b.addEventListener("click", () => deleteContestant(b.dataset.delId)));
+  }
+
+  async function loadVoteAuditLogs() {
+    const box = document.getElementById("voteAuditContainer");
+    if (!box) return;
+    if (!isFirebaseConfigured) {
+      box.innerHTML = `<p style="font-size:0.74rem; color:var(--ink-2);">Mode démo local actif.</p>`;
+      return;
+    }
+    box.innerHTML = `<p style="font-size:0.74rem; color:var(--ink-2);">Chargement...</p>`;
+    try {
+      const snap = await getDocs(query(collection(db, VOTE_LOGS_COLLECTION), orderBy("createdAt", "desc"), limit(150)));
+      if (snap.empty) {
+        box.innerHTML = `<p style="font-size:0.74rem; color:var(--ink-2);">Aucun vote enregistré dans le journal.</p>`;
+        return;
+      }
+      box.innerHTML = snap.docs.map(d => {
+        const v = d.data();
+        const timeStr = v.createdAt ? new Date(v.createdAt).toLocaleTimeString("fr-BE") : "";
+        const catTag = v.category === "king" ? "KING" : "QUEEN";
+        return `
+          <div style="padding:7px 9px; border-bottom:1px solid var(--border); font-size:0.72rem; display:flex; justify-content:space-between; gap:8px;">
+            <div><strong>[${catTag}] #${escapeHtml(v.contestantNumber)} ${escapeHtml(v.contestantName)}</strong> ${v.note ? `— <em>“${escapeHtml(v.note)}”</em>` : ""}</div>
+            <div style="color:var(--ink-2); white-space:nowrap;">${escapeHtml(v.deviceUid || "")} • ${timeStr}</div>
+          </div>
+        `;
+      }).join("");
+    } catch (e) {
+      box.innerHTML = `<p style="font-size:0.74rem; color:var(--danger);">Vérifiez les règles Firestore pour <code>kab_gala_2026_vote_logs</code>.</p>`;
+    }
   }
 
   async function backupVote(id) {
@@ -2642,349 +3942,6 @@
     }
     document.getElementById("editModal").classList.remove("open");
     showToast(I18N[currentLang].toastEdited);
-  }
-
-  function exportResultsCsv() {
-    const t = I18N[currentLang];
-    const qTotal = contestants.filter(c => (c.category || "queen") === "queen").reduce((s, c) => s + (c.votes || 0), 0);
-    const kTotal = contestants.filter(c => (c.category || "queen") === "king").reduce((s, c) => s + (c.votes || 0), 0);
-    const rows = [["Category", "Number", "Name", "Votes", "Percentage"].join(",")];
-    [...contestants]
-      .sort((a, b) => (b.votes || 0) - (a.votes || 0))
-      .forEach(c => {
-        const cat = c.category || "queen";
-        const denom = cat === "king" ? kTotal : qTotal;
-        const pct = denom > 0 ? (((c.votes || 0) / denom) * 100).toFixed(1) + "%" : "0.0%";
-        const safeName = `"${String(c.name || "").replace(/"/g, '""')}"`;
-        rows.push([cat === "king" ? t.stepKing : t.stepQueen, `"#${c.number}"`, safeName, c.votes || 0, pct].join(","));
-      });
-    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = "KAB_Gala_2026_Resultats.csv"; a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function exportGuestNotes() {
-    const t = I18N[currentLang];
-    if (!guestNotes.length) { showToast(t.toastNoNotes); return; }
-    const lines = ["KAB // ANTWERP 2026 — HANBOK CONTEST — PETITS MOTS", "==================================================", ""];
-    guestNotes.forEach(n => lines.push(`[#${n.contestantNumber} ${n.contestantName}] : "${n.text}"`));
-    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = "KAB_Gala_2026_Petits_Mots.txt"; a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function openPrintableQrPoster() {
-    const voteUrl = window.location.origin + window.location.pathname;
-    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=520x520&margin=10&data=${encodeURIComponent(voteUrl)}`;
-    const win = window.open("", "_blank");
-    if (!win) { showToast("Autorisez les pop-ups pour imprimer."); return; }
-    win.document.write(`<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <title>KAB // HANBOK CONTEST ‘26 — A4 POSTER</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Syne:wght@800&display=swap" rel="stylesheet">
-  <style>
-    @page { size: A4 portrait; margin: 0; }
-    body { margin: 0; font-family: 'JetBrains Mono', monospace; background: #050505; color: #f4f4f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .sheet { width: 210mm; height: 297mm; padding: 18mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; background: #050505; border: 8px solid #d4ff00; }
-    .top { display: flex; justify-content: space-between; font-size: 11pt; color: #d4ff00; border-bottom: 2px solid #f4f4f0; padding-bottom: 10px; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 46pt; line-height: 0.92; margin: 14px 0 6px; text-transform: uppercase; }
-    .stroke { color: transparent; -webkit-text-stroke: 2px #f4f4f0; }
-    .qr-center { display: flex; flex-direction: column; align-items: center; }
-    .qr-wrap { background: #fff; padding: 16px; border: 4px solid #d4ff00; box-shadow: 10px 10px 0px #ff2a4b; }
-    .qr-wrap img { width: 88mm; height: 88mm; display: block; }
-    .tri { display: grid; gap: 8px; font-size: 12pt; border-top: 2px dashed rgba(255,255,255,0.4); padding-top: 14px; }
-    .tri strong { background: #d4ff00; color: #050505; padding: 1px 6px; margin-right: 6px; }
-    .foot { display: flex; justify-content: space-between; font-size: 9.5pt; color: #9a9aa6; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 10px; }
-    @media print { .no-print { display: none; } }
-    .print-btn { position: fixed; top: 16px; right: 16px; padding: 12px 20px; border: none; background: #d4ff00; color: #050505; font-weight: 800; cursor: pointer; font-family: inherit; }
-  
-    .kab-assoc-label {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .kab-assoc-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .kab-assoc-sub {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--volt);
-    }
-    .kab-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .kab-hero-badge .dot-kab {
-      width: 8px;
-      height: 8px;
-      background: var(--volt);
-      display: inline-block;
-    }
-    .flash-banner {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      margin-bottom: 16px;
-      background: var(--volt);
-      color: #050505;
-      border: 1.5px solid #050505;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      box-shadow: 4px 4px 0px rgba(212, 255, 0, 0.25);
-    }
-    .kab-footer-credit {
-      margin-top: 34px;
-      padding: 16px 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.68rem;
-      color: var(--ink-2);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .kab-footer-credit strong {
-      color: var(--ink);
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-    }
-
-  
-    .ig-link-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding: 6px 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--volt);
-      text-decoration: none;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      transition: all 0.15s;
-    }
-    .ig-link-pill:hover {
-      background: var(--volt);
-      color: #050505;
-      border-color: var(--volt);
-    }
-
-  
-    .kab-page-watermark {
-      position: fixed;
-      right: 18px;
-      bottom: 74px;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.085;
-    }
-    @media (min-width: 768px) {
-      .kab-page-watermark { bottom: 20px; right: 24px; }
-    }
-    .kab-page-watermark svg {
-      height: 112px;
-      width: auto;
-      display: block;
-    }
-    .kab-section-stamp {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 0 auto 14px;
-      padding: 7px 14px;
-      width: fit-content;
-      border: 1px solid var(--border);
-      background: rgba(12, 12, 14, 0.78);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-    }
-    .kab-section-stamp svg {
-      height: 24px;
-      width: auto;
-      display: block;
-    }
-    .duo-logo-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 10px;
-      padding: 5px 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .duo-logo-tag svg {
-      height: 22px;
-      width: auto;
-      display: block;
-    }
-
-  </style>
-</head>
-<body>
-  <button class="print-btn no-print" onclick="window.print()">IMPRIMER / PDF</button>
-  <div class="sheet">
-    <div><div class="top"><span>KAB // ANTWERP ‘26</span><span>DE ARK // 12.12.2026</span></div><h1>HANBOK<br/><span class="stroke">CONTEST ‘26</span></h1></div>
-    <div class="qr-center"><div class="qr-wrap"><img src="${qrSrc}" alt="QR Code" /></div></div>
-    <div class="tri">
-      <div><strong>FR</strong> Scannez pour élire le Roi & la Reine (jusqu'à 21:00)</div>
-      <div><strong>NL</strong> Scan om de Koning & Koningin te kiezen (tot 21:00)</div>
-      <div><strong>EN</strong> Scan to vote for King & Queen (until 21:00)</div>
-    </div>
-    <div class="foot"><span>51.2194°N 4.4025°E // 한복 콘테스트</span><span>${voteUrl}</span></div>
-  </div>
-</body>
-</html>`);
-    win.document.close();
-  }
-
-  // =========================================================================
-  // 10-SECOND DRAMATIC REVEAL (WITH AUTOMATIC TIE / EX-ÆQUO HANDLING!)
-  // =========================================================================
-  let revealTimer = null;
-  function triggerDramaticReveal(category) {
-    const t = I18N[currentLang];
-    const ranked = contestants.filter(c => (c.category || "queen") === category && (c.votes || 0) > 0).sort((a, b) => (b.votes || 0) - (a.votes || 0));
-    if (!ranked.length) { showToast(t.toastNoWinner); return; }
-
-    const catTotal = contestants.filter(c => (c.category || "queen") === category).reduce((s, c) => s + (c.votes || 0), 0);
-    const topVotes = ranked[0].votes;
-    const winners = ranked.filter(c => c.votes === topVotes);
-    const isTie = winners.length > 1;
-
-    const stage = document.getElementById("revealStage");
-    const inner = document.getElementById("revealStageInner");
-    const closeBtn = document.getElementById("closeRevealBtn");
-    closeBtn.style.display = "none";
-    stage.classList.add("open");
-    clearTimeout(revealTimer);
-
-    let count = 10;
-    const step = () => {
-      if (count > 0) {
-        playCountdownBeep(count);
-        const urgentClass = count <= 3 ? "urgent" : "";
-        inner.innerHTML = `<div class="count-big ${urgentClass}">${String(count).padStart(2, "0")}</div>`;
-        const delay = count <= 3 ? 820 : 950;
-        count--;
-        revealTimer = setTimeout(step, delay);
-      } else {
-        playWinnerFanfare();
-        isFinalRevealed = true;
-        isSuspenseHidden = false;
-        saveGlobalSettings();
-        const banner = category === "king" ? t.winnerKingBanner : t.winnerQueenBanner;
-        inner.innerHTML = `
-          <div style="color:var(--volt); font-weight:700; letter-spacing:0.2em; font-size:0.9rem; margin-bottom:6px;">${banner}</div>
-          ${isTie ? `<div style="display:inline-block; background:var(--queen); color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; margin-bottom:16px;">${t.tieLabel}</div>` : `<div style="height:10px;"></div>`}
-          <div class="winners-row">
-            ${winners.map(w => `
-              <div class="winner-big">
-                <img src="${w.photo}" alt="${escapeHtml(w.name)}" />
-                <div style="color:var(--ink-2); font-weight:700;">NO.${escapeHtml(w.number)}</div>
-                <h2>${escapeHtml(w.name)}</h2>
-                <div style="color:var(--volt); font-family:'Syne',sans-serif; font-size:1.45rem; font-weight:800;">${catTotal > 0 ? ((w.votes / catTotal) * 100).toFixed(1) : "0.0"}%</div>
-              </div>
-            `).join("")}
-          </div>`;
-        closeBtn.style.display = "inline-flex";
-        launchConfetti(180);
-        setTimeout(() => launchConfetti(130), 600);
-      }
-    };
-    step();
-  }
-
-  function openVoteModal(c) {
-    pendingVoteContestant = c;
-    document.getElementById("modalImg").src = c.photo;
-    document.getElementById("modalTitle").textContent = `NO.${c.number} // ${c.name}`;
-    document.getElementById("voteNoteInput").value = "";
-    document.getElementById("confirmModal").classList.add("open");
-  }
-  function closeVoteModal() { pendingVoteContestant = null; document.getElementById("confirmModal").classList.remove("open"); }
-
-  async function submitVote() {
-    if (!pendingVoteContestant || isVotingClosed) { closeVoteModal(); return; }
-    const target = pendingVoteContestant;
-    const cat = target.category || "queen";
-    const storageKey = getVoteKey(cat);
-    if (localStorage.getItem(storageKey)) { closeVoteModal(); return; }
-    const noteText = document.getElementById("voteNoteInput").value.trim();
-    const btn = document.getElementById("confirmVoteBtn");
-    const t = I18N[currentLang];
-    btn.disabled = true;
-    try {
-      if (isFirebaseConfigured) {
-        await updateDoc(doc(db, COLLECTION_NAME, target.id), { votes: increment(1) });
-        if (noteText) await addDoc(collection(db, NOTES_COLLECTION), { contestantNumber: target.number, contestantName: target.name, text: noteText, createdAt: Date.now() });
-      } else {
-        const item = contestants.find(c => c.id === target.id);
-        if (item) item.votes = (item.votes || 0) + 1;
-        if (noteText) guestNotes.unshift({ contestantNumber: target.number, contestantName: target.name, text: noteText, createdAt: Date.now() });
-        saveDemoData();
-      }
-      localStorage.setItem(storageKey, target.id);
-      launchConfetti(90);
-      renderStepperChecks();
-
-      const hasQ = Boolean(localStorage.getItem(VOTE_KEY_QUEEN));
-      const hasK = Boolean(localStorage.getItem(VOTE_KEY_KING));
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
-
-      if (hasQ && hasK) { showToast(t.toastVoteOkDone(target.number)); setTimeout(() => setStep("duo"), 300); }
-      else if (cat === "queen" && !hasK) { showToast(t.toastVoteOkNext(target.number)); setTimeout(() => setStep("king"), 300); }
-      else if (cat === "king" && !hasQ) { showToast(t.toastVoteOkNext(target.number)); setTimeout(() => setStep("queen"), 300); }
-      else renderVoteStep();
-    } catch (err) { console.error(err); showToast(t.toastVoteErr); }
-    finally { btn.disabled = false; closeVoteModal(); }
-  }
-
-  async function saveGlobalSettings() {
-    if (isFirebaseConfigured) await setDoc(doc(db, SETTINGS_COLLECTION, "voting"), { closed: isVotingClosed, suspense: isSuspenseHidden, revealed: isFinalRevealed, flash: flashMessage }, { merge: true });
-    else saveDemoData();
-    applyGlobalSettingsUI(); renderVoteStep(); updateCountdown();
   }
 
   async function addContestant(e) {
@@ -3042,9 +3999,83 @@
     showToast(t.toastResetAll);
   }
 
+  function exportResultsCsv() {
+    const t = I18N[currentLang];
+    const qTotal = contestants.filter(c => (c.category || "queen") === "queen").reduce((s, c) => s + (c.votes || 0), 0);
+    const kTotal = contestants.filter(c => (c.category || "queen") === "king").reduce((s, c) => s + (c.votes || 0), 0);
+    const rows = [["Category", "Number", "Name", "Votes", "Percentage"].join(",")];
+    [...contestants]
+      .sort((a, b) => (b.votes || 0) - (a.votes || 0))
+      .forEach(c => {
+        const cat = c.category || "queen";
+        const denom = cat === "king" ? kTotal : qTotal;
+        const pct = denom > 0 ? (((c.votes || 0) / denom) * 100).toFixed(1) + "%" : "0.0%";
+        const safeName = `"${String(c.name || "").replace(/"/g, '""')}"`;
+        rows.push([cat === "king" ? t.stepKing : t.stepQueen, `"#${c.number}"`, safeName, c.votes || 0, pct].join(","));
+      });
+    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "KAB_Gala_2026_Resultats.csv"; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportGuestNotes() {
+    const t = I18N[currentLang];
+    if (!guestNotes.length) { showToast(t.toastNoNotes); return; }
+    const lines = ["KAB // ANTWERP 2026 — HANBOK CONTEST — PETITS MOTS", "==================================================", ""];
+    guestNotes.forEach(n => lines.push(`[#${n.contestantNumber} ${n.contestantName}] : "${n.text}"`));
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "KAB_Gala_2026_Petits_Mots.txt"; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function openPrintableQrPoster() {
+    const voteUrl = window.location.origin + window.location.pathname;
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=520x520&margin=10&data=${encodeURIComponent(voteUrl)}`;
+    const win = window.open("", "_blank");
+    if (!win) { showToast("Autorisez les pop-ups pour imprimer."); return; }
+    win.document.write(`<!DOCTYPE html>
+<html><head><meta charset="UTF-8" /><title>KAB // HANBOK CONTEST ‘26 — A4 POSTER</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  body { margin: 0; font-family: 'JetBrains Mono', monospace; background: #050505; color: #f4f4f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; height: 297mm; padding: 18mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; background: #050505; border: 8px solid #d4ff00; }
+  .top { display: flex; justify-content: space-between; font-size: 11pt; color: #d4ff00; border-bottom: 2px solid #f4f4f0; padding-bottom: 10px; }
+  h1 { font-family: 'Syne', sans-serif; font-size: 46pt; line-height: 0.92; margin: 14px 0 6px; text-transform: uppercase; }
+  .stroke { color: transparent; -webkit-text-stroke: 2px #f4f4f0; }
+  .qr-center { display: flex; flex-direction: column; align-items: center; }
+  .qr-wrap { background: #fff; padding: 16px; border: 4px solid #d4ff00; box-shadow: 10px 10px 0px #ff2a4b; }
+  .qr-wrap img { width: 88mm; height: 88mm; display: block; }
+  .tri { display: grid; gap: 8px; font-size: 12pt; border-top: 2px dashed rgba(255,255,255,0.4); padding-top: 14px; }
+  .tri strong { background: #d4ff00; color: #050505; padding: 1px 6px; margin-right: 6px; }
+  .foot { display: flex; justify-content: space-between; font-size: 9.5pt; color: #9a9aa6; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 10px; }
+  @media print { .no-print { display: none; } }
+  .print-btn { position: fixed; top: 16px; right: 16px; padding: 12px 20px; border: none; background: #d4ff00; color: #050505; font-weight: 800; cursor: pointer; font-family: inherit; }
+</style></head>
+<body>
+  <button class="print-btn no-print" onclick="window.print()">IMPRIMER / PDF</button>
+  <div class="sheet">
+    <div><div class="top"><span>KAB // ANTWERP ‘26</span><span>DE ARK // 12.12.2026</span></div><h1>HANBOK<br/><span class="stroke">CONTEST ‘26</span></h1></div>
+    <div class="qr-center"><div class="qr-wrap"><img src="${qrSrc}" alt="QR Code" /></div></div>
+    <div class="tri">
+      <div><strong>FR</strong> Scannez pour élire le Roi & la Reine (jusqu'à 21:00)</div>
+      <div><strong>NL</strong> Scan om de Koning & Koningin te kiezen (tot 21:00)</div>
+      <div><strong>EN</strong> Scan to vote for King & Queen (until 21:00)</div>
+    </div>
+    <div class="foot"><span>51.2194°N 4.4025°E // 한복 콘테스트</span><span>${voteUrl}</span></div>
+  </div>
+</body></html>`);
+    win.document.close();
+  }
+
   function revealStaffTab() { document.getElementById("staffTabBtn").classList.remove("staff-hidden"); }
   function switchTab(tabName) {
     if (tabName === "admin") revealStaffTab();
+    if (tabName === "wall" || tabName === "admin") ensureWallAndBtListeners();
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
     document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${tabName}`));
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3056,6 +4087,37 @@
     document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
     document.querySelectorAll("[data-i18n]").forEach(el => { if (typeof t[el.dataset.i18n] === "string") el.textContent = t[el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { if (typeof t[el.dataset.i18nPlaceholder] === "string") el.placeholder = t[el.dataset.i18nPlaceholder]; });
+
+    // Render Program & Practical Info in selected language
+    const tlBox = document.getElementById("programTimelineList");
+    if (tlBox && t.timeline) {
+      tlBox.innerHTML = t.timeline.map(item => `
+        <div class="tl-row">
+          <div class="tl-time">${item.time}</div>
+          <div>
+            <div style="font-weight:700; font-size:0.84rem;">${item.title}</div>
+            <div style="font-size:0.72rem; color:var(--ink-2);">${item.sub}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+    const hlBox = document.getElementById("highlightsContent");
+    if (hlBox) hlBox.innerHTML = t.highlightsHtml;
+    const pcBox = document.getElementById("photoContestContent");
+    if (pcBox) pcBox.innerHTML = t.photoContestHtml;
+    const agBox = document.getElementById("agenda2027List");
+    if (agBox && t.agenda2027) {
+      agBox.innerHTML = t.agenda2027.map(ev => `
+        <div class="tl-row" style="grid-template-columns: 118px 1fr;">
+          <div class="tl-time" style="font-size:0.7rem;">${ev.date}</div>
+          <div>
+            <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:0.95rem; color:var(--ink); margin-bottom:4px;">${ev.title}</div>
+            <div style="font-size:0.76rem; color:var(--ink-2); line-height:1.55;">${ev.desc}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
     if (lastPhotoKb !== null) document.getElementById("photoSizeInfo").textContent = t.photoReady(lastPhotoKb);
     updateSyncBadge(); renderAll();
   }
@@ -3100,7 +4162,11 @@
   document.getElementById("cancelVoteBtn").addEventListener("click", closeVoteModal);
   document.getElementById("confirmVoteBtn").addEventListener("click", submitVote);
 
-  document.getElementById("openSlideshowBtn").addEventListener("click", openSlideshow);
+  document.getElementById("openSlideshowBtn").addEventListener("click", () => openSlideshow("contestants"));
+  document.getElementById("adminSlideshowBtn").addEventListener("click", () => openSlideshow("contestants"));
+  document.getElementById("openWallSlideshowBtn").addEventListener("click", () => openSlideshow("wall"));
+  document.getElementById("openWallSlideshowResBtn").addEventListener("click", () => openSlideshow("wall"));
+  document.getElementById("adminWallSlideshowBtn").addEventListener("click", () => openSlideshow("wall"));
   document.getElementById("closeSlideshowBtn").addEventListener("click", closeSlideshow);
 
   document.getElementById("closeStoryBtn").addEventListener("click", closeStoryViewer);
@@ -3142,8 +4208,8 @@
     applyGlobalSettingsUI();
   });
 
-  document.getElementById("revealQueenBtn").addEventListener("click", () => triggerDramaticReveal("queen"));
-  document.getElementById("revealKingBtn").addEventListener("click", () => triggerDramaticReveal("king"));
+  document.getElementById("revealCoupleBtn").addEventListener("click", () => triggerDramaticReveal("couple"));
+  document.getElementById("adminRevealCoupleBtn").addEventListener("click", () => triggerDramaticReveal("couple"));
   document.getElementById("closeRevealBtn").addEventListener("click", () => {
     clearTimeout(revealTimer);
     document.getElementById("revealStage").classList.remove("open");
@@ -3156,8 +4222,14 @@
   function setAdminUnlocked(unlocked) {
     document.getElementById("adminPinCard").style.display = unlocked ? "none" : "block";
     document.getElementById("adminDashboard").style.display = unlocked ? "block" : "none";
-    if (unlocked) { sessionStorage.setItem("kab_admin_ok", "1"); revealStaffTab(); applyGlobalSettingsUI(); }
-    else sessionStorage.removeItem("kab_admin_ok");
+    if (unlocked) {
+      sessionStorage.setItem("kab_admin_ok", "1");
+      revealStaffTab();
+      applyGlobalSettingsUI();
+      loadVoteAuditLogs();
+    } else {
+      sessionStorage.removeItem("kab_admin_ok");
+    }
   }
   if (sessionStorage.getItem("kab_admin_ok") === "1") setAdminUnlocked(true);
   document.getElementById("unlockAdminBtn").addEventListener("click", () => {
@@ -3171,6 +4243,7 @@
   document.getElementById("printQrPosterBtn").addEventListener("click", openPrintableQrPoster);
   document.getElementById("exportNotesBtn").addEventListener("click", exportGuestNotes);
   document.getElementById("exportCsvBtn").addEventListener("click", exportResultsCsv);
+  document.getElementById("refreshAuditBtn").addEventListener("click", loadVoteAuditLogs);
   document.getElementById("publishFlashBtn").addEventListener("click", async () => {
     flashMessage = document.getElementById("flashInput").value.trim();
     await saveGlobalSettings();
@@ -3182,6 +4255,54 @@
     await saveGlobalSettings();
   });
 
+  // DJ, Photo Wall & Blind Test listeners
+  document.getElementById("submitSongBtn").addEventListener("click", submitSongRequest);
+  document.querySelectorAll("[data-song-mode]").forEach(btn => btn.addEventListener("click", () => {
+    selectedSongMode = btn.dataset.songMode === "karaoke" ? "karaoke" : "dj";
+    document.querySelectorAll("[data-song-mode]").forEach(b => b.classList.toggle("active", b.dataset.songMode === selectedSongMode));
+  }));
+  document.querySelectorAll("[data-song-filter]").forEach(btn => btn.addEventListener("click", () => {
+    activeSongFilter = btn.dataset.songFilter || "all";
+    document.querySelectorAll("[data-song-filter]").forEach(b => b.classList.toggle("active", b.dataset.songFilter === activeSongFilter));
+    renderSongsList();
+  }));
+  document.getElementById("uploadWallPhotoBtn").addEventListener("click", uploadWallPhoto);
+  document.getElementById("btSaveTeamBtn").addEventListener("click", () => {
+    const val = document.getElementById("btTeamInput").value.trim();
+    if (!val) return showToast("Entrez un nom de table ou d'équipe !");
+    localStorage.setItem("kab_bt_team_name", val);
+    renderBlindTest();
+    showToast(`Équipe enregistrée : ${val}`);
+  });
+  document.getElementById("btNewRoundBtn").addEventListener("click", async () => {
+    btRound = (btRound || 0) + 1;
+    btRoundOpen = true;
+    await saveGlobalSettings();
+    showToast(`🔔 Manche #${btRound} ouverte !`);
+  });
+  document.getElementById("btCloseRoundBtn").addEventListener("click", async () => {
+    btRoundOpen = false;
+    await saveGlobalSettings();
+    showToast(`🔒 Manche #${btRound} fermée.`);
+  });
+  document.getElementById("btResetScoresBtn").addEventListener("click", async () => {
+    if (!confirm("Remettre à zéro les scores et manches du Blind Test ?")) return;
+    if (isFirebaseConfigured) {
+      const tSnap = await getDocs(collection(db, BT_TEAMS_COLLECTION));
+      const batch = writeBatch(db);
+      tSnap.forEach(d => batch.delete(d.ref));
+      const aSnap = await getDocs(collection(db, BT_ANSWERS_COLLECTION));
+      aSnap.forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    } else {
+      btTeams = [];
+      btAnswers = [];
+    }
+    btRound = 0;
+    btRoundOpen = false;
+    await saveGlobalSettings();
+    showToast("Scores du Blind Test remis à zéro !");
+  });
 
   document.getElementById("cPhoto").addEventListener("change", async (e) => {
     const file = e.target.files[0];
@@ -3204,7 +4325,7 @@
 
   if (localStorage.getItem(VOTE_KEY_QUEEN) && localStorage.getItem(VOTE_KEY_KING)) activeStep = "duo";
   const urlTab = new URLSearchParams(window.location.search).get("tab");
-  if (["vote", "results", "admin"].includes(urlTab)) switchTab(urlTab);
+  if (["vote", "program", "dj", "wall", "results", "admin"].includes(urlTab)) switchTab(urlTab);
 
   applyTranslations();
   setStep(activeStep);
