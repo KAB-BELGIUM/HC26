@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KAB GALA 2026 // Korean Adoptees in Belgium — De Ark, Antwerp</title>
 
-  <!-- Favicon KABgala.png -->
-  <link rel="icon" type="image/png" href="KABgala.png" />
-
   <!-- Google Fonts: Syne, JetBrains Mono, Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,10 +52,11 @@
       box-sizing: border-box;
     }
 
-    /* Exception stricte pour conserver le logo KABgala.png parfaitement rond */
-    .kab-logo-round,
-    .kab-logo-round img {
-      border-radius: 50% !important;
+    /* Exception stricte pour le badge rond KABgala.png et son fallback */
+    .badge-round,
+    .badge-round img,
+    .badge-round svg {
+      border-radius: 9999px !important;
     }
 
     html {
@@ -211,14 +209,14 @@
       animation: projProgress 7s linear forwards;
     }
 
-    /* Responsive Mobile Overflow Protection (Syne is extra-wide) */
+    /* Responsive Mobile Overflow Protection */
     .hero-title-main {
-      font-size: clamp(2.1rem, 9.5vw, 4.75rem);
+      font-size: clamp(2.1rem, 8.2vw, 4.4rem);
       line-height: 0.92;
       overflow-wrap: break-word;
     }
     .hero-title-sub {
-      font-size: clamp(1.25rem, 5.2vw, 3.15rem);
+      font-size: clamp(1.2rem, 4.6vw, 2.85rem);
       line-height: 1.02;
       overflow-wrap: break-word;
     }
@@ -308,21 +306,28 @@
   ========================================================== -->
   <div id="app-shell" class="w-full flex-1 flex flex-col">
 
-    <!-- STICKY HEADER -->
+    <!-- STICKY HEADER (Conserve l'icône minimaliste K A B / sphères) -->
     <header class="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-white/15">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <!-- Brand (Secret Admin Trigger: 5 rapid taps/clicks on logo) -->
-        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           <div
             onclick="handleSecretLogoTap()"
             title="KAB — Korean Adoptees in Belgium"
-            class="kab-logo-round w-11 h-11 sm:w-[52px] sm:h-[52px] bg-black border-2 border-acid flex items-center justify-center shrink-0 overflow-hidden cursor-pointer select-none shadow-[0_0_15px_rgba(212,255,0,0.2)]"
+            class="w-9 h-9 bg-black crisp-border flex items-center justify-center shrink-0 overflow-hidden cursor-pointer select-none"
           >
             <img
-              src="KABgala.png"
+              src="KAB_Korean_Adoptees_Belgium_from_video.png"
               alt="KAB"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain p-0.5"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
+            <svg class="hidden w-8 h-8" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="11" r="7" fill="#d4ff00"/>
+              <circle cx="13" cy="21" r="5" fill="#2962ff"/>
+              <circle cx="25" cy="21" r="6" fill="#ff2a4b"/>
+              <text x="20" y="36" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="11" fill="#ffffff">KAB</text>
+            </svg>
           </div>
           <div class="min-w-0">
             <div class="font-display font-extrabold text-[11px] sm:text-sm text-white uppercase tracking-wide truncate">
@@ -335,7 +340,7 @@
           </div>
         </div>
 
-        <!-- Controls: Lang + View Mode (Admin button hidden in secret mode) -->
+        <!-- Controls: Lang + View Mode -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- FR / NL / EN -->
           <div class="flex items-center bg-surface crisp-border font-mono text-[10px] sm:text-[11px]">
@@ -368,7 +373,7 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-12 space-y-5 sm:space-y-6 flex-1 min-w-0">
 
-      <!-- HERO SECTION (GENERAL KAB GALA BRANDING + LOGO KABgala.png) -->
+      <!-- HERO SECTION (BADGE ROND KABgala.png 160px-190px + FALLBACK SVG) -->
       <section class="bg-surface crisp-border p-4 sm:p-7 space-y-5 overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-dashed border-white/20 font-mono text-[10px] sm:text-[11px] text-zinc-400 uppercase tracking-widest">
           <span>OFFICIAL ANNUAL GALA // 2026</span>
@@ -376,54 +381,67 @@
         </div>
 
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 min-w-0 flex-1">
-            <!-- Logo KABgala.png (110px mobile -> 176px desktop) -->
-            <div
-              onclick="handleSecretLogoTap()"
-              class="kab-logo-round w-[110px] h-[110px] sm:w-[144px] sm:h-[144px] lg:w-[176px] lg:h-[176px] bg-black border-2 border-acid overflow-hidden shrink-0 cursor-pointer select-none shadow-[0_0_28px_rgba(212,255,0,0.22)] mx-auto sm:mx-0"
-            >
-              <img
-                src="KABgala.png"
-                alt="Korean Adoptees in Belgium Gala 2026"
-                class="w-full h-full object-cover"
-              />
+          <div class="space-y-3 min-w-0 flex-1">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-obsidian crisp-border font-mono text-[9px] sm:text-[10px] text-zinc-300 uppercase max-w-full">
+              <span class="w-2 h-2 bg-acid inline-block shrink-0"></span>
+              <span data-i18n="hero_venue" class="break-words">DE ARK — KATTENDIJKDOK-OOSTKAAI 20, 2000 ANVERS</span>
             </div>
-
-            <div class="space-y-2.5 min-w-0 flex-1 text-center sm:text-left">
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-obsidian crisp-border font-mono text-[9px] sm:text-[10px] text-zinc-300 uppercase max-w-full">
-                <span class="w-2 h-2 bg-acid inline-block shrink-0"></span>
-                <span data-i18n="hero_venue" class="break-words">DE ARK — KATTENDIJKDOK-OOSTKAAI 20, 2000 ANVERS</span>
-              </div>
-              <h1 class="font-display font-extrabold uppercase tracking-tight">
-                <span class="block text-white hero-title-main">KAB GALA '26</span>
-                <span class="block text-outline hero-title-sub">KOREAN ADOPTEES IN BELGIUM</span>
-              </h1>
+            <h1 class="font-display font-extrabold uppercase tracking-tight">
+              <span class="block text-white hero-title-main">KAB GALA '26</span>
+              <span class="block text-outline hero-title-sub">KOREAN ADOPTEES IN BELGIUM</span>
+            </h1>
+            <div class="inline-block px-3 py-1 border border-acid text-acid font-kr font-bold text-xs tracking-widest">
+              한복 // 축제 // GALA
             </div>
           </div>
 
-          <div class="flex flex-col items-center lg:items-end gap-3 shrink-0 w-full lg:w-auto">
-            <div class="px-3 py-1.5 border border-acid text-acid font-kr font-bold text-xs tracking-widest">
-              한복 // 축제 // GALA
+          <!-- Right Side: Grand Badge Rond KABgala.png (160px–190px) + Countdown -->
+          <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center lg:items-end xl:items-center gap-5 shrink-0 w-full lg:w-auto justify-between sm:justify-start">
+            <!-- Badge Rond KABgala.png (160px-190px) -->
+            <div
+              onclick="handleSecretLogoTap()"
+              class="badge-round w-[164px] h-[164px] sm:w-[186px] sm:h-[186px] bg-obsidian border-2 border-acid p-1.5 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer select-none"
+              style="box-shadow: 0 0 28px rgba(212, 255, 0, 0.18);"
+              title="KAB Gala '26 Official Badge"
+            >
+              <img
+                src="KABgala.png"
+                alt="KAB Gala '26 Official Badge"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Fallback Vectoriel SVG Rond Complet -->
+              <svg class="hidden w-full h-full" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="96" fill="#050505" stroke="#d4ff00" stroke-width="4"/>
+                <circle cx="100" cy="100" r="84" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="100" cy="54" r="18" fill="#d4ff00"/>
+                <circle cx="80" cy="78" r="13" fill="#2962ff"/>
+                <circle cx="116" cy="78" r="15" fill="#ff2a4b"/>
+                <text x="100" y="122" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="28" fill="#ffffff" letter-spacing="2">KAB</text>
+                <text x="100" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13" fill="#d4ff00" letter-spacing="2">GALA '26</text>
+                <text x="100" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="9" fill="#a1a1aa" letter-spacing="1.5">ANTWERP · 12.12</text>
+              </svg>
             </div>
+
             <!-- LIVE COUNTDOWN -->
-            <div class="bg-obsidian crisp-border p-2.5 sm:p-3 w-full sm:w-auto">
-              <div class="font-mono text-[9px] sm:text-[10px] text-zinc-400 uppercase tracking-wider mb-1.5 text-center lg:text-left" data-i18n="cd_label">
+            <div class="bg-obsidian crisp-border p-3 sm:p-3.5 w-full sm:w-auto">
+              <div class="font-mono text-[9px] sm:text-[10px] text-zinc-400 uppercase tracking-wider mb-1.5" data-i18n="cd_label">
                 CLÔTURE DES VOTES & COURONNEMENT // 21:00 CET
               </div>
               <div class="grid grid-cols-4 gap-1.5 sm:gap-2 text-center font-mono">
-                <div class="bg-surface crisp-border px-1.5 sm:px-2.5 py-1.5">
+                <div class="bg-surface crisp-border px-2 sm:px-2.5 py-1.5">
                   <div id="cd-days" class="text-base sm:text-2xl font-extrabold text-acid">00</div>
                   <div class="text-[8px] sm:text-[9px] text-zinc-400" data-i18n="cd_d">JOURS</div>
                 </div>
-                <div class="bg-surface crisp-border px-1.5 sm:px-2.5 py-1.5">
+                <div class="bg-surface crisp-border px-2 sm:px-2.5 py-1.5">
                   <div id="cd-hours" class="text-base sm:text-2xl font-extrabold text-white">00</div>
                   <div class="text-[8px] sm:text-[9px] text-zinc-400" data-i18n="cd_h">HEURES</div>
                 </div>
-                <div class="bg-surface crisp-border px-1.5 sm:px-2.5 py-1.5">
+                <div class="bg-surface crisp-border px-2 sm:px-2.5 py-1.5">
                   <div id="cd-mins" class="text-base sm:text-2xl font-extrabold text-white">00</div>
                   <div class="text-[8px] sm:text-[9px] text-zinc-400" data-i18n="cd_m">MIN</div>
                 </div>
-                <div class="bg-surface crisp-border px-1.5 sm:px-2.5 py-1.5">
+                <div class="bg-surface crisp-border px-2 sm:px-2.5 py-1.5">
                   <div id="cd-secs" class="text-base sm:text-2xl font-extrabold text-crimson">00</div>
                   <div class="text-[8px] sm:text-[9px] text-zinc-400" data-i18n="cd_s">SEC</div>
                 </div>
@@ -552,18 +570,30 @@
                 <span id="pass-state-badge" class="px-2 py-0.5 bg-obsidian border border-acid/60 text-acid font-bold uppercase">EN ATTENTE</span>
               </div>
 
-              <!-- Editorial Poster Heading inside Pass + Logo KABgala.png -->
+              <!-- Editorial Poster Heading + Badge Rond 82x82px inside Pass -->
               <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="kab-logo-round w-12 h-12 sm:w-14 sm:h-14 bg-black border-2 border-acid overflow-hidden shrink-0">
-                    <img src="KABgala.png" alt="KAB" class="w-full h-full object-cover" />
-                  </div>
-                  <div class="min-w-0">
-                    <div class="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">DE ARK, ANTWERP // 12.12.2026</div>
-                    <div class="font-display font-extrabold text-xl sm:text-2xl text-white uppercase leading-tight mt-0.5">MY HANBOK PICKS</div>
-                  </div>
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">DE ARK, ANTWERP // 12.12.2026</div>
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white uppercase leading-tight mt-0.5">MY HANBOK PICKS</div>
+                  <div class="font-kr font-bold text-xs text-acid/90 mt-1">한복 콘테스트 '26</div>
                 </div>
-                <div class="font-kr font-black text-lg sm:text-xl text-acid/90 shrink-0">한복 '26</div>
+                <!-- Badge Rond 82x82px KABgala.png -->
+                <div class="badge-round w-[82px] h-[82px] bg-obsidian border-2 border-acid p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img
+                    src="KABgala.png"
+                    alt="KAB Gala '26"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <svg class="hidden w-full h-full" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="47" fill="#050505" stroke="#d4ff00" stroke-width="3"/>
+                    <circle cx="50" cy="26" r="9" fill="#d4ff00"/>
+                    <circle cx="39" cy="39" r="7" fill="#2962ff"/>
+                    <circle cx="59" cy="39" r="8" fill="#ff2a4b"/>
+                    <text x="50" y="64" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="16" fill="#ffffff">KAB</text>
+                    <text x="50" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="9" fill="#d4ff00">GALA '26</text>
+                  </svg>
+                </div>
               </div>
 
               <!-- Queen & King Editorial Frames -->
@@ -864,8 +894,8 @@
 
               <div class="space-y-2 font-mono text-xs text-zinc-300 pt-1">
                 <div class="text-zinc-400 uppercase text-[10px] tracking-widest">LOTS D'EXCEPTION À GAGNER :</div>
-                <div class="bg-obsidian crisp-border p-2.5 text-white font-bold">■ BON RESTAURANT 2 ÉTOILES MICHELIN</div>
-                <div class="bg-obsidian crisp-border p-2.5 text-white font-bold">■ ATELIER KIMCHI & GASTRONOMIE CORÉENNE</div>
+                <div class="bg-obsidian crisp-border p-2.5 text-white font-bold">■ BON RESTAURANT 2★ MICHELIN (L'AIR DU TEMPS)</div>
+                <div class="bg-obsidian crisp-border p-2.5 text-white font-bold">■ ATELIER KIMCHI & GASTRONOMIE CORÉENNE (MOKJA!)</div>
                 <div class="bg-obsidian crisp-border p-2.5 text-white font-bold">■ NOMBREUX LOTS & SURPRISES PARTENAIRES</div>
               </div>
             </div>
@@ -1214,7 +1244,7 @@
     </main>
 
     <!-- =========================================================
-         GLOBAL SPONSORS & FOOTER (VISIBLE ON EVERY PAGE + LOGO KABgala.png)
+         GLOBAL SPONSORS & FOOTER (VISIBLE ON EVERY PAGE)
     ========================================================== -->
     <footer id="global-sponsors-footer" class="w-full border-t border-white/15 bg-obsidian/95 mt-12">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-8 sm:py-10 space-y-6">
@@ -1232,24 +1262,13 @@
           <img src="sposnsosrlogovideo.jpg" alt="Sponsors KAB 2026" class="w-full h-auto max-h-96 object-cover" onerror="document.getElementById('sponsor-banner-box').style.display='none';" />
         </div>
 
-        <!-- 11 White Brutalist Sponsor Cards -->
+        <!-- White Brutalist Sponsor Cards -->
         <div class="resp-grid-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="sponsors-grid"></div>
       </div>
 
       <div class="w-full border-t border-white/15 bg-surface/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-zinc-400 uppercase">
-          <div class="flex items-center gap-4">
-            <div
-              onclick="handleSecretLogoTap()"
-              class="kab-logo-round w-[88px] h-[88px] bg-black border-2 border-acid overflow-hidden shrink-0 cursor-pointer select-none shadow-[0_0_20px_rgba(212,255,0,0.2)]"
-            >
-              <img src="KABgala.png" alt="KAB 2026" class="w-full h-full object-cover" />
-            </div>
-            <span onclick="handleSecretLogoTap()" class="cursor-default select-none text-left leading-relaxed">
-              © 2026 KAB — KOREAN ADOPTEES IN BELGIUM<br />
-              DE ARK, ANTWERP // 12.12.2026
-            </span>
-          </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-zinc-400 uppercase">
+          <span onclick="handleSecretLogoTap()" class="cursor-default select-none text-center sm:text-left">© 2026 KAB — KOREAN ADOPTEES IN BELGIUM // DE ARK, ANTWERP</span>
           <div class="flex flex-wrap items-center justify-center gap-2.5">
             <a href="https://www.k-a-b.be/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-acid text-obsidian hover:bg-white font-extrabold transition-colors">
               WWW.K-A-B.BE ↗
@@ -1289,7 +1308,7 @@
   </div>
 
   <!-- =========================================================
-       PRINTABLE A4 QR CODE POSTER MODAL (STAFF ONLY + KABgala.png)
+       PRINTABLE A4 QR CODE POSTER MODAL (STAFF ONLY)
   ========================================================== -->
   <div id="qr-poster-overlay" class="hidden fixed inset-0 z-[75] bg-obsidian flex flex-col items-center justify-center p-4 overflow-y-auto">
     <!-- Top action bar (hidden in print) -->
@@ -1300,20 +1319,15 @@
 
     <!-- A4 Poster Frame -->
     <div id="qr-poster-sheet" class="w-full max-w-[540px] aspect-[1/1.414] bg-obsidian border-[4px] border-acid p-7 sm:p-10 flex flex-col justify-between">
-      <!-- Poster Header + Logo KABgala.png -->
+      <!-- Poster Header -->
       <div class="space-y-4">
         <div class="flex items-center justify-between border-b border-white/25 pb-2.5 font-mono text-[11px] text-acid font-bold uppercase tracking-widest">
           <span>KAB // ANTWERP '26</span>
           <span>DE ARK // 12.12.2026</span>
         </div>
-        <div class="flex items-center justify-between gap-4">
-          <div class="font-display font-extrabold uppercase leading-[0.9] tracking-tight">
-            <div class="text-4xl sm:text-5xl text-white">KAB GALA '26</div>
-            <div class="text-2xl sm:text-3xl text-outline mt-1">HANBOK CONTEST</div>
-          </div>
-          <div class="kab-logo-round w-20 h-20 sm:w-24 sm:h-24 bg-black border-2 border-acid overflow-hidden shrink-0">
-            <img src="KABgala.png" alt="KAB 2026" class="w-full h-full object-cover" />
-          </div>
+        <div class="font-display font-extrabold uppercase leading-[0.9] tracking-tight">
+          <div class="text-4xl sm:text-5xl text-white">KAB GALA '26</div>
+          <div class="text-3xl sm:text-4xl text-outline mt-1">HANBOK CONTEST</div>
         </div>
       </div>
 
@@ -1376,18 +1390,10 @@
   </div>
 
   <!-- =========================================================
-       VOTE ÉCLAIR (TIE-BREAKER PUBLIC MODAL — DÉBLOCAGE COMPLET)
+       VOTE ÉCLAIR (TIE-BREAKER PUBLIC MODAL)
   ========================================================== -->
   <div id="tiebreaker-modal" class="hidden fixed inset-0 z-[65] bg-black/95 flex items-center justify-center p-4 overflow-y-auto">
-    <button
-      type="button"
-      onclick="dismissPublicTieBreaker()"
-      class="fixed top-4 right-4 z-30 px-3.5 py-2 bg-surface border border-white/30 hover:bg-crimson hover:border-crimson text-white font-mono font-extrabold text-xs uppercase shadow-lg"
-    >
-      ✕ RETOUR ACCUEIL
-    </button>
-
-    <div class="w-full max-w-2xl bg-surface border-2 border-crimson shadow-crimson p-5 sm:p-7 space-y-5 mt-10 sm:mt-0">
+    <div class="w-full max-w-2xl bg-surface border-2 border-crimson shadow-crimson p-5 sm:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3 font-mono">
         <div>
           <span class="px-2.5 py-0.5 bg-crimson text-white font-extrabold text-[10px] uppercase">EX ÆQUO // VOTE ÉCLAIR</span>
@@ -1440,13 +1446,20 @@
     <!-- TOP BAR: KAB BRANDING + FLASH MESSAGE + COUNTDOWN -->
     <div id="proj-topbar" class="w-full border-b border-white/20 px-6 py-3 flex items-center justify-between gap-4 bg-surface shrink-0">
       <div class="flex items-center gap-4 min-w-0">
-        <!-- Prominent KAB Logo (KABgala.png) -->
-        <div class="kab-logo-round w-14 h-14 bg-black border-2 border-acid flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_16px_rgba(212,255,0,0.25)]">
+        <!-- Minimalist KAB Logo in Top Bar -->
+        <div class="w-11 h-11 bg-black crisp-border flex items-center justify-center shrink-0 overflow-hidden">
           <img
-            src="KABgala.png"
+            src="KAB_Korean_Adoptees_Belgium_from_video.png"
             alt="KAB"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
           />
+          <svg class="hidden w-9 h-9" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="11" r="7" fill="#d4ff00"/>
+            <circle cx="13" cy="21" r="5" fill="#2962ff"/>
+            <circle cx="25" cy="21" r="6" fill="#ff2a4b"/>
+            <text x="20" y="36" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="11" fill="#ffffff">KAB</text>
+          </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
@@ -1526,7 +1539,7 @@
   ========================================================== -->
   <script>
     /* =====================================================================
-1. FIREBASE CONFIGURATION (Replace with your project keys for LIVE)
+       1. FIREBASE CONFIGURATION (Replace with your project keys for LIVE)
     ===================================================================== */
     const FIREBASE_CONFIG = {
       apiKey: "YOUR_API_KEY",
@@ -1539,12 +1552,12 @@
 
     const STAFF_PIN = "2026";
     const TARGET_EVENT_DATE = new Date("2026-12-12T21:00:00+01:00").getTime();
-    const LS_STATE_KEY = "kab_gala_2026_state_v4";
-    const LS_VOTE_KEY = "kab_gala_2026_voted_v4";
-    const LS_DEVICE_KEY = "kab_gala_2026_device_v4";
+    const LS_STATE_KEY = "kab_gala_2026_state_v5";
+    const LS_VOTE_KEY = "kab_gala_2026_voted_v5";
+    const LS_DEVICE_KEY = "kab_gala_2026_device_v5";
 
     /* =====================================================================
-2. STATIC DATA: SPONSORS, FLASH PRESETS, AGENDA 2027, I18N
+       2. STATIC DATA: SPONSORS (SANS KAREN TOROSYAN / BOZAR), FLASH PRESETS, AGENDA 2027, I18N
     ===================================================================== */
     const SPONSORS = [
       {
@@ -1565,7 +1578,7 @@
         name: "MOKJA!",
         sub: "Ae Jin Huys · Korean Gastronomy",
         url: "https://www.mokja.be/",
-        img: "Mokja_logo.png",
+        img: "Mokja.png",
         svg: `<svg viewBox="0 0 180 54" class="h-12 w-auto"><text x="90" y="36" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="26" fill="#ff2a4b">먹자!</text></svg>`
       },
       {
@@ -1581,13 +1594,6 @@
         url: "https://www.oka.go.kr/",
         img: "Overseas_Koreans_Agency.png",
         svg: `<svg viewBox="0 0 180 54" class="h-12 w-auto"><text x="90" y="34" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="20" fill="#003478">재외동포청</text></svg>`
-      },
-      {
-        name: "KAREN TOROSYAN · BOZAR",
-        sub: "Brussels · 2★ Michelin",
-        url: "https://www.bozarrestaurant.be/",
-        img: "Karen_Torosyan_Bozar_Restaurant.png",
-        svg: `<svg viewBox="0 0 180 54" class="h-12 w-auto"><text x="90" y="25" text-anchor="middle" font-family="sans-serif" font-weight="300" font-size="13" fill="#18181b" letter-spacing="2">KAREN TOROSYAN</text><text x="90" y="42" text-anchor="middle" font-family="sans-serif" font-weight="400" font-size="10" fill="#d4a359" letter-spacing="2">BOZAR RESTAURANT</text></svg>`
       },
       {
         name: "ONGO KOREA",
@@ -1631,7 +1637,7 @@
       { level: "info", text: "DISCOURS DE LA PRÉSIDENTE SOPHIE JONOT DANS 5 MINUTES — MERCI DE REJOINDRE LA SALLE." },
       { level: "party", text: "LE BUFFET 3 BARS (CORÉEN, ASIATIQUE & BELGE) EST OUVERT — BON APPÉTIT !" },
       { level: "info", text: "LES VOTES HANBOK QUEEN & KING SONT OUVERTS ! SCANNEZ LE QR CODE POUR VOTER." },
-      { level: "info", text: "TOMBOLA KAB : 1 TICKET = 5 EUR | 5 TICKETS = 20 EUR — BON RESTAURANT 2* MICHELIN À GAGNER !" },
+      { level: "info", text: "TOMBOLA KAB : 1 TICKET = 5 EUR | 5 TICKETS = 20 EUR — BON RESTAURANT 2★ MICHELIN À GAGNER !" },
       { level: "urgent", text: "DERNIÈRES 15 MINUTES POUR VOTER AU CONCOURS HANBOK & ACHETER VOS TICKETS TOMBOLA !" },
       { level: "urgent", text: "PLUS QUE 5 MINUTES AVANT LA CLÔTURE DES VOTES HANBOK À 21H00 !" },
       { level: "party", text: "COURONNEMENT HANBOK QUEEN & KING + TIRAGE DE LA TOMBOLA EN COURS SUR SCÈNE !" },
@@ -1709,7 +1715,7 @@
         }
       },
       {
-        date: "22 MAY 2027",
+        date: "05 JUN 2027",
         city: "Bruxelles, Belgium",
         title: {
           fr: "KAB Grill & Chill : BBQ annuel & fête de fin des cours de langue",
@@ -1785,7 +1791,7 @@
     };
 
     /* =====================================================================
-3. DEFAULT DEMO STATE & GLOBAL RUNTIME
+       3. DEFAULT DEMO STATE & GLOBAL RUNTIME
     ===================================================================== */
     const DEFAULT_STATE = {
       votesOpen: true,
@@ -1836,12 +1842,11 @@
     let projectorSlideIndex = 0;
     let revealTimer = null;
     let tieBreakerTick = null;
-    let tieBreakerAutoCloseTimeout = null;
     let secretTapCount = 0;
     let secretTapTimer = null;
     let lastUserDedication = "";
 
-    /* Secret Admin Access: 5 rapid clicks/taps on KAB Logo or Footer copyright, or Ctrl+Shift+K */
+    /* Secret Admin Access: 5 rapid clicks/taps on KAB Logo/Badge or Footer copyright, or Ctrl+Shift+K */
     function handleSecretLogoTap() {
       secretTapCount++;
       if (secretTapTimer) clearTimeout(secretTapTimer);
@@ -1857,19 +1862,10 @@
         e.preventDefault();
         openStaffTab();
       }
-      if (e.key === "Escape") {
-        const tbModal = document.getElementById("tiebreaker-modal");
-        if (tbModal && !tbModal.classList.contains("hidden")) {
-          dismissPublicTieBreaker();
-        }
-        closeLightbox();
-        closePinModal();
-        closeQrPosterModal();
-      }
     });
 
     /* =====================================================================
-4. ANTI-CHEAT TRIPLE PERSISTENCE (LS + COOKIE + INDEXEDDB)
+       4. ANTI-CHEAT TRIPLE PERSISTENCE (LS + COOKIE + INDEXEDDB)
     ===================================================================== */
     function setCookie(name, value, days) {
       const expires = days ? "; expires=" + new Date(Date.now() + days * 86400000).toUTCString() : "";
@@ -1969,7 +1965,7 @@
     }
 
     /* =====================================================================
-5. STATE PERSISTENCE (FIRESTORE OR LOCAL DEMO)
+       5. STATE PERSISTENCE (FIRESTORE OR LOCAL DEMO)
     ===================================================================== */
     function initFirebaseOrDemo() {
       const badge = document.getElementById("db-mode-badge");
@@ -2023,7 +2019,7 @@
     }
 
     /* =====================================================================
-6. TOASTS, SOUND SYNTH & UTILITIES
+       6. TOASTS, SOUND SYNTH & UTILITIES
     ===================================================================== */
     function showToast(msg, type = "info") {
       const container = document.getElementById("toast-container");
@@ -2102,7 +2098,7 @@
     }
 
     /* =====================================================================
-7. NAVIGATION, LANG, VIEW MODE & COUNTDOWN
+       7. NAVIGATION, LANG, VIEW MODE & COUNTDOWN
     ===================================================================== */
     function setLang(lang) {
       currentLang = lang;
@@ -2183,7 +2179,7 @@
     }
 
     /* =====================================================================
-8. HANBOK VOTING FLOW (3 STEPS + LIGHTBOX + ROYAL PASS PNG)
+       8. HANBOK VOTING FLOW (3 STEPS + LIGHTBOX + ROYAL PASS PNG + BADGE)
     ===================================================================== */
     function setVoteStep(step) {
       currentVoteStep = step;
@@ -2202,7 +2198,6 @@
       const statusText = document.getElementById("vote-status-text");
       if (statusText) statusText.textContent = window.APP.votesOpen ? (I18N[currentLang].badge_until || "JUSQU'À 21:00") : "VOTES CLÔTURÉS";
 
-      // Step buttons
       const s1 = document.getElementById("step-btn-1");
       const s2 = document.getElementById("step-btn-2");
       const s3 = document.getElementById("step-btn-3");
@@ -2342,7 +2337,6 @@
         }
       }
 
-      // Check Firestore voter lock if live
       if (isFirebaseLive && db) {
         try {
           const doc = await db.collection("gala_voters").doc(deviceId).get();
@@ -2462,65 +2456,80 @@
       ctx.font = "bold 24px monospace";
       ctx.fillText("DE ARK, ANTWERP // 12.12.2026 // KAB GALA '26 // #KABGALA2026", 44, 43);
 
-      // 4. Outer VIP Frame + Corner Marks
+      // 4. Outer VIP Frame
       ctx.strokeStyle = "#d4ff00";
       ctx.lineWidth = 8;
       ctx.strokeRect(46, 114, W - 92, H - 160);
 
-      // 5. Header Brand & Massive Editorial Title + Logo KABgala.png
+      // 5. Header Brand + Badge Rond KABgala.png (avec dessin vectoriel de secours)
       ctx.fillStyle = "#d4ff00";
       ctx.fillRect(88, 160, 355, 50);
       ctx.fillStyle = "#050505";
       ctx.font = "bold 24px monospace";
       ctx.fillText("OFFICIAL VIP VOTER PASS", 106, 193);
 
+      const q = window.APP.candidates.find(c => c.id === selectedQueenId);
+      const k = window.APP.candidates.find(c => c.id === selectedKingId);
+      const [badgeImg, qImg, kImg] = await Promise.all([
+        loadImageForCanvas("KABgala.png"),
+        loadImageForCanvas(q ? q.photo : null),
+        loadImageForCanvas(k ? k.photo : null)
+      ]);
+
+      // Badge rond en haut à droite (centre 885, 255, rayon 95)
+      const bxC = 885, byC = 258, bR = 96;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(bxC, byC, bR, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      if (badgeImg) {
+        drawCoverImage(ctx, badgeImg, bxC - bR, byC - bR, bR * 2, bR * 2);
+      } else {
+        // Dessin vectoriel circulaire de secours
+        ctx.fillStyle = "#050505";
+        ctx.fillRect(bxC - bR, byC - bR, bR * 2, bR * 2);
+        ctx.fillStyle = "#d4ff00";
+        ctx.beginPath(); ctx.arc(bxC, byC - 40, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#2962ff";
+        ctx.beginPath(); ctx.arc(bxC - 22, byC - 14, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ff2a4b";
+        ctx.beginPath(); ctx.arc(bxC + 18, byC - 14, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 32px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("KAB", bxC, byC + 32);
+        ctx.fillStyle = "#d4ff00";
+        ctx.font = "bold 18px monospace";
+        ctx.fillText("GALA '26", bxC, byC + 58);
+        ctx.textAlign = "left";
+      }
+      ctx.restore();
+      ctx.strokeStyle = "#d4ff00";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(bxC, byC, bR, 0, Math.PI * 2);
+      ctx.stroke();
+
       ctx.fillStyle = "#ffffff";
-      ctx.font = "800 90px sans-serif";
-      ctx.fillText("KAB GALA '26", 86, 322);
+      ctx.font = "800 84px sans-serif";
+      ctx.fillText("KAB GALA '26", 86, 316);
 
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 2.5;
-      ctx.font = "800 44px sans-serif";
-      ctx.strokeText("KOREAN ADOPTEES IN BELGIUM", 88, 392);
-
-      const q = window.APP.candidates.find(c => c.id === selectedQueenId);
-      const k = window.APP.candidates.find(c => c.id === selectedKingId);
-      const [qImg, kImg, logoImg] = await Promise.all([
-        loadImageForCanvas(q ? q.photo : null),
-        loadImageForCanvas(k ? k.photo : null),
-        loadImageForCanvas("KABgala.png")
-      ]);
-
-      if (logoImg) {
-        const lx = 820, ly = 148, lr = 86;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(lx + lr, ly + lr, lr, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.clip();
-        drawCoverImage(ctx, logoImg, lx, ly, lr * 2, lr * 2);
-        ctx.restore();
-        ctx.strokeStyle = "#d4ff00";
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.arc(lx + lr, ly + lr, lr, 0, Math.PI * 2);
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = "#d4ff00";
-        ctx.font = "bold 46px sans-serif";
-        ctx.fillText("한복 '26", 815, 202);
-      }
+      ctx.font = "800 42px sans-serif";
+      ctx.strokeText("KOREAN ADOPTEES IN BELGIUM", 88, 384);
 
       // Divider
       ctx.strokeStyle = "rgba(255,255,255,0.22)";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(88, 436);
-      ctx.lineTo(W - 88, 436);
+      ctx.moveTo(88, 432);
+      ctx.lineTo(W - 88, 432);
       ctx.stroke();
 
       // 6. Side-by-Side High-Fashion Editorial Portrait Cards
-      const cardY = 485;
+      const cardY = 480;
       const cardW = 434;
       const cardH = 820;
 
@@ -2590,25 +2599,25 @@
       // 7. Dedication Pull-Quote Box
       if (lastUserDedication) {
         ctx.fillStyle = "#0c0c0e";
-        ctx.fillRect(88, 1358, W - 176, 136);
+        ctx.fillRect(88, 1354, W - 176, 136);
         ctx.fillStyle = "#d4ff00";
-        ctx.fillRect(88, 1358, 10, 136);
+        ctx.fillRect(88, 1354, 10, 136);
         ctx.strokeStyle = "rgba(255,255,255,0.2)";
         ctx.lineWidth = 2;
-        ctx.strokeRect(88, 1358, W - 176, 136);
+        ctx.strokeRect(88, 1354, W - 176, 136);
 
         ctx.fillStyle = "#d4ff00";
         ctx.font = "bold 20px monospace";
-        ctx.fillText("MY GALA NOTE //", 122, 1400);
+        ctx.fillText("MY GALA NOTE //", 122, 1396);
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "26px monospace";
         const qTxt = lastUserDedication.length > 52 ? lastUserDedication.slice(0, 52) + "..." : lastUserDedication;
-        ctx.fillText(`"${qTxt}"`, 122, 1450);
+        ctx.fillText(`"${qTxt}"`, 122, 1446);
       }
 
       // 8. VIP Barcode + Social Handles Footer
-      const footY = 1560;
+      const footY = 1556;
       let bx = 88;
       const pattern = [6, 4, 12, 6, 4, 8, 16, 4, 6, 10, 4, 14, 6, 4, 8, 12, 6, 4, 10, 6, 16, 4, 8, 4, 12, 6];
       pattern.forEach((pw, idx) => {
@@ -2619,14 +2628,14 @@
 
       ctx.fillStyle = "#d4ff00";
       ctx.font = "bold 38px monospace";
-      ctx.fillText("#KABGala2026", 88, 1696);
+      ctx.fillText("#KABGala2026", 88, 1692);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "28px monospace";
-      ctx.fillText("IG @korean_adoptees_in_belgium  ·  WWW.K-A-B.BE", 88, 1752);
+      ctx.fillText("IG @korean_adoptees_in_belgium  ·  WWW.K-A-B.BE", 88, 1748);
       ctx.fillStyle = "#a1a1aa";
       ctx.font = "24px monospace";
-      ctx.fillText("FB: KAB - Korean Adoptees in Belgium // DE ARK, ANTWERP", 88, 1802);
+      ctx.fillText("FB: KAB - Korean Adoptees in Belgium // DE ARK, ANTWERP", 88, 1798);
 
       const link = document.createElement("a");
       link.download = "KAB_Gala_2026_Story_VIP.png";
@@ -2670,7 +2679,7 @@
     }
 
     /* =====================================================================
-9. LIVE PUBLIC VIEW (SUSPENSE TOTAL + DEDICATIONS + PHOTOS)
+       9. LIVE PUBLIC VIEW (SUSPENSE + DEDICATIONS + PHOTOS)
     ===================================================================== */
     function renderLive() {
       const staffBar = document.getElementById("live-staff-quickbar");
@@ -2681,8 +2690,8 @@
       document.getElementById("live-rankings-grid").classList.toggle("hidden", window.APP.suspense);
 
       if (!window.APP.suspense) {
-        renderPublicCategoryRank("queen", "live-queen-list", "bg-crimson");
-        renderPublicCategoryRank("king", "live-king-list", "bg-cobalt");
+        renderPublicCategoryRank("queen", "live-queen-list");
+        renderPublicCategoryRank("king", "live-king-list");
       }
 
       // Dedications
@@ -2712,8 +2721,7 @@
         : `<div class="col-span-full font-mono text-[11px] text-zinc-500 uppercase py-6 text-center">LES PHOTOS APPROUVÉES APPARAÎTRONT ICI.</div>`;
     }
 
-    function renderPublicCategoryRank(cat, elId, barColor) {
-      // Sorted strictly by candidate number (no scores, no percentages, total suspense)
+    function renderPublicCategoryRank(cat, elId) {
       const list = window.APP.candidates
         .filter(c => c.category === cat)
         .sort((a, b) => String(a.num).localeCompare(String(b.num), undefined, { numeric: true }));
@@ -2751,7 +2759,7 @@
     }
 
     /* =====================================================================
-10. PUBLIC PHOTO UPLOAD & DJ / KARAOKÉ PLAYLIST
+       10. PUBLIC PHOTO UPLOAD & DJ / KARAOKÉ PLAYLIST
     ===================================================================== */
     async function uploadPublicPhoto() {
       if (!window.APP.photoWallEnabled) {
@@ -2889,7 +2897,7 @@
     }
 
     /* =====================================================================
-11. AGENDA 2027 & SPONSORS RENDERING
+       11. AGENDA 2027 & SPONSORS RENDERING
     ===================================================================== */
     function renderAgenda2027() {
       const container = document.getElementById("agenda-list");
@@ -2940,7 +2948,6 @@
         </a>
       `).join("");
 
-      // Populate Projector Sponsors Marquee (PNG + SVG fallback)
       const marquee = document.getElementById("proj-sponsors-marquee");
       if (marquee) {
         const items = SPONSORS.map(sp => `
@@ -2957,7 +2964,7 @@
     }
 
     /* =====================================================================
-12. STAFF CONSOLE (PIN 2026 + FLASH + CANDIDATES + MODERATION)
+       12. STAFF CONSOLE (PIN 2026 + FLASH + CANDIDATES + MODERATION)
     ===================================================================== */
     function openStaffTab() {
       if (staffUnlocked) {
@@ -3022,7 +3029,6 @@
     function renderStaff() {
       if (!staffUnlocked) return;
 
-      // Buttons state
       const btnVotes = document.getElementById("staff-btn-votes-open");
       btnVotes.textContent = window.APP.votesOpen ? "CLÔTURER LES VOTES" : "RÉOUVRIR LES VOTES";
       btnVotes.className = window.APP.votesOpen
@@ -3035,14 +3041,10 @@
       document.getElementById("staff-room-code").value = window.APP.roomCode || "";
       document.getElementById("staff-qr-url").value = window.APP.qrUrl || window.location.href;
 
-      // Raw vote tables
       renderStaffRawCategory("queen", "staff-queen-results", "staff-total-queen");
       renderStaffRawCategory("king", "staff-king-results", "staff-total-king");
-
-      // Tie-breaker checks
       renderTieBreakerStaffUI();
 
-      // Flash presets
       const presetGrid = document.getElementById("flash-presets-grid");
       presetGrid.innerHTML = FLASH_PRESETS.map((p, idx) => `
         <div class="bg-obsidian crisp-border p-3 flex flex-col justify-between gap-2.5 font-mono text-xs">
@@ -3057,7 +3059,6 @@
         </div>
       `).join("");
 
-      // Candidates list
       const candList = document.getElementById("staff-candidates-list");
       candList.innerHTML = window.APP.candidates
         .slice()
@@ -3076,7 +3077,6 @@
           </div>
         `).join("");
 
-      // Photo moderation
       const pwBtn = document.getElementById("staff-btn-photowall");
       pwBtn.textContent = window.APP.photoWallEnabled ? "MUR PHOTO : ON" : "MUR PHOTO : OFF";
       pwBtn.className = window.APP.photoWallEnabled ? "px-3.5 py-1.5 bg-acid text-obsidian font-extrabold uppercase" : "px-3.5 py-1.5 bg-crimson text-white font-extrabold uppercase";
@@ -3105,7 +3105,6 @@
           `).join("")
         : `<div class="col-span-full text-zinc-500 uppercase text-[11px]">AUCUNE PHOTO APPROUVÉE.</div>`;
 
-      // Dedications moderation
       document.getElementById("staff-dedications-list").innerHTML = window.APP.dedications.length
         ? window.APP.dedications.map(d => `
             <div class="bg-obsidian crisp-border p-2.5 flex items-center justify-between gap-2 font-mono text-xs ${d.hidden ? "opacity-45" : ""}">
@@ -3121,7 +3120,6 @@
           `).join("")
         : `<div class="font-mono text-xs text-zinc-500 uppercase">AUCUNE DÉDICACE.</div>`;
 
-      // Songs moderation
       document.getElementById("staff-songs-list").innerHTML = window.APP.songs.length
         ? window.APP.songs.map(s => `
             <div class="bg-obsidian crisp-border p-2.5 flex items-center justify-between gap-2 font-mono text-xs">
@@ -3349,7 +3347,7 @@
     }
 
     /* =====================================================================
-13. VOTE ÉCLAIR (EX ÆQUO / TIE-BREAKER — DÉBLOCAGE COMPLET)
+       13. VOTE ÉCLAIR (EX ÆQUO / TIE-BREAKER)
     ===================================================================== */
     function detectTopTie(cat) {
       const list = window.APP.candidates.filter(c => c.category === cat).sort((a, b) => (b.votes || 0) - (a.votes || 0));
@@ -3461,25 +3459,10 @@
       showToast("VOTE ÉCLAIR ANNULÉ.");
     }
 
-    function dismissPublicTieBreaker() {
-      const modal = document.getElementById("tiebreaker-modal");
-      const tb = window.APP.tieBreaker;
-      if (tb && tb.roundId) {
-        localStorage.setItem("kab_tb_dismissed_" + tb.roundId, "1");
-      }
-      if (modal) modal.classList.add("hidden");
-      if (tieBreakerTick) { clearInterval(tieBreakerTick); tieBreakerTick = null; }
-      if (tieBreakerAutoCloseTimeout) { clearTimeout(tieBreakerAutoCloseTimeout); tieBreakerAutoCloseTimeout = null; }
-      switchTab("vote");
-    }
-
     function renderPublicTieBreakerModal() {
       const modal = document.getElementById("tiebreaker-modal");
       const tb = window.APP.tieBreaker;
-      const isDismissed = tb && tb.roundId ? !!localStorage.getItem("kab_tb_dismissed_" + tb.roundId) : false;
-      const isExpired = tb && tb.endsAt ? Date.now() >= tb.endsAt : true;
-
-      if (!tb || !tb.active || staffUnlocked || isDismissed || isExpired) {
+      if (!tb || !tb.active || staffUnlocked) {
         modal.classList.add("hidden");
         if (tieBreakerTick) { clearInterval(tieBreakerTick); tieBreakerTick = null; }
         return;
@@ -3515,16 +3498,6 @@
           const rem = Math.max(0, Math.ceil((window.APP.tieBreaker.endsAt - Date.now()) / 1000));
           const el = document.getElementById("tb-modal-timer");
           if (el) el.textContent = rem + "S";
-          if (rem <= 0) {
-            clearInterval(tieBreakerTick);
-            tieBreakerTick = null;
-            if (!tieBreakerAutoCloseTimeout) {
-              tieBreakerAutoCloseTimeout = setTimeout(() => {
-                tieBreakerAutoCloseTimeout = null;
-                dismissPublicTieBreaker();
-              }, 1500);
-            }
-          }
         }, 500);
       }
     }
@@ -3543,7 +3516,7 @@
     }
 
     /* =====================================================================
-14. REVEAL 10 -> 0 FULLSCREEN + CONFETTI
+       14. REVEAL 10 -> 0 FULLSCREEN + CONFETTI
     ===================================================================== */
     function startReveal(mode) {
       const overlay = document.getElementById("reveal-overlay");
@@ -3646,7 +3619,7 @@
     }
 
     /* =====================================================================
-15. MODE DIAPORAMA GRAND ÉCRAN (PROJECTOR / TV 16:9)
+       15. MODE DIAPORAMA GRAND ÉCRAN (PROJECTOR / TV 16:9)
     ===================================================================== */
     function openProjectorMode() {
       document.getElementById("projector-overlay").classList.remove("hidden");
@@ -3715,8 +3688,18 @@
       if (s.type === "kab_brand") {
         stage.innerHTML = `
           <div class="w-full max-w-4xl bg-surface border-2 border-acid shadow-acid p-8 sm:p-12 flex flex-col md:flex-row items-center gap-8 text-left">
-            <div class="kab-logo-round w-40 h-40 sm:w-48 sm:h-48 bg-black border-2 border-acid flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_32px_rgba(212,255,0,0.28)]">
-              <img src="KABgala.png" alt="KAB" class="w-full h-full object-cover" />
+            <!-- Badge Rond KABgala.png (176px) + Fallback SVG -->
+            <div class="badge-round w-44 h-44 bg-obsidian border-2 border-acid flex items-center justify-center shrink-0 p-1.5 overflow-hidden">
+              <img src="KABgala.png" alt="KAB Gala '26" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <svg class="hidden w-full h-full" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="96" fill="#050505" stroke="#d4ff00" stroke-width="4"/>
+                <circle cx="100" cy="54" r="18" fill="#d4ff00"/>
+                <circle cx="80" cy="78" r="13" fill="#2962ff"/>
+                <circle cx="116" cy="78" r="15" fill="#ff2a4b"/>
+                <text x="100" y="122" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="28" fill="#ffffff" letter-spacing="2">KAB</text>
+                <text x="100" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13" fill="#d4ff00" letter-spacing="2">GALA '26</text>
+                <text x="100" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="9" fill="#a1a1aa">ANTWERP · 12.12</text>
+              </svg>
             </div>
             <div class="space-y-3">
               <div class="inline-block px-3 py-1 bg-acid text-obsidian font-mono font-extrabold text-xs uppercase tracking-widest">GALA ANNUEL 2026 // 12.12.2026</div>
@@ -3767,7 +3750,7 @@
               </div>
               <span class="px-3 py-1 bg-acid text-obsidian font-mono font-extrabold text-xs uppercase">OFFICIAL PARTNERS '26</span>
             </div>
-            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
               ${spCards}
             </div>
           </div>
@@ -3777,7 +3760,7 @@
           <div class="w-full max-w-3xl bg-surface border-2 border-acid shadow-acid p-10 text-center space-y-5">
             <div class="inline-block px-3 py-1 bg-acid text-obsidian font-mono font-extrabold text-xs uppercase">TOMBOLA GALA KAB 2026 // TIRAGE 21H00</div>
             <div class="font-display font-extrabold text-4xl sm:text-5xl text-white uppercase">1 TICKET = 5 €  |  5 TICKETS = 20 €</div>
-            <div class="font-mono text-sm text-zinc-300 uppercase">BON RESTAURANT 2★ MICHELIN · ATELIER KIMCHI · SURPRISES</div>
+            <div class="font-mono text-sm text-zinc-300 uppercase">BON RESTAURANT 2★ MICHELIN (L'AIR DU TEMPS) · ATELIER KIMCHI (MOKJA!) · SURPRISES</div>
           </div>
         `;
       } else if (s.type === "agenda") {
@@ -3788,7 +3771,7 @@
             <div class="space-y-2.5 font-mono text-xs text-zinc-200">
               <div class="bg-obsidian crisp-border p-3"><span class="text-acid font-bold">20 FEB 2027</span> — ATELIER MAEDEUP AVEC SEIKA LEE (KERC)</div>
               <div class="bg-obsidian crisp-border p-3"><span class="text-acid font-bold">13 MAR 2027</span> — ATELIER CUISINE & LIVRE AE JIN HUYS — MOKJA! (GAND)</div>
-              <div class="bg-obsidian crisp-border p-3"><span class="text-acid font-bold">22 MAY 2027</span> — KAB GRILL & CHILL : BBQ ANNUEL</div>
+              <div class="bg-obsidian crisp-border p-3"><span class="text-acid font-bold">05 JUN 2027</span> — KAB GRILL & CHILL : BBQ ANNUEL</div>
             </div>
           </div>
         `;
@@ -3839,7 +3822,7 @@
     }
 
     /* =====================================================================
-16. GLOBAL REFRESH & BOOTSTRAP
+       16. GLOBAL REFRESH & BOOTSTRAP
     ===================================================================== */
     function refreshAllUI() {
       renderFlashBanner();
