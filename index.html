@@ -656,7 +656,7 @@
               </div>
               <ul class="space-y-3 text-zinc-300">
                 <li class="flex gap-2.5"><span class="text-acid font-bold shrink-0">01 //</span><span>Chaque invité dispose d'un vote unique pour élire 1 Hanbok Queen et 1 Hanbok King.</span></li>
-                <li class="flex gap-2.5"><span class="text-acid font-bold shrink-0">02 //</span><span>Pour préserver le suspense, seul le pourcentage des tendances est affiché côté public (aucun nombre brut de votes).</span></li>
+                <li class="flex gap-2.5"><span class="text-acid font-bold shrink-0">02 //</span><span>Pour préserver un suspense total et la bienveillance, aucun score ni pourcentage n'est affiché côté public avant le couronnement à 21h00.</span></li>
                 <li class="flex gap-2.5"><span class="text-acid font-bold shrink-0">03 //</span><span>Votre dédicace peut être diffusée en direct sur le mur public et l'écran géant de la salle De Ark.</span></li>
                 <li class="flex gap-2.5"><span class="text-acid font-bold shrink-0">04 //</span><span>En cas d'ex æquo à 21h00, un Vote Éclair de 60 secondes sera déclenché automatiquement sur tous les téléphones.</span></li>
               </ul>
@@ -669,22 +669,24 @@
       </section>
 
       <!-- =========================================================
-           TAB 2: LIVE (PERCENTAGES ONLY + DEDICATIONS + PUBLIC PHOTOS)
+           TAB 2: LIVE (CANDIDATES SHOWCASE FULLSCREEN + DEDICATIONS + PUBLIC PHOTOS)
       ========================================================== -->
       <section id="tab-live" class="tab-panel space-y-6">
-        <!-- Top Status Bar (Staff quick controls only visible if unlocked) -->
+        <!-- Top Status Bar (Public Fullscreen Slideshow + Staff quick controls if unlocked) -->
         <div class="bg-surface crisp-border p-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
           <div class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 bg-crimson inline-block animate-pulse shrink-0"></span>
-            <span class="font-extrabold text-white uppercase tracking-wider">TENDANCES EN DIRECT // POURCENTAGES UNIQUEMENT</span>
+            <span class="w-2.5 h-2.5 bg-acid inline-block animate-pulse shrink-0"></span>
+            <span class="font-extrabold text-white uppercase tracking-wider">GALERIE HANBOK EN DIRECT // SUSPENSE TOTAL JUSQU'À 21H00</span>
           </div>
-          <div id="live-staff-quickbar" class="hidden flex-wrap items-center gap-2">
-            <button type="button" onclick="openProjectorMode()" class="px-3 py-1.5 border border-acid text-acid hover:bg-acid hover:text-obsidian font-bold uppercase">DIAPORAMA ÉCRAN GÉANT</button>
-            <button type="button" onclick="toggleSound()" id="live-btn-sound" class="px-3 py-1.5 bg-obsidian crisp-border text-zinc-200 font-bold uppercase">SON : ON</button>
-            <button type="button" onclick="toggleSuspense()" id="live-btn-suspense" class="px-3 py-1.5 bg-obsidian crisp-border text-zinc-200 font-bold uppercase">SUSPENSE : OFF</button>
-            <button type="button" onclick="startReveal('queen')" class="px-3 py-1.5 border border-crimson text-crimson hover:bg-crimson hover:text-white font-bold uppercase">SHOW QUEEN (10S)</button>
-            <button type="button" onclick="startReveal('king')" class="px-3 py-1.5 border border-cobalt text-cobalt hover:bg-cobalt hover:text-white font-bold uppercase">SHOW KING (10S)</button>
-            <button type="button" onclick="startReveal('couple')" class="px-3 py-1.5 bg-acid text-obsidian font-extrabold uppercase">HANBOK DUO (10S)</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openProjectorMode()" class="px-3.5 py-1.5 bg-acid text-obsidian hover:bg-white font-extrabold uppercase">DIAPORAMA PLEIN ÉCRAN ↗</button>
+            <div id="live-staff-quickbar" class="hidden flex-wrap items-center gap-2">
+              <button type="button" onclick="toggleSound()" id="live-btn-sound" class="px-3 py-1.5 bg-obsidian crisp-border text-zinc-200 font-bold uppercase">SON : ON</button>
+              <button type="button" onclick="toggleSuspense()" id="live-btn-suspense" class="px-3 py-1.5 bg-obsidian crisp-border text-zinc-200 font-bold uppercase">SUSPENSE : OFF</button>
+              <button type="button" onclick="startReveal('queen')" class="px-3 py-1.5 border border-crimson text-crimson hover:bg-crimson hover:text-white font-bold uppercase">SHOW QUEEN (10S)</button>
+              <button type="button" onclick="startReveal('king')" class="px-3 py-1.5 border border-cobalt text-cobalt hover:bg-cobalt hover:text-white font-bold uppercase">SHOW KING (10S)</button>
+              <button type="button" onclick="startReveal('couple')" class="px-3 py-1.5 bg-acid text-obsidian font-extrabold uppercase">HANBOK DUO (10S)</button>
+            </div>
           </div>
         </div>
 
@@ -695,28 +697,28 @@
           <p class="font-mono text-xs text-zinc-400 uppercase">RÉVÉLATION OFFICIELLE SUR SCÈNE À 21H00 // DE ARK, ANTWERP</p>
         </div>
 
-        <!-- Live Rankings (Percentages Only) -->
+        <!-- Live Candidate Showcase (No scores, no percentages, numerical order only) -->
         <div id="live-rankings-grid" class="resp-grid-2 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Queen Ranking -->
+          <!-- Queen Showcase -->
           <div class="bg-surface crisp-border p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-white/15 pb-3">
               <div class="font-display font-extrabold text-base sm:text-lg text-white uppercase flex items-center gap-2">
                 <span class="w-3 h-3 bg-crimson inline-block"></span>
                 <span>HANBOK QUEEN // <span class="font-kr">여왕</span></span>
               </div>
-              <span class="font-mono text-[10px] text-zinc-400 uppercase">TENDANCE %</span>
+              <span class="font-mono text-[10px] text-zinc-400 uppercase">SUSPENSE // SANS SCORE</span>
             </div>
             <div id="live-queen-list" class="space-y-3"></div>
           </div>
 
-          <!-- King Ranking -->
+          <!-- King Showcase -->
           <div class="bg-surface crisp-border p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-white/15 pb-3">
               <div class="font-display font-extrabold text-base sm:text-lg text-white uppercase flex items-center gap-2">
                 <span class="w-3 h-3 bg-cobalt inline-block"></span>
                 <span>HANBOK KING // <span class="font-kr">왕</span></span>
               </div>
-              <span class="font-mono text-[10px] text-zinc-400 uppercase">TENDANCE %</span>
+              <span class="font-mono text-[10px] text-zinc-400 uppercase">SUSPENSE // SANS SCORE</span>
             </div>
             <div id="live-king-list" class="space-y-3"></div>
           </div>
@@ -972,6 +974,10 @@
           <div class="pt-4 border-t border-dashed border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs">
             <span class="text-acid font-extrabold uppercase tracking-wider">SUIVEZ-NOUS POUR NE MANQUER AUCUN EVENT 2027 :</span>
             <div class="flex flex-wrap items-center gap-2">
+              <a href="https://www.k-a-b.be/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-acid text-obsidian hover:bg-white font-extrabold inline-flex items-center gap-2 text-[11px] uppercase">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>WWW.K-A-B.BE ↗</span>
+              </a>
               <a href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian crisp-border hover:border-acid text-white hover:text-acid font-bold inline-flex items-center gap-2 text-[11px]">
                 <svg class="w-3.5 h-3.5 text-acid shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
                 <span>@korean_adoptees_in_belgium</span>
@@ -1213,6 +1219,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-zinc-400 uppercase">
           <span onclick="handleSecretLogoTap()" class="cursor-default select-none text-center sm:text-left">© 2026 KAB — KOREAN ADOPTEES IN BELGIUM // DE ARK, ANTWERP</span>
           <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <a href="https://www.k-a-b.be/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-acid text-obsidian hover:bg-white font-extrabold transition-colors">
+              WWW.K-A-B.BE ↗
+            </a>
             <a href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-obsidian crisp-border text-zinc-200 hover:border-acid hover:text-acid font-bold transition-colors">
               IG @korean_adoptees_in_belgium ↗
             </a>
@@ -1348,7 +1357,7 @@
       <div id="tb-modal-candidates" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
       <div id="tb-modal-status" class="font-mono text-xs text-center text-zinc-300 uppercase">
-        1 VOTE UNIQUE POUR CE TOUR ÉCLAIR — RÉSULTATS EN POURCENTAGES UNIQUEMENT.
+        1 VOTE UNIQUE POUR CE TOUR ÉCLAIR — SUSPENSE TOTAL JUSQU'AU VERDICT SUR SCÈNE.
       </div>
     </div>
   </div>
@@ -2549,7 +2558,7 @@
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "28px monospace";
-      ctx.fillText("IG @korean_adoptees_in_belgium", 88, 1752);
+      ctx.fillText("IG @korean_adoptees_in_belgium  ·  WWW.K-A-B.BE", 88, 1752);
       ctx.fillStyle = "#a1a1aa";
       ctx.font = "24px monospace";
       ctx.fillText("FB: KAB - Korean Adoptees in Belgium // DE ARK, ANTWERP", 88, 1802);
@@ -2639,10 +2648,10 @@
     }
 
     function renderPublicCategoryRank(cat, elId, barColor) {
+      // Sorted strictly by candidate number (no scores, no percentages, total suspense)
       const list = window.APP.candidates
         .filter(c => c.category === cat)
-        .sort((a, b) => (b.votes || 0) - (a.votes || 0));
-      const total = list.reduce((s, c) => s + (c.votes || 0), 0);
+        .sort((a, b) => String(a.num).localeCompare(String(b.num), undefined, { numeric: true }));
       const container = document.getElementById(elId);
 
       if (!list.length) {
@@ -2650,73 +2659,91 @@
         return;
       }
 
-      container.innerHTML = list.map((c, idx) => {
-        const pct = total > 0 ? ((c.votes || 0) / total) * 100 : 0;
-        const pctStr = pct.toFixed(1) + "%";
-        return `
-          <div class="bg-obsidian crisp-border p-3 flex items-center gap-3">
-            <div class="font-mono font-extrabold text-sm text-acid w-7 shrink-0">${String(idx + 1).padStart(2, "0")}</div>
-            <img src="${escapeHtml(c.photo)}" alt="${escapeHtml(c.name)}" class="w-11 h-11 object-cover crisp-border shrink-0" />
-            <div class="flex-1 min-w-0 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono text-xs">
-                <div class="truncate">
-                  <span class="px-1.5 py-0.5 bg-white text-obsidian font-extrabold text-[10px] mr-1.5">#${escapeHtml(c.num)}</span>
-                  <span class="font-bold text-white uppercase">${escapeHtml(c.name)}</span>
-                </div>
-                <span class="font-extrabold text-white shrink-0">${pctStr}</span>
-              </div>
-              <div class="w-full h-1.5 bg-zinc-900 overflow-hidden">
-                <div class="h-full ${barColor}" style="width:${pct.toFixed(1)}%"></div>
-              </div>
+      const accentText = cat === "queen" ? "text-crimson" : "text-cobalt";
+      container.innerHTML = list.map((c) => `
+        <div
+          onclick="openLightbox('${cat}', '${c.id}')"
+          class="bg-obsidian crisp-border hover:border-acid p-3 flex items-center gap-3.5 cursor-pointer transition-colors group"
+        >
+          <img
+            src="${escapeHtml(c.photo)}"
+            alt="${escapeHtml(c.name)}"
+            class="w-14 h-16 object-cover crisp-border shrink-0"
+            onerror="this.src='https://placehold.co/200x260/18181b/ffffff?text=%23${encodeURIComponent(c.num)}';"
+          />
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <span class="px-1.5 py-0.5 bg-white text-obsidian font-extrabold text-[10px]">#${escapeHtml(c.num)}</span>
+              <span class="font-display font-extrabold text-sm text-white uppercase truncate">${escapeHtml(c.name)}</span>
             </div>
+            <div class="font-mono text-[11px] text-zinc-400 truncate">${escapeHtml(c.note || "Hanbok Contest '26")}</div>
           </div>
-        `;
-      }).join("");
+          <span class="px-2.5 py-1 bg-surface crisp-border group-hover:bg-acid group-hover:text-obsidian font-mono text-[10px] font-bold ${accentText} uppercase shrink-0">
+            VOIR ↗
+          </span>
+        </div>
+      `).join("");
     }
 
+    /* =====================================================================
+       10. PUBLIC PHOTO UPLOAD & DJ / KARAOKÉ PLAYLIST
+    ===================================================================== */
     async function uploadPublicPhoto() {
-      if (!window.APP.photoWallEnabled) return;
-      const fileInput = document.getElementById("pub-photo-file");
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        showToast("CHOISISSEZ UNE PHOTO À ENVOYER.", "error");
+      if (!window.APP.photoWallEnabled) {
+        showToast("LE MUR PHOTO EST FERMÉ.", "error");
         return;
       }
-      const author = (document.getElementById("pub-photo-author").value || "").trim().toUpperCase() || "INVITÉ KAB";
-      const caption = (document.getElementById("pub-photo-caption").value || "").trim() || "Gala KAB 2026";
+      const author = (document.getElementById("pub-photo-author").value || "").trim() || "INVITÉ KAB";
+      const caption = (document.getElementById("pub-photo-caption").value || "").trim() || "KAB Gala '26";
+      const fileEl = document.getElementById("pub-photo-file");
+      if (!fileEl.files || !fileEl.files[0]) {
+        showToast("SÉLECTIONNEZ UNE PHOTO.", "error");
+        return;
+      }
       try {
-        const dataUrl = await compressImageFile(file, 800, 0.72);
+        const dataUrl = await compressImageFile(fileEl.files[0], 800, 0.75);
         window.APP.publicPhotos.unshift({
           id: "ph_" + Date.now(),
-          author,
+          author: author.toUpperCase(),
           caption,
           dataUrl,
           approved: false,
           ts: Date.now()
         });
-        fileInput.value = "";
+        document.getElementById("pub-photo-author").value = "";
         document.getElementById("pub-photo-caption").value = "";
+        fileEl.value = "";
         saveState();
         showToast("PHOTO ENVOYÉE // EN ATTENTE DE VALIDATION STAFF.");
       } catch (e) {
-        showToast("ERREUR LORS DU TRAITEMENT DE LA PHOTO.", "error");
+        showToast("ERREUR LORS DU CHARGEMENT DE LA PHOTO.", "error");
       }
     }
 
-    /* =====================================================================
-       10. DJ & KARAOKÉ PLAYLIST
-    ===================================================================== */
-    function setSongType(t) {
-      songFormType = t;
-      document.getElementById("btn-song-dj").className = t === "DJ" ? "py-2 bg-acid text-obsidian font-extrabold uppercase" : "py-2 bg-obsidian crisp-border text-zinc-300 font-bold uppercase";
-      document.getElementById("btn-song-karaoke").className = t === "KARAOKE" ? "py-2 bg-acid text-obsidian font-extrabold uppercase" : "py-2 bg-obsidian crisp-border text-zinc-300 font-bold uppercase";
+    function setSongType(type) {
+      songFormType = type;
+      const bDj = document.getElementById("btn-song-dj");
+      const bKa = document.getElementById("btn-song-karaoke");
+      if (bDj) {
+        bDj.className = type === "DJ"
+          ? "py-2 bg-acid text-obsidian font-extrabold uppercase"
+          : "py-2 bg-obsidian crisp-border text-zinc-300 font-bold uppercase";
+      }
+      if (bKa) {
+        bKa.className = type === "KARAOKE"
+          ? "py-2 bg-acid text-obsidian font-extrabold uppercase"
+          : "py-2 bg-obsidian crisp-border text-zinc-300 font-bold uppercase";
+      }
     }
 
-    function setSongFilter(f) {
-      songFilter = f;
-      ["ALL", "DJ", "KARAOKE"].forEach(k => {
-        const btn = document.getElementById("filter-song-" + k);
-        if (btn) btn.className = k === f ? "px-2.5 py-1 bg-acid text-obsidian font-bold uppercase" : "px-2.5 py-1 bg-obsidian crisp-border text-zinc-300 font-bold uppercase";
+    function setSongFilter(filter) {
+      songFilter = filter;
+      ["ALL", "DJ", "KARAOKE"].forEach(f => {
+        const btn = document.getElementById("filter-song-" + f);
+        if (!btn) return;
+        btn.className = f === filter
+          ? "px-2.5 py-1 bg-acid text-obsidian font-bold uppercase"
+          : "px-2.5 py-1 bg-obsidian crisp-border text-zinc-300 font-bold uppercase";
       });
       renderSongs();
     }
@@ -2724,9 +2751,9 @@
     function submitSongRequest() {
       const title = (document.getElementById("song-title").value || "").trim();
       const artist = (document.getElementById("song-artist").value || "").trim();
-      const author = (document.getElementById("song-author").value || "").trim() || "Invité";
+      const author = (document.getElementById("song-author").value || "").trim() || "INVITÉ KAB";
       if (!title || !artist) {
-        showToast("INDIQUEZ UN TITRE ET UN ARTISTE.", "error");
+        showToast("TITRE ET ARTISTE OBLIGATOIRES.", "error");
         return;
       }
       window.APP.songs.unshift({
@@ -2740,50 +2767,60 @@
       });
       document.getElementById("song-title").value = "";
       document.getElementById("song-artist").value = "";
+      document.getElementById("song-author").value = "";
       saveState();
+      playTone(600, 0.08);
       showToast("TITRE AJOUTÉ À LA PLAYLIST !");
     }
 
-    function upvoteSong(id) {
-      const key = "kab_song_up_" + id;
-      if (localStorage.getItem(key)) {
+    function voteSong(id) {
+      const votedKey = "kab_song_voted_" + id;
+      if (localStorage.getItem(votedKey)) {
         showToast("VOUS AVEZ DÉJÀ VOTÉ POUR CE TITRE.", "error");
         return;
       }
       const s = window.APP.songs.find(x => x.id === id);
-      if (s) {
-        s.votes = (s.votes || 0) + 1;
-        localStorage.setItem(key, "1");
-        saveState();
-        playTone(580, 0.07);
-      }
+      if (!s) return;
+      s.votes = (s.votes || 0) + 1;
+      localStorage.setItem(votedKey, "1");
+      saveState();
+      playTone(680, 0.08);
     }
 
     function renderSongs() {
-      const list = window.APP.songs
+      const container = document.getElementById("songs-list");
+      if (!container) return;
+      const list = (window.APP.songs || [])
         .filter(s => songFilter === "ALL" || s.type === songFilter)
-        .sort((a, b) => (a.played === b.played ? (b.votes || 0) - (a.votes || 0) : a.played ? 1 : -1));
-      const el = document.getElementById("songs-list");
+        .sort((a, b) => Number(a.played) - Number(b.played) || (b.votes || 0) - (a.votes || 0));
+
       if (!list.length) {
-        el.innerHTML = `<div class="font-mono text-xs text-zinc-500 uppercase py-8 text-center">AUCUN TITRE PROPOSÉ.</div>`;
+        container.innerHTML = `<div class="bg-obsidian crisp-border p-8 text-center font-mono text-xs text-zinc-500 uppercase">AUCUN TITRE PROPOSÉ POUR LE MOMENT.</div>`;
         return;
       }
-      el.innerHTML = list.map(s => `
-        <div class="bg-obsidian crisp-border p-3.5 flex items-center justify-between gap-3 ${s.played ? "opacity-50" : ""}">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 font-mono text-[10px] mb-1">
-              <span class="px-1.5 py-0.5 ${s.type === "KARAOKE" ? "bg-crimson text-white" : "bg-cobalt text-white"} font-bold uppercase">${s.type}</span>
-              ${s.played ? `<span class="px-1.5 py-0.5 bg-acid text-obsidian font-bold uppercase">JOUÉ</span>` : ""}
-              <span class="text-zinc-500 uppercase">PAR ${escapeHtml(s.author)}</span>
+
+      container.innerHTML = list.map(s => {
+        const hasVoted = !!localStorage.getItem("kab_song_voted_" + s.id);
+        return `
+          <div class="bg-obsidian crisp-border p-3.5 flex items-center justify-between gap-3 font-mono text-xs ${s.played ? "opacity-55" : ""}">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${s.type === "DJ" ? "bg-cobalt text-white" : "bg-crimson text-white"}">${escapeHtml(s.type)}</span>
+                ${s.played ? `<span class="px-1.5 py-0.5 bg-acid text-obsidian text-[9px] font-extrabold uppercase">JOUÉ ✓</span>` : ""}
+                <span class="font-display font-extrabold text-sm text-white uppercase truncate">${escapeHtml(s.title)}</span>
+              </div>
+              <div class="text-[11px] text-zinc-400 truncate">${escapeHtml(s.artist)} · PAR ${escapeHtml(s.author || "INVITÉ KAB")}</div>
             </div>
-            <div class="font-display font-extrabold text-sm text-white uppercase truncate">${escapeHtml(s.title)}</div>
-            <div class="font-mono text-xs text-zinc-400 truncate">${escapeHtml(s.artist)}</div>
+            <button
+              type="button"
+              onclick="voteSong('${s.id}')"
+              class="px-3 py-2 shrink-0 font-extrabold uppercase transition-colors ${hasVoted ? "bg-surface crisp-border text-acid" : "bg-acid text-obsidian hover:bg-white"}"
+            >
+              +1 (${s.votes || 0})
+            </button>
           </div>
-          <button type="button" onclick="upvoteSong('${s.id}')" class="px-3.5 py-2 bg-surface crisp-border hover:border-acid hover:text-acid font-mono text-xs font-extrabold shrink-0">
-            +1 [${s.votes || 0}]
-          </button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     /* =====================================================================
@@ -2838,12 +2875,15 @@
         </a>
       `).join("");
 
-      // Also populate Projector Sponsors Marquee
+      // Also populate Projector Sponsors Marquee (PNG + SVG fallback so logos always display)
       const marquee = document.getElementById("proj-sponsors-marquee");
       if (marquee) {
         const items = SPONSORS.map(sp => `
-          <div class="flex items-center gap-3 px-6 border-r border-zinc-200 shrink-0">
-            <img src="${sp.img}" alt="${escapeHtml(sp.name)}" class="h-8 w-auto object-contain" onerror="this.style.display='none';" />
+          <div class="flex items-center gap-3.5 px-7 border-r border-zinc-200 shrink-0">
+            <div class="h-10 flex items-center justify-center shrink-0">
+              <img src="${sp.img}" alt="${escapeHtml(sp.name)}" class="h-9 max-w-[120px] w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden h-9 flex items-center justify-center">${sp.svg.replace('class="h-12 w-auto"', 'class="h-8 w-auto"')}</div>
+            </div>
             <span class="font-display font-extrabold text-xs text-obsidian uppercase whitespace-nowrap">${escapeHtml(sp.name)}</span>
           </div>
         `).join("");
@@ -3369,21 +3409,17 @@
 
       const votedKey = "kab_tb_voted_" + tb.roundId;
       const alreadyVoted = !!localStorage.getItem(votedKey);
-      const total = Object.values(tb.votes || {}).reduce((a, b) => a + b, 0);
 
       document.getElementById("tb-modal-candidates").innerHTML = tb.candidateIds.map(cid => {
         const c = window.APP.candidates.find(x => x.id === cid);
         if (!c) return "";
-        const v = (tb.votes && tb.votes[cid]) || 0;
-        const pct = total > 0 ? ((v / total) * 100).toFixed(1) : "0.0";
         return `
           <div class="bg-obsidian crisp-border p-4 space-y-3 text-center">
             <img src="${escapeHtml(c.photo)}" class="w-full h-48 object-cover crisp-border" />
             <div class="font-display font-extrabold text-lg text-white uppercase">#${escapeHtml(c.num)} ${escapeHtml(c.name)}</div>
             ${alreadyVoted ? `
-              <div class="space-y-1">
-                <div class="font-mono text-sm font-extrabold text-acid">${pct}%</div>
-                <div class="w-full h-2 bg-zinc-900"><div class="h-full bg-acid" style="width:${pct}%"></div></div>
+              <div class="py-2 bg-surface crisp-border font-mono text-[11px] font-extrabold text-acid uppercase">
+                VOTE ENREGISTRÉ ✓ // SUSPENSE
               </div>
             ` : `
               <button type="button" onclick="castTieBreakerVote('${c.id}')" class="w-full py-2.5 bg-acid text-obsidian font-mono font-extrabold text-xs uppercase hover:bg-white">
@@ -3560,10 +3596,13 @@
       const cands = [...window.APP.candidates].sort((a, b) => String(a.num).localeCompare(String(b.num), undefined, { numeric: true }));
       cands.forEach((c, idx) => {
         slides.push({ type: "candidate", data: c });
-        if (idx === 2) slides.push({ type: "tombola" });
+        if (idx === 1) slides.push({ type: "sponsors" });
+        if (idx === 3) slides.push({ type: "tombola" });
         if (idx === 5) slides.push({ type: "agenda" });
       });
-      if (cands.length < 3) slides.push({ type: "tombola" }, { type: "agenda" });
+      if (cands.length < 2) slides.push({ type: "sponsors" });
+      if (cands.length < 4) slides.push({ type: "tombola" });
+      if (cands.length < 6) slides.push({ type: "agenda" });
       window.APP.publicPhotos.filter(p => p.approved).forEach(p => slides.push({ type: "photo", data: p }));
       return slides;
     }
@@ -3600,27 +3639,52 @@
               <div class="font-display font-extrabold text-3xl sm:text-5xl text-white uppercase leading-none">KAB — KOREAN ADOPTEES IN BELGIUM</div>
               <div class="font-mono text-xs sm:text-sm text-zinc-300 uppercase">DE ARK, ANTWERP // KATTENDIJKDOK-OOSTKAAI 20</div>
               <div class="pt-2 flex flex-wrap gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 bg-acid text-obsidian font-extrabold">WWW.K-A-B.BE</span>
                 <span class="px-2.5 py-1 bg-obsidian crisp-border text-acid font-bold">#KABGala2026</span>
-                <span class="px-2.5 py-1 bg-obsidian crisp-border text-white">@korean_adoptees_in_belgium</span>
+                <span class="px-2.5 py-1 bg-obsidian crisp-border text-zinc-200">@korean_adoptees_in_belgium</span>
               </div>
             </div>
           </div>
         `;
       } else if (s.type === "candidate") {
         const c = s.data;
-        const isQ = c.category === "queen";
+        const borderCls = c.category === "queen" ? "border-crimson shadow-crimson" : "border-cobalt shadow-cobalt";
+        const badgeCls = c.category === "queen" ? "bg-crimson text-white" : "bg-cobalt text-white";
+        const catLabel = c.category === "queen" ? "HANBOK QUEEN // 여왕" : "HANBOK KING // 왕";
         stage.innerHTML = `
-          <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div class="md:col-span-6">
-              <img src="${escapeHtml(c.photo)}" class="w-full max-h-[58vh] object-cover border-2 ${isQ ? "border-crimson shadow-crimson" : "border-cobalt shadow-cobalt"}" />
+          <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6 bg-surface border-2 ${borderCls} p-3">
+              <img src="${escapeHtml(c.photo)}" alt="${escapeHtml(c.name)}" class="w-full max-h-[58vh] object-cover" onerror="this.src='https://placehold.co/600x800/18181b/ffffff?text=%23${encodeURIComponent(c.num)}';" />
             </div>
-            <div class="md:col-span-6 space-y-4">
-              <div class="inline-block px-3 py-1 ${isQ ? "bg-crimson text-white" : "bg-cobalt text-white"} font-mono font-extrabold text-xs uppercase">
-                ${isQ ? "HANBOK QUEEN // 여왕" : "HANBOK KING // 왕"}
-              </div>
-              <div class="font-mono text-4xl font-extrabold text-acid">#${escapeHtml(c.num)}</div>
-              <div class="font-display font-extrabold text-4xl sm:text-6xl text-white uppercase leading-none">${escapeHtml(c.name)}</div>
+            <div class="md:col-span-6 space-y-4 text-left">
+              <div class="inline-block px-3 py-1 ${badgeCls} font-mono font-extrabold text-xs uppercase">${catLabel}</div>
+              <div class="font-mono text-2xl sm:text-3xl font-extrabold text-acid">#${escapeHtml(c.num)}</div>
+              <div class="font-display font-extrabold text-4xl sm:text-6xl text-white uppercase leading-none break-words">${escapeHtml(c.name)}</div>
               <div class="font-mono text-sm text-zinc-300">${escapeHtml(c.note || "KAB Hanbok Contest '26")}</div>
+              <div class="pt-3 border-t border-white/15 font-mono text-xs text-zinc-400 uppercase">SCANNEZ LE QR CODE À DROITE POUR VOTER</div>
+            </div>
+          </div>
+        `;
+      } else if (s.type === "sponsors") {
+        const spCards = SPONSORS.map(sp => `
+          <div class="bg-white text-obsidian border-2 border-white p-3 flex flex-col items-center justify-center text-center gap-1.5">
+            <div class="h-11 flex items-center justify-center w-full">
+              <img src="${sp.img}" alt="${escapeHtml(sp.name)}" class="max-h-11 max-w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full flex items-center justify-center">${sp.svg.replace('class="h-12 w-auto"', 'class="h-10 w-auto"')}</div>
+            </div>
+            <div class="font-display font-extrabold text-[10px] text-obsidian uppercase leading-tight truncate w-full">${escapeHtml(sp.name)}</div>
+          </div>
+        `).join("");
+        stage.innerHTML = `
+          <div class="w-full max-w-5xl space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/20 pb-3">
+              <div class="font-display font-extrabold text-xl sm:text-3xl text-white uppercase">
+                <span class="text-crimson font-kr">감사 인사</span> // NOS PARTENAIRES &amp; SPONSORS
+              </div>
+              <span class="px-3 py-1 bg-acid text-obsidian font-mono font-extrabold text-xs uppercase">OFFICIAL PARTNERS '26</span>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+              ${spCards}
             </div>
           </div>
         `;
