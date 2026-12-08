@@ -1076,7 +1076,6 @@
               </div>
               <div class="md:col-span-2 flex flex-wrap gap-2 justify-end">
                 <button type="button" onclick="startManualTieBreaker()" class="px-4 py-2 bg-acid text-obsidian font-extrabold uppercase">LANCER VOTE ÉCLAIR</button>
-                <button type="button" onclick="previewTieBreakerPublic()" id="btn-tb-preview" class="hidden px-3 py-2 bg-obsidian crisp-border text-acid hover:bg-acid hover:text-obsidian font-bold uppercase">APERÇU PUBLIC</button>
                 <button type="button" onclick="applyTieBreakerWinner()" id="btn-tb-apply" class="hidden px-4 py-2 bg-white text-obsidian font-extrabold uppercase">CLÔTURER &amp; APPLIQUER VAINQUEUR</button>
                 <button type="button" onclick="cancelTieBreaker()" id="btn-tb-cancel" class="hidden px-3 py-2 bg-crimson text-white font-bold uppercase">ANNULER</button>
               </div>
@@ -1340,23 +1339,18 @@
   </div>
 
   <!-- =========================================================
-       VOTE ÉCLAIR (TIE-BREAKER PUBLIC MODAL — FORCED TAKEOVER)
+       VOTE ÉCLAIR (TIE-BREAKER PUBLIC MODAL)
   ========================================================== -->
-  <div id="tiebreaker-modal" class="hidden fixed inset-0 z-[76] bg-obsidian/98 bg-arch-grid flex items-center justify-center p-4 overflow-y-auto">
+  <div id="tiebreaker-modal" class="hidden fixed inset-0 z-[65] bg-black/95 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-2xl bg-surface border-2 border-crimson shadow-crimson p-5 sm:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3 font-mono">
         <div>
-          <span class="px-2.5 py-0.5 bg-crimson text-white font-extrabold text-[10px] uppercase">EX ÆQUO // VOTE ÉCLAIR OBLIGATOIRE</span>
+          <span class="px-2.5 py-0.5 bg-crimson text-white font-extrabold text-[10px] uppercase">EX ÆQUO // VOTE ÉCLAIR</span>
           <h3 id="tb-modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-white uppercase mt-1">DÉPARTAGEZ LES FINALISTES</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <div class="bg-obsidian border border-acid px-4 py-2 text-center">
-            <div class="text-[9px] text-zinc-400 uppercase">CHRONO</div>
-            <div id="tb-modal-timer" class="text-2xl font-extrabold text-acid">60S</div>
-          </div>
-          <button type="button" id="tb-staff-preview-close" onclick="closeTieBreakerPreview()" class="hidden px-3 py-2 bg-obsidian crisp-border text-zinc-200 hover:bg-acid hover:text-obsidian text-[10px] font-extrabold uppercase">
-            RETOUR STAFF [X]
-          </button>
+        <div class="bg-obsidian border border-acid px-4 py-2 text-center">
+          <div class="text-[9px] text-zinc-400 uppercase">CHRONO</div>
+          <div id="tb-modal-timer" class="text-2xl font-extrabold text-acid">60S</div>
         </div>
       </div>
 
@@ -1804,9 +1798,6 @@
     let projectorSlideIndex = 0;
     let revealTimer = null;
     let tieBreakerTick = null;
-    let tbPreviewAsPublic = false;
-    let lastTbRoundAlerted = "";
-    let lastProjectorTbState = false;
     let secretTapCount = 0;
     let secretTapTimer = null;
     let lastUserDedication = "";
@@ -3317,7 +3308,6 @@
     function renderTieBreakerStaffUI() {
       const tb = window.APP.tieBreaker || { active: false };
       document.getElementById("tb-staff-status").textContent = tb.active ? "EN COURS // LIVE" : "INACTIF";
-      document.getElementById("btn-tb-preview").classList.toggle("hidden", !tb.active);
       document.getElementById("btn-tb-apply").classList.toggle("hidden", !tb.active);
       document.getElementById("btn-tb-cancel").classList.toggle("hidden", !tb.active);
       renderTieBreakerCheckboxes();
@@ -3396,58 +3386,29 @@
         winner.votes = (winner.votes || 0) + 1;
         showToast(`VAINQUEUR APPLIQUÉ : #${winner.num} ${winner.name} (+1 VOTE DÉCISIF).`);
       }
-      tbPreviewAsPublic = false;
       window.APP.tieBreaker = { active: false, roundId: "", category: "queen", candidateIds: [], endsAt: 0, votes: {} };
       saveState();
     }
 
     function cancelTieBreaker() {
-      tbPreviewAsPublic = false;
       window.APP.tieBreaker = { active: false, roundId: "", category: "queen", candidateIds: [], endsAt: 0, votes: {} };
       saveState();
       showToast("VOTE ÉCLAIR ANNULÉ.");
     }
 
-    function previewTieBreakerPublic() {
-      if (!window.APP.tieBreaker || !window.APP.tieBreaker.active) return;
-      tbPreviewAsPublic = true;
-      renderPublicTieBreakerModal();
-    }
-
-    function closeTieBreakerPreview() {
-      tbPreviewAsPublic = false;
-      renderPublicTieBreakerModal();
-    }
-
     function renderPublicTieBreakerModal() {
       const modal = document.getElementById("tiebreaker-modal");
       const tb = window.APP.tieBreaker;
-      if (!tb || !tb.active || (staffUnlocked && !tbPreviewAsPublic)) {
+      if (!tb || !tb.active || staffUnlocked) {
         modal.classList.add("hidden");
-        document.body.style.overflow = "";
         if (tieBreakerTick) { clearInterval(tieBreakerTick); tieBreakerTick = null; }
         return;
       }
-
-      // Force immediate fullscreen takeover on guest devices
-      closeLightbox();
       modal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      document.getElementById("tb-staff-preview-close").classList.toggle("hidden", !(staffUnlocked && tbPreviewAsPublic));
-
-      if (tb.roundId && tb.roundId !== lastTbRoundAlerted) {
-        lastTbRoundAlerted = tb.roundId;
-        playTone(780, 0.14, "square", 0.09);
-        setTimeout(() => playTone(980, 0.18, "square", 0.09), 150);
-      }
-
       document.getElementById("tb-modal-title").textContent = `EX ÆQUO ${tb.category === "queen" ? "HANBOK QUEEN" : "HANBOK KING"} // DÉPARTAGEZ !`;
 
       const votedKey = "kab_tb_voted_" + tb.roundId;
       const alreadyVoted = !!localStorage.getItem(votedKey);
-      const remNow = Math.max(0, Math.ceil((tb.endsAt - Date.now()) / 1000));
-      const isExpired = remNow <= 0;
-      document.getElementById("tb-modal-timer").textContent = remNow + "S";
 
       document.getElementById("tb-modal-candidates").innerHTML = tb.candidateIds.map(cid => {
         const c = window.APP.candidates.find(x => x.id === cid);
@@ -3457,15 +3418,11 @@
             <img src="${escapeHtml(c.photo)}" class="w-full h-48 object-cover crisp-border" />
             <div class="font-display font-extrabold text-lg text-white uppercase">#${escapeHtml(c.num)} ${escapeHtml(c.name)}</div>
             ${alreadyVoted ? `
-              <div class="py-2.5 bg-surface crisp-border font-mono text-[11px] font-extrabold text-acid uppercase">
+              <div class="py-2 bg-surface crisp-border font-mono text-[11px] font-extrabold text-acid uppercase">
                 VOTE ENREGISTRÉ ✓ // SUSPENSE
               </div>
-            ` : isExpired ? `
-              <div class="py-2.5 bg-surface border border-crimson font-mono text-[11px] font-extrabold text-crimson uppercase">
-                TEMPS ÉCOULÉ // VERDICT SUR SCÈNE
-              </div>
             ` : `
-              <button type="button" onclick="castTieBreakerVote('${c.id}')" class="w-full py-3 bg-acid text-obsidian font-mono font-extrabold text-xs uppercase hover:bg-white transition-colors">
+              <button type="button" onclick="castTieBreakerVote('${c.id}')" class="w-full py-2.5 bg-acid text-obsidian font-mono font-extrabold text-xs uppercase hover:bg-white">
                 VOTER POUR #${escapeHtml(c.num)} ↗
               </button>
             `}
@@ -3473,28 +3430,11 @@
         `;
       }).join("");
 
-      const statusEl = document.getElementById("tb-modal-status");
-      if (statusEl) {
-        statusEl.textContent = isExpired
-          ? "CHRONO TERMINÉ — MERCI ! LE VAINQUEUR VA ÊTRE ANNONCÉ SUR SCÈNE."
-          : alreadyVoted
-            ? "VOTE PRIS EN COMPTE — PATIENTE Z JUSQU'AU VERDICT SUR SCÈNE."
-            : "1 VOTE UNIQUE POUR CE TOUR ÉCLAIR — CHOISISSEZ VOTRE FINALISTE MAINTENANT.";
-      }
-
       if (!tieBreakerTick) {
         tieBreakerTick = setInterval(() => {
-          if (!window.APP.tieBreaker || !window.APP.tieBreaker.active) return;
           const rem = Math.max(0, Math.ceil((window.APP.tieBreaker.endsAt - Date.now()) / 1000));
           const el = document.getElementById("tb-modal-timer");
           if (el) el.textContent = rem + "S";
-          const projEl = document.getElementById("proj-tb-timer");
-          if (projEl) projEl.textContent = rem + "S";
-          if (rem === 0) {
-            clearInterval(tieBreakerTick);
-            tieBreakerTick = null;
-            renderPublicTieBreakerModal();
-          }
         }, 500);
       }
     }
@@ -3502,11 +3442,6 @@
     function castTieBreakerVote(cid) {
       const tb = window.APP.tieBreaker;
       if (!tb || !tb.active) return;
-      if (Date.now() > tb.endsAt) {
-        showToast("LE CHRONO DU VOTE ÉCLAIR EST TERMINÉ.", "error");
-        renderPublicTieBreakerModal();
-        return;
-      }
       const votedKey = "kab_tb_voted_" + tb.roundId;
       if (localStorage.getItem(votedKey)) return;
       if (!tb.votes) tb.votes = {};
@@ -3679,51 +3614,10 @@
     }
 
     function renderProjectorSlide() {
-      const stage = document.getElementById("proj-slide-stage");
-      const bar = document.getElementById("proj-progress");
-      const tb = window.APP.tieBreaker;
-
-      // Priority override: if Vote Éclair is active, force the giant screen onto the Tie-Breaker battle
-      if (tb && tb.active) {
-        bar.classList.remove("proj-bar-run");
-        bar.style.width = "100%";
-        const rem = Math.max(0, Math.ceil((tb.endsAt - Date.now()) / 1000));
-        const finalists = tb.candidateIds
-          .map(cid => window.APP.candidates.find(x => x.id === cid))
-          .filter(Boolean);
-        stage.innerHTML = `
-          <div class="w-full max-w-5xl bg-surface border-2 border-crimson shadow-crimson p-6 sm:p-8 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-4">
-              <div>
-                <div class="inline-block px-3 py-1 bg-crimson text-white font-mono font-extrabold text-xs uppercase tracking-widest">EX ÆQUO // VOTE ÉCLAIR EN DIRECT</div>
-                <div class="font-display font-extrabold text-2xl sm:text-4xl text-white uppercase mt-1">
-                  DÉPARTAGEZ ${tb.category === "queen" ? "HANBOK QUEEN" : "HANBOK KING"} !
-                </div>
-              </div>
-              <div class="bg-obsidian border-2 border-acid px-5 py-2.5 text-center font-mono">
-                <div class="text-[10px] text-zinc-400 uppercase">CHRONO</div>
-                <div id="proj-tb-timer" class="text-3xl sm:text-4xl font-extrabold text-acid">${rem}S</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-6">
-              ${finalists.map(c => `
-                <div class="bg-obsidian crisp-border p-4 text-center space-y-3">
-                  <img src="${escapeHtml(c.photo)}" alt="${escapeHtml(c.name)}" class="w-full max-h-[42vh] object-cover crisp-border" />
-                  <div class="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase">#${escapeHtml(c.num)} ${escapeHtml(c.name)}</div>
-                </div>
-              `).join("")}
-            </div>
-            <div class="font-mono text-xs sm:text-sm text-acid font-extrabold uppercase text-center tracking-widest">
-              PRENEZ VOTRE TÉLÉPHONE OU SCANNEZ LE QR CODE À DROITE POUR VOTER MAINTENANT
-            </div>
-          </div>
-        `;
-        return;
-      }
-
       const slides = buildProjectorSlides();
       const s = slides[projectorSlideIndex % slides.length];
-      bar.style.width = "";
+      const stage = document.getElementById("proj-slide-stage");
+      const bar = document.getElementById("proj-progress");
       bar.classList.remove("proj-bar-run");
       void bar.offsetWidth;
       bar.classList.add("proj-bar-run");
@@ -3829,11 +3723,7 @@
       const badge = document.getElementById("proj-top-badge");
       const txt = document.getElementById("proj-top-text");
       if (!topBar) return;
-      if (window.APP.tieBreaker && window.APP.tieBreaker.active) {
-        topBar.className = "w-full border-b border-black px-6 py-3 flex items-center justify-between gap-4 shrink-0 flash-urgent";
-        badge.textContent = "VOTE ÉCLAIR // EX ÆQUO";
-        txt.textContent = "ÉGALITÉ EN TÊTE — VOTEZ MAINTENANT SUR VOTRE TÉLÉPHONE !";
-      } else if (window.APP.flash && window.APP.flash.active && window.APP.flash.text) {
+      if (window.APP.flash && window.APP.flash.active && window.APP.flash.text) {
         topBar.className = "w-full border-b border-black px-6 py-3 flex items-center justify-between gap-4 shrink-0 flash-" + (window.APP.flash.level || "info");
         badge.textContent = "FLASH // KAB GALA '26";
         txt.textContent = window.APP.flash.text;
@@ -3874,12 +3764,6 @@
       renderSongs();
       renderPublicTieBreakerModal();
       updateProjectorQRAndFeed();
-      const projVisible = !document.getElementById("projector-overlay").classList.contains("hidden");
-      const tbNow = !!(window.APP.tieBreaker && window.APP.tieBreaker.active);
-      if (projVisible && (tbNow !== lastProjectorTbState || tbNow)) {
-        renderProjectorSlide();
-      }
-      lastProjectorTbState = tbNow;
       if (staffUnlocked) renderStaff();
     }
 
