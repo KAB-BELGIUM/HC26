@@ -1794,19 +1794,37 @@
     const STAFF_PIN = "2026";
     const GALA_TARGET_ISO = "2026-12-12T21:00:00+01:00";
 
-    // Colle ici la config de ton projet Firebase existant (laisse vide "" pour rester en mode local/démo)
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
+    // Configuration officielle du projet Firebase KAB Gala '26
+    const FIREBASE_CONFIG = (() => {
+      try {
+        const saved = localStorage.getItem("KAB_FIREBASE_CFG");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.apiKey) return parsed;
+        }
+      } catch (e) {}
+      return {
+        apiKey: "AIzaSyCLXjvUZzTi0_An9Og3RxJXffZJ82nZmFU",
+        authDomain: "kab-gala-2026-hanbok-contest.firebaseapp.com",
+        databaseURL: "https://kab-gala-2026-hanbok-contest-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "kab-gala-2026-hanbok-contest",
+        storageBucket: "kab-gala-2026-hanbok-contest",
+        messagingSenderId: "80188394921",
+        appId: "1:80188394921:web:f65f7715401cbd5b4148b8"
+      };
+    })();
+
+    // Corrige automatiquement si projectId contenait l'URL RTDB
+    if (FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.projectId.startsWith("https://")) {
+      FIREBASE_CONFIG.databaseURL = FIREBASE_CONFIG.projectId;
+      FIREBASE_CONFIG.projectId = "kab-gala-2026-hanbok-contest";
+    }
 
     const HAS_FIREBASE_CONFIG = Boolean(
       FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId
     );
+    window.KAB_FIREBASE_CONFIG = FIREBASE_CONFIG;
+    window.KAB_FB = null;
 
     const FLASH_PRESETS = [
       "COURONNEMENT HANBOK KING & QUEEN DANS QUELQUES INSTANTS !",
@@ -2275,7 +2293,7 @@
         .join("");
     }
 
-    function castVote(candidateId) {
+    async function castVote(candidateId) {
       if (!isVotingOpen()) {
         showToast("Les votes sont clôturés !");
         return;
@@ -2298,6 +2316,24 @@
       deviceVotes[cand.category] = cand.id;
       saveDeviceVotes();
       saveState();
+
+      if (window.KAB_FB && window.KAB_FB.uid) {
+        try {
+          const { db, doc, setDoc, serverTimestamp } = window.KAB_FB;
+          const voteDocId = `${window.KAB_FB.uid}_${cand.category}`;
+          await setDoc(doc(db, "votes", voteDocId), {
+            uid: window.KAB_FB.uid,
+            category: cand.category,
+            candidateId: cand.id,
+            candidateNum: cand.num,
+            candidateName: cand.name,
+            updatedAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error("Erreur Firestore vote:", err);
+          showToast("Vote enregistré localement (vérifiez les règles Firestore).");
+        }
+      }
 
       showToast(`Vote confirmé : ${cand.num} ${cand.name} ✓`);
 
@@ -2518,17 +2554,37 @@
 
       const now = new Date();
       const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-
-      appState.wallPosts.unshift({
+      const newPost = {
         id: "w_" + Date.now(),
         author,
         message,
         photo: photoData,
         approved: false,
         ts
-      });
+      };
 
-      saveState();
+      if (window.KAB_FB && window.KAB_FB.uid) {
+        try {
+          const { db, collection, addDoc, serverTimestamp } = window.KAB_FB;
+          await addDoc(collection(db, "wallPosts"), {
+            author,
+            message,
+            photo: photoData,
+            approved: false,
+            ts,
+            uid: window.KAB_FB.uid,
+            createdAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error("Erreur Firestore wallPosts:", err);
+          appState.wallPosts.unshift(newPost);
+          saveState();
+        }
+      } else {
+        appState.wallPosts.unshift(newPost);
+        saveState();
+      }
+
       e.target.reset();
       showToast("Merci ! Votre envoi est en attente de validation par le Staff.");
     }
@@ -2571,7 +2627,7 @@
     /* ============================================================
        11. KARAOKÉ / DJ BOX
        ============================================================ */
-    function handleDjSubmit(e) {
+    async function handleDjSubmit(e) {
       e.preventDefault();
       const song = document.getElementById("dj-song-input").value.trim();
       const artist = document.getElementById("dj-artist-input").value.trim();
@@ -2579,15 +2635,35 @@
 
       if (!song || !artist) return;
 
-      appState.djRequests.unshift({
+      const newReq = {
         id: "dj_" + Date.now(),
         song,
         artist,
         dedication,
         approved: false
-      });
+      };
 
-      saveState();
+      if (window.KAB_FB && window.KAB_FB.uid) {
+        try {
+          const { db, collection, addDoc, serverTimestamp } = window.KAB_FB;
+          await addDoc(collection(db, "djRequests"), {
+            song,
+            artist,
+            dedication,
+            approved: false,
+            uid: window.KAB_FB.uid,
+            createdAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error("Erreur Firestore djRequests:", err);
+          appState.djRequests.unshift(newReq);
+          saveState();
+        }
+      } else {
+        appState.djRequests.unshift(newReq);
+        saveState();
+      }
+
       e.target.reset();
       showToast("Titre envoyé à la régie DJ pour validation !");
     }
@@ -3142,21 +3218,39 @@
       showToast("Console Staff verrouillée.");
     }
 
+    async function syncGalaStateDoc() {
+      if (!window.KAB_FB) return;
+      try {
+        const { db, doc, setDoc, serverTimestamp } = window.KAB_FB;
+        await setDoc(doc(db, "gala", "state"), {
+          voteMode: appState.voteMode,
+          tieBreakerActive: appState.tieBreakerActive,
+          flashMessage: appState.flashMessage,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        console.error("Erreur sync gala/state:", err);
+      }
+    }
+
     function setStaffVoteMode(mode) {
       appState.voteMode = mode;
       saveState();
+      syncGalaStateDoc();
       showToast(`Mode vote : ${mode.toUpperCase()}`);
     }
 
     function toggleTieBreaker() {
       appState.tieBreakerActive = !appState.tieBreakerActive;
       saveState();
+      syncGalaStateDoc();
       showToast(appState.tieBreakerActive ? "Vote Éclair ACTIVÉ" : "Vote Éclair DÉSACTIVÉ");
     }
 
     function broadcastFlashMessage(msg) {
       appState.flashMessage = (msg || "").trim();
       saveState();
+      syncGalaStateDoc();
       showToast(appState.flashMessage ? "Message flash diffusé en direct !" : "Bannière effacée.");
     }
 
@@ -3175,59 +3269,105 @@
       const existingCount = appState.candidates.filter((c) => c.category === cat).length;
       const num = `#${String(existingCount + 1).padStart(2, "0")}`;
       const photo = file ? await compressImageFile(file, 800, 0.82) : "";
-
-      appState.candidates.push({
+      const newCand = {
         id: `${cat}_${Date.now()}`,
         num,
         name,
         category: cat,
+        outfit: "Hanbok Contest ’26 — De Ark, Antwerp",
         votes: 0,
         photo,
         tieBreaker: false
-      });
+      };
 
+      if (window.KAB_FB) {
+        try {
+          const { db, doc, setDoc } = window.KAB_FB;
+          await setDoc(doc(db, "candidates", newCand.id), newCand);
+        } catch (err) {
+          console.error("Erreur ajout candidat Firestore:", err);
+        }
+      }
+
+      appState.candidates.push(newCand);
       saveState();
       e.target.reset();
       showToast(`Candidat ${num} ${name} ajouté !`);
     }
 
-    function deleteCandidate(id) {
+    async function deleteCandidate(id) {
+      if (window.KAB_FB) {
+        try {
+          const { db, doc, deleteDoc } = window.KAB_FB;
+          await deleteDoc(doc(db, "candidates", id));
+        } catch (err) {}
+      }
       appState.candidates = appState.candidates.filter((c) => c.id !== id);
       saveState();
     }
 
-    function toggleCandidateTieBreaker(id) {
+    async function toggleCandidateTieBreaker(id) {
       const c = appState.candidates.find((x) => x.id === id);
       if (c) {
         c.tieBreaker = !c.tieBreaker;
+        if (window.KAB_FB) {
+          try {
+            const { db, doc, updateDoc } = window.KAB_FB;
+            await updateDoc(doc(db, "candidates", id), { tieBreaker: c.tieBreaker });
+          } catch (err) {}
+        }
         saveState();
       }
     }
 
-    function approveWallPost(id) {
+    async function approveWallPost(id) {
       const p = appState.wallPosts.find((x) => x.id === id);
       if (p) {
         p.approved = true;
+        if (window.KAB_FB) {
+          try {
+            const { db, doc, updateDoc } = window.KAB_FB;
+            await updateDoc(doc(db, "wallPosts", id), { approved: true });
+          } catch (err) {}
+        }
         saveState();
         showToast("Publication approuvée sur le Mur Live ✓");
       }
     }
 
-    function deleteWallPost(id) {
+    async function deleteWallPost(id) {
+      if (window.KAB_FB) {
+        try {
+          const { db, doc, deleteDoc } = window.KAB_FB;
+          await deleteDoc(doc(db, "wallPosts", id));
+        } catch (err) {}
+      }
       appState.wallPosts = appState.wallPosts.filter((x) => x.id !== id);
       saveState();
     }
 
-    function approveDjRequest(id) {
+    async function approveDjRequest(id) {
       const d = appState.djRequests.find((x) => x.id === id);
       if (d) {
         d.approved = true;
+        if (window.KAB_FB) {
+          try {
+            const { db, doc, updateDoc } = window.KAB_FB;
+            await updateDoc(doc(db, "djRequests", id), { approved: true });
+          } catch (err) {}
+        }
         saveState();
         showToast("Titre validé pour le DJ ✓");
       }
     }
 
-    function deleteDjRequest(id) {
+    async function deleteDjRequest(id) {
+      if (window.KAB_FB) {
+        try {
+          const { db, doc, deleteDoc } = window.KAB_FB;
+          await deleteDoc(doc(db, "djRequests", id));
+        } catch (err) {}
+      }
       appState.djRequests = appState.djRequests.filter((x) => x.id !== id);
       saveState();
     }
@@ -3336,12 +3476,27 @@
         .join("");
     }
 
-    function resetDemoData() {
+    async function resetDemoData() {
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       deviceVotes = { queen: null, king: null };
       saveDeviceVotes();
       saveState();
-      showToast("Données démo réinitialisées !");
+      if (window.KAB_FB) {
+        try {
+          const { db, collection, getDocs, deleteDoc, doc, setDoc } = window.KAB_FB;
+          const voteSnap = await getDocs(collection(db, "votes"));
+          for (const vDoc of voteSnap.docs) {
+            await deleteDoc(doc(db, "votes", vDoc.id));
+          }
+          await syncGalaStateDoc();
+          for (const c of DEFAULT_STATE.candidates) {
+            await setDoc(doc(db, "candidates", c.id), c);
+          }
+        } catch (err) {
+          console.error("Erreur reset Firestore:", err);
+        }
+      }
+      showToast("Données réinitialisées (Local + Firebase) !");
     }
 
     function saveFirebaseConfig() {
@@ -3434,6 +3589,170 @@
 
       setInterval(updateCountdown, 1000);
     });
+  </script>
+
+  <!-- ========================================================= -->
+  <!-- FIREBASE / FIRESTORE REAL-TIME SYNCHRONIZATION MODULE     -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      onSnapshot,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const cfg = window.KAB_FIREBASE_CONFIG;
+
+    function setSyncStatusLive(isLive, labelText) {
+      const badgeText = document.getElementById("db-mode-text");
+      const cdLabel = document.getElementById("countdown-sync-label");
+      if (badgeText) badgeText.textContent = labelText;
+      if (cdLabel) {
+        cdLabel.textContent = labelText;
+        if (isLive) {
+          cdLabel.classList.remove("border-white/25", "text-zinc-300");
+          cdLabel.classList.add("border-lime", "text-lime", "font-bold");
+        }
+      }
+    }
+
+    if (cfg && cfg.apiKey && cfg.projectId) {
+      try {
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        signInAnonymously(auth)
+          .then(async (cred) => {
+            const uid = cred.user.uid;
+            window.KAB_FB = {
+              uid,
+              db,
+              doc,
+              collection,
+              onSnapshot,
+              setDoc,
+              addDoc,
+              updateDoc,
+              deleteDoc,
+              getDocs,
+              serverTimestamp
+            };
+
+            setSyncStatusLive(true, "SYNCHRONISÉ EN DIRECT");
+            console.log("Firebase Firestore connecté :", cfg.projectId, "UID:", uid);
+
+            // 1. Seed initial candidates / welcome posts / DJ queue if Firestore is completely empty
+            try {
+              const candCheck = await getDocs(collection(db, "candidates"));
+              if (candCheck.empty) {
+                for (const c of DEFAULT_STATE.candidates) {
+                  await setDoc(doc(db, "candidates", c.id), c);
+                }
+              }
+              const wallCheck = await getDocs(collection(db, "wallPosts"));
+              if (wallCheck.empty) {
+                for (const w of DEFAULT_STATE.wallPosts) {
+                  await setDoc(doc(db, "wallPosts", w.id), w);
+                }
+              }
+              const djCheck = await getDocs(collection(db, "djRequests"));
+              if (djCheck.empty) {
+                for (const d of DEFAULT_STATE.djRequests) {
+                  await setDoc(doc(db, "djRequests", d.id), d);
+                }
+              }
+            } catch (seedErr) {
+              console.warn("Initialisation collections Firestore :", seedErr.message);
+            }
+
+            // 2. Listen to gala/state (voteMode, tieBreakerActive, flashMessage)
+            onSnapshot(doc(db, "gala", "state"), (snap) => {
+              if (snap.exists()) {
+                const data = snap.data();
+                if (data.voteMode) appState.voteMode = data.voteMode;
+                if (typeof data.tieBreakerActive === "boolean") appState.tieBreakerActive = data.tieBreakerActive;
+                if (typeof data.flashMessage === "string") appState.flashMessage = data.flashMessage;
+                refreshAllViews();
+              }
+            });
+
+            // 3. Listen to candidates & tally votes from votes collection
+            let latestVoteCounts = {};
+            const applyVoteCounts = () => {
+              appState.candidates.forEach((c) => {
+                c.votes = latestVoteCounts[c.id] || 0;
+              });
+              refreshAllViews();
+            };
+
+            onSnapshot(collection(db, "candidates"), (snap) => {
+              if (!snap.empty) {
+                const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (a.num || "").localeCompare(b.num || ""));
+                appState.candidates = list;
+                applyVoteCounts();
+              }
+            });
+
+            onSnapshot(collection(db, "votes"), (snap) => {
+              const counts = {};
+              snap.docs.forEach((d) => {
+                const v = d.data();
+                if (v && v.candidateId) {
+                  counts[v.candidateId] = (counts[v.candidateId] || 0) + 1;
+                }
+                if (v && v.uid === uid && (v.category === "queen" || v.category === "king")) {
+                  deviceVotes[v.category] = v.candidateId;
+                }
+              });
+              latestVoteCounts = counts;
+              saveDeviceVotes();
+              applyVoteCounts();
+            });
+
+            // 4. Listen to wallPosts (public shows approved == true, Staff sees all)
+            onSnapshot(collection(db, "wallPosts"), (snap) => {
+              const posts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              posts.sort((a, b) => {
+                const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+                const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+                return tb - ta;
+              });
+              appState.wallPosts = posts;
+              refreshAllViews();
+            });
+
+            // 5. Listen to djRequests
+            onSnapshot(collection(db, "djRequests"), (snap) => {
+              const reqs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              reqs.sort((a, b) => {
+                const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+                const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+                return tb - ta;
+              });
+              appState.djRequests = reqs;
+              refreshAllViews();
+            });
+          })
+          .catch((err) => {
+            console.error("Erreur authentification Firebase :", err);
+            setSyncStatusLive(false, "MODE LOCAL (AUTH OFF)");
+          });
+      } catch (initErr) {
+        console.error("Erreur init Firebase :", initErr);
+        setSyncStatusLive(false, "MODE LOCAL / DÉMO");
+      }
+    }
   </script>
 </body>
 </html>
