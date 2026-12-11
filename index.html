@@ -947,7 +947,10 @@
             <button type="button" onclick="openPrintPoster()" class="px-3.5 py-2 border border-white/30 bg-black text-white hover:border-lime uppercase">
               AFFICHE QR A4
             </button>
-            <button type="button" onclick="lockStaffConsole()" class="px-3.5 py-2 border border-crimson text-crimson hover:bg-crimson hover:text-white uppercase">
+            <button type="button" onclick="resetToZeroCandidates()" class="px-3.5 py-2 border-2 border-crimson bg-crimson/15 text-crimson hover:bg-crimson hover:text-white font-extrabold uppercase">
+              ↺ TOUT VIDER (0 CANDIDAT)
+            </button>
+            <button type="button" onclick="lockStaffConsole()" class="px-3.5 py-2 border border-white/25 bg-black text-zinc-300 hover:border-white uppercase">
               VERROUILLER
             </button>
           </div>
@@ -970,6 +973,15 @@
               <button type="button" id="btn-toggle-tiebreaker" onclick="toggleTieBreaker()" class="px-3 py-1 border border-white/25 font-extrabold uppercase">
                 DÉSACTIVÉ
               </button>
+            </div>
+
+            <div class="border border-white/15 bg-black p-3 font-mono text-xs space-y-2">
+              <div class="text-zinc-300 font-bold uppercase">AFFICHAGE LIVE WALL (CANDIDATS VS ROI &amp; REINE) :</div>
+              <div class="grid grid-cols-3 gap-1.5 font-extrabold">
+                <button type="button" id="btn-lwphase-auto" onclick="setLiveWallPhase('auto')" class="py-2 border border-white/25 uppercase">AUTO 21:30</button>
+                <button type="button" id="btn-lwphase-contestants" onclick="setLiveWallPhase('contestants')" class="py-2 border border-white/25 uppercase">CANDIDATS</button>
+                <button type="button" id="btn-lwphase-winners" onclick="setLiveWallPhase('winners')" class="py-2 border border-white/25 uppercase">ROI &amp; REINE</button>
+              </div>
             </div>
 
             <div class="pt-2 space-y-2">
@@ -998,9 +1010,14 @@
             <h3 class="font-display font-extrabold text-base sm:text-lg uppercase text-white">
               03 // RÉSULTATS EN TEMPS RÉEL (CONFIDENTIEL RÉGIE) — TOTAL : <span id="staff-total-votes" class="text-lime">0</span>
             </h3>
-            <button type="button" onclick="resetDemoData()" class="px-3 py-1.5 border border-crimson text-crimson hover:bg-crimson hover:text-white font-mono text-xs uppercase">
-              RÉINITIALISER DÉMO
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="resetToZeroCandidates()" class="px-3 py-1.5 bg-crimson text-white font-mono text-xs font-extrabold uppercase hover:bg-white hover:text-black">
+                ↺ BASE VIERGE (0 CANDIDAT)
+              </button>
+              <button type="button" onclick="resetDemoData()" class="px-3 py-1.5 border border-white/30 text-zinc-300 hover:border-lime hover:text-lime font-mono text-xs uppercase">
+                RÉINITIALISER DÉMO
+              </button>
+            </div>
           </div>
 
           <form onsubmit="handleAddCandidate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-black p-3 border border-white/15 font-mono text-xs">
@@ -1036,8 +1053,13 @@
 
           <div class="border border-white/20 bg-surface p-4 sm:p-6 space-y-3">
             <h3 class="font-display font-extrabold text-base uppercase text-white border-b border-white/15 pb-2">
-              05 // MODÉRATION KARAOKÉ / DJ (<span id="staff-pending-dj-count" class="text-lime">0</span> EN ATTENTE)
+              05 // CONTRÔLE KARAOKÉ / DJ (<span id="staff-pending-dj-count" class="text-lime">0</span> EN ATTENTE)
             </h3>
+            <form onsubmit="handleStaffDjAdd(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-black p-2.5 border border-white/15 font-mono text-xs">
+              <input id="staff-dj-song" type="text" required maxlength="80" placeholder="TITRE CHANSON" class="bg-surface border border-white/25 px-2.5 py-1.5 text-white" />
+              <input id="staff-dj-artist" type="text" required maxlength="80" placeholder="ARTISTE" class="bg-surface border border-white/25 px-2.5 py-1.5 text-white" />
+              <button type="submit" class="bg-cobalt text-white font-extrabold py-1.5 uppercase hover:bg-lime hover:text-black">+ AJOUTER TITRE</button>
+            </form>
             <div id="staff-dj-mod-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
           </div>
         </div>
@@ -1391,7 +1413,7 @@
         ],
         tombola_title: "CONCOURS & TOMBOLA",
         hanbok_rule_desc: "■ Concours de Hanbok : Porter un hanbok est super, mais facultatif ! Vote ouvert jusqu'à 21:00 pour élire la Reine et le Roi de la soirée.",
-        tombola_desc: "■ Tombola : Tentez votre chance pour gagner un bon pour un restaurant 2★ Michelin (L'Air du Temps · San Degeimbre), un atelier kimchi, et d'autres surprises !",
+        tombola_desc: "■ Tombola & Prix Hanbok : 1er Prix 2 Menus Suprématie (490 €) & 2ème Prix 2 Menus Signature (390 €) au restaurant 2★ Michelin L'Air du Temps (San Degeimbre), ateliers cuisine Ae Jin Huys / Mokja (100 €), ateliers Ongo & calligraphie Chingu, aquarelle Nanga Lebrun, livres dédicacés de Jung, CD Youn Sun Nah & 15 sacs surprises !",
         tombola_price_label: "TARIFS TICKETS :",
         social_contest_title: "CONCOURS PHOTO RÉSEAUX // #KABGALA2026",
         social_steps: [
@@ -1856,6 +1878,7 @@
     const DEFAULT_STATE = {
       voteMode: "auto",
       tieBreakerActive: false,
+      liveWallPhase: "auto",
       flashMessage: "",
       candidates: [
         { id: "q1", num: "#01", name: "SOPHIE JONOT", category: "queen", outfit: "Hanbok traditionnel soie & broderies", votes: 0, photo: "", tieBreaker: true },
@@ -1961,6 +1984,14 @@
       if (appState.voteMode === "closed") return false;
       const targetMs = new Date(GALA_TARGET_ISO).getTime();
       return Date.now() < targetMs;
+    }
+
+    function isLiveWallWinnersMode() {
+      if (appState.liveWallPhase === "winners") return true;
+      if (appState.liveWallPhase === "contestants") return false;
+      // Mode AUTO : bascule automatiquement sur le Roi & la Reine à partir du 12/12/2026 à 21:30 CET
+      const winnersTimeMs = new Date("2026-12-12T21:30:00+01:00").getTime();
+      return Date.now() >= winnersTimeMs;
     }
 
     /* ============================================================
@@ -2277,15 +2308,17 @@
 
               <button type="button"
                 onclick="castVote('${cand.id}')"
-                ${!open ? "disabled" : ""}
+                ${(!open || (selectedId && !isVoted)) ? "disabled" : ""}
                 class="no-wrap-badge px-3.5 py-2 font-mono text-xs font-extrabold uppercase tracking-wider shrink-0 transition ${
                   !open
                     ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
                     : isVoted
-                    ? `${accentBg} text-white`
+                    ? `${accentBg} text-white cursor-default`
+                    : selectedId
+                    ? "bg-zinc-900 text-zinc-500 border border-white/10 cursor-not-allowed"
                     : "bg-lime text-black hover:bg-white"
                 }">
-                ${!open ? dict.closed_btn : isVoted ? dict.voted_btn : dict.vote_btn}
+                ${!open ? dict.closed_btn : isVoted ? dict.voted_btn : selectedId ? "VERROUILLÉ" : dict.vote_btn}
               </button>
             </div>
           </div>`;
@@ -2302,14 +2335,14 @@
       if (!cand) return;
 
       const prevId = deviceVotes[cand.category];
-      if (prevId === candidateId) {
-        showToast(`Vote déjà enregistré pour ${cand.name} ✓`);
-        return;
-      }
-
       if (prevId) {
-        const oldCand = appState.candidates.find((c) => c.id === prevId);
-        if (oldCand && oldCand.votes > 0) oldCand.votes -= 1;
+        const lockedCand = appState.candidates.find((c) => c.id === prevId);
+        const label = lockedCand ? `${lockedCand.num} ${lockedCand.name}` : "ce candidat";
+        showToast(`Vote définitif déjà enregistré pour ${label} ✓`);
+        if (cand.category === "queen" && !deviceVotes.king) {
+          setTimeout(() => setVoteStep("king"), 350);
+        }
+        return;
       }
 
       cand.votes += 1;
@@ -2335,12 +2368,20 @@
         }
       }
 
-      showToast(`Vote confirmé : ${cand.num} ${cand.name} ✓`);
-
-      if (cand.category === "queen" && !deviceVotes.king) {
-        setTimeout(() => setVoteStep("king"), 450);
+      if (cand.category === "queen") {
+        showToast(`Reine choisie : ${cand.num} ${cand.name} ✓ — Passage au Roi...`);
+        setTimeout(() => {
+          setVoteStep("king");
+          const voteSec = document.getElementById("view-vote");
+          if (voteSec) voteSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 400);
       } else if (cand.category === "king") {
-        setTimeout(() => setVoteStep("pass"), 450);
+        showToast(`Roi choisi : ${cand.num} ${cand.name} ✓ — Voici votre Pass VIP !`);
+        setTimeout(() => {
+          setVoteStep("pass");
+          const voteSec = document.getElementById("view-vote");
+          if (voteSec) voteSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 400);
       }
     }
 
@@ -2640,7 +2681,7 @@
         song,
         artist,
         dedication,
-        approved: false
+        approved: true
       };
 
       if (window.KAB_FB && window.KAB_FB.uid) {
@@ -2650,7 +2691,7 @@
             song,
             artist,
             dedication,
-            approved: false,
+            approved: true,
             uid: window.KAB_FB.uid,
             createdAt: serverTimestamp()
           });
@@ -2665,12 +2706,13 @@
       }
 
       e.target.reset();
-      showToast("Titre envoyé à la régie DJ pour validation !");
+      showToast(`Chanson ajoutée à la playlist : ${song} ✓`);
     }
 
     function renderDjQueue() {
-      const approved = appState.djRequests.filter((d) => d.approved === true);
+      const approved = (appState.djRequests || []).filter((d) => d && d.approved === true && (d.song || d.title));
       const list = document.getElementById("dj-approved-list");
+      if (!list) return;
       if (approved.length === 0) {
         list.innerHTML = `<div class="py-6 text-center font-mono text-xs text-zinc-400">LA PLAYLIST EST EN COURS DE PRÉPARATION...</div>`;
         return;
@@ -2678,17 +2720,20 @@
 
       list.innerHTML = approved
         .map(
-          (item, idx) => `
+          (item, idx) => {
+            const titleText = item.song || item.title || "Titre";
+            return `
           <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3 min-w-0">
               <span class="font-mono text-xs font-extrabold text-cobalt shrink-0">#${String(idx + 1).padStart(2, "0")}</span>
               <div class="min-w-0">
-                <div class="font-bold text-xs sm:text-sm text-white">${escapeHtml(item.song)} <span class="text-zinc-400 font-normal">— ${escapeHtml(item.artist)}</span></div>
+                <div class="font-bold text-xs sm:text-sm text-white">${escapeHtml(titleText)} <span class="text-zinc-400 font-normal">— ${escapeHtml(item.artist || "")}</span></div>
                 ${item.dedication ? `<div class="font-mono text-[11px] text-lime mt-0.5">“${escapeHtml(item.dedication)}”</div>` : ""}
               </div>
             </div>
-            <span class="no-wrap-badge px-2 py-0.5 border border-cobalt/50 text-cobalt font-mono text-[10px] uppercase self-start sm:self-auto shrink-0">VALIDÉ DJ</span>
-          </div>`
+            <span class="no-wrap-badge px-2 py-0.5 border border-cobalt/50 text-cobalt font-mono text-[10px] uppercase self-start sm:self-auto shrink-0">PLAYLIST DJ</span>
+          </div>`;
+          }
         )
         .join("");
     }
@@ -2702,33 +2747,58 @@
 
     function buildDynamicSlideDeck() {
       const deck = [];
+      const winnersMode = isLiveWallWinnersMode();
 
       deck.push({
         type: "opening",
         label: "OUVERTURE // KOREAN ADOPTEES IN BELGIUM — GALA ’26"
       });
 
-      const orderedContestants = [
-        ...appState.candidates.filter((c) => c.category === "queen"),
-        ...appState.candidates.filter((c) => c.category === "king")
-      ];
-      orderedContestants.forEach((cand) => {
-        const catTitle = cand.category === "queen" ? "REINE // 여왕" : "ROI // 왕";
-        deck.push({
-          type: "contestant",
-          label: `CONCOURS HANBOK // ${cand.num} ${cand.name} (${catTitle})`,
-          candidate: cand
-        });
+      // Slides Tombola & Lots (en début de boucle, surtout avant le tirage)
+      deck.push({
+        type: "tombola_grand",
+        label: "TOMBOLA & PRIX HANBOK // TICKETS EN VENTE À L'ACCUEIL (5 € / 20 €)"
       });
 
-      const approvedPhotos = appState.wallPosts.filter((p) => p.approved === true && p.photo);
-      approvedPhotos.forEach((post, idx) => {
-        deck.push({
-          type: "guest_photo",
-          label: `MUR PHOTO LIVE #${idx + 1} // PAR ${post.author.toUpperCase()}`,
-          post
-        });
+      deck.push({
+        type: "tombola_lots",
+        label: "TOMBOLA KAB ’26 // TOUS LES CADEAUX À GAGNER CE SOIR"
       });
+
+      if (winnersMode) {
+        // Après 21h30 : on diffuse le Roi et la Reine élus et plus les candidats
+        deck.push({
+          type: "royal_winners",
+          label: "COURONNEMENT OFFICIEL // REINE & ROI HANBOK ’26"
+        });
+      } else {
+        const orderedContestants = [
+          ...appState.candidates.filter((c) => c.category === "queen"),
+          ...appState.candidates.filter((c) => c.category === "king")
+        ];
+        orderedContestants.forEach((cand) => {
+          const catTitle = cand.category === "queen" ? "REINE // 여왕" : "ROI // 왕";
+          deck.push({
+            type: "contestant",
+            label: `CONCOURS HANBOK // ${cand.num} ${cand.name} (${catTitle})`,
+            candidate: cand
+          });
+        });
+      }
+
+      const approvedPhotos = appState.wallPosts.filter((p) => p.approved === true && p.photo).slice(0, 18);
+      for (let i = 0; i < approvedPhotos.length; i += 3) {
+        const batch = approvedPhotos.slice(i, i + 3);
+        const startNum = i + 1;
+        const endNum = i + batch.length;
+        deck.push({
+          type: "guest_photo_trio",
+          label: batch.length > 1
+            ? `MUR PHOTO LIVE #${startNum}–#${endNum} // #KABGALA2026`
+            : `MUR PHOTO LIVE #${startNum} // PAR ${batch[0].author.toUpperCase()}`,
+          posts: batch
+        });
+      }
 
       const approvedNotes = appState.wallPosts.filter((p) => p.approved === true && p.message);
       for (let i = 0; i < approvedNotes.length; i += 2) {
@@ -2738,6 +2808,11 @@
           notes: approvedNotes.slice(i, i + 2)
         });
       }
+
+      deck.push({
+        type: "social_contest",
+        label: "CONCOURS PHOTO RÉSEAUX // #KABGALA2026"
+      });
 
       deck.push({
         type: "sponsors",
@@ -2875,6 +2950,153 @@
               </p>
             </div>
           </div>`;
+      } else if (slide.type === "tombola_grand") {
+        stage.innerHTML = `
+          <div class="max-w-6xl w-full border-2 border-lime bg-surface p-4 sm:p-8 space-y-4 sm:space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
+              <div>
+                <span class="px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">TICKETS EN VENTE À L'ACCUEIL</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-4xl uppercase text-white mt-1.5">
+                  GRANDS PRIX TOMBOLA &amp; CONCOURS HANBOK
+                </h2>
+              </div>
+              <div class="px-3.5 py-2 border-2 border-lime bg-black font-mono text-xs sm:text-base font-extrabold text-lime">
+                1 TICKET = 5 € // 5 TICKETS = 20 €
+              </div>
+            </div>
+
+            <div class="desktop-slide-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              <!-- TOMBOLA PODIUM -->
+              <div class="border border-lime/60 bg-black p-4 sm:p-5 space-y-3">
+                <div class="font-mono text-xs font-extrabold text-lime uppercase border-b border-white/15 pb-2">
+                  ★ PODIUM TOMBOLA OFFICIELLE
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                  <div class="p-2.5 border border-lime bg-surface">
+                    <span class="px-2 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase mr-2">1ER PRIX</span>
+                    <strong class="text-white">Bon cadeau 2 Menus Suprématie (490 €)</strong>
+                    <div class="text-zinc-400 text-xs mt-0.5">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                  </div>
+                  <div class="p-2.5 border border-white/25 bg-surface">
+                    <span class="px-2 py-0.5 bg-white text-black font-mono text-[10px] font-extrabold uppercase mr-2">2ÈME PRIX</span>
+                    <strong class="text-white">Bon cadeau 2 Menus Signature (390 €)</strong>
+                    <div class="text-zinc-400 text-xs mt-0.5">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                  </div>
+                  <div class="p-2.5 border border-white/20 bg-surface">
+                    <span class="px-2 py-0.5 bg-crimson text-white font-mono text-[10px] font-extrabold uppercase mr-2">3ÈME PRIX (×2)</span>
+                    <strong class="text-white">2× Chèque-cadeau 100 € — Atelier cuisine Ae Jin Huys (Mokja, Gand)</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PRIX CONCOURS HANBOK -->
+              <div class="border border-crimson/70 bg-black p-4 sm:p-5 space-y-3 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="font-mono text-xs font-extrabold text-crimson uppercase border-b border-white/15 pb-2">
+                    ♛ PRIX CONCOURS HANBOK (REINE &amp; ROI)
+                  </div>
+                  <div class="p-3 border border-crimson bg-surface">
+                    <span class="px-2 py-0.5 bg-crimson text-white font-mono text-[10px] font-extrabold uppercase mr-2">1ER PRIX HANBOK</span>
+                    <strong class="text-white text-sm sm:text-base">Bon cadeau 2 Menus Suprématie (490 €)</strong>
+                    <div class="text-zinc-300 text-xs mt-1">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                  </div>
+                  <div class="p-3 border border-cobalt bg-surface">
+                    <span class="px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-extrabold uppercase mr-2">2ÈME PRIX HANBOK</span>
+                    <strong class="text-white text-sm sm:text-base">Bon cadeau 2 Menus Signature (390 €)</strong>
+                    <div class="text-zinc-300 text-xs mt-1">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                  </div>
+                </div>
+                <div class="p-2.5 border border-dashed border-lime/50 font-mono text-[11px] text-lime text-center uppercase">
+                  TIRAGE AU SORT &amp; COURONNEMENT À 21:00 !
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (slide.type === "tombola_lots") {
+        stage.innerHTML = `
+          <div class="max-w-6xl w-full border-2 border-lime bg-surface p-4 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
+              <div>
+                <span class="px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">TOMBOLA KAB ’26 · LOTS PARTENAIRES</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-3xl uppercase text-white mt-1">
+                  ENCORE PLUS DE CADEAUX À REMPORTER CE SOIR !
+                </h2>
+              </div>
+              <span class="px-3 py-1.5 bg-black border border-lime text-lime font-mono text-xs font-extrabold">1 = 5 € · 5 = 20 €</span>
+            </div>
+
+            <div class="desktop-slide-grid grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-black border border-white/15 p-3.5 space-y-2">
+                <div><span class="text-lime font-mono font-extrabold">■ 15×</span> <strong class="text-white">Sacs surprises KAB</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">CD de la chanteuse coréenne Youn Sun Nah</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 3×</span> <strong class="text-white">Livres de la chef coréenne Ae Jin Huys (Mokja, Gand)</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 2×</span> <strong class="text-white">Bons-cadeaux atelier de 35 € offerts par Ongo (Ran)</strong></div>
+              </div>
+              <div class="bg-black border border-white/15 p-3.5 space-y-2">
+                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">Bon-cadeau Atelier calligraphie (4 sessions de 2h00, janv. 2027) offert par Chingu + 1 Calligraphie de l’artiste YuJeong</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">Peinture à l’aquarelle offerte par Nanga Lebrun (membre KAB)</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 2×</span> <strong class="text-white">Collections de livres dédicacés de Jung offertes par KAB</strong></div>
+              </div>
+            </div>
+          </div>`;
+      } else if (slide.type === "royal_winners") {
+        const qTop = getCategoryStats("queen")[0];
+        const kTop = getCategoryStats("king")[0];
+        const renderWinnerBox = (winner, label, accentHex) => {
+          if (!winner) return "";
+          return `
+            <div class="border-2 bg-black p-4 sm:p-6 flex flex-col justify-between space-y-4" style="border-color:${accentHex}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 font-mono text-xs font-extrabold uppercase text-black" style="background:${accentHex}">${label}</span>
+                <span class="font-mono text-2xl sm:text-4xl font-extrabold" style="color:${accentHex}">${winner.pct}%</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-24 h-28 sm:w-32 sm:h-36 border-2 bg-surface overflow-hidden shrink-0 flex items-center justify-center" style="border-color:${accentHex}">
+                  ${
+                    winner.photo
+                      ? `<img src="${winner.photo}" alt="${escapeHtml(winner.name)}" class="w-full h-full object-cover" />`
+                      : `<span class="font-display font-extrabold text-3xl" style="color:${accentHex}">${escapeHtml(winner.name.slice(0, 2))}</span>`
+                  }
+                </div>
+                <div class="min-w-0">
+                  <div class="font-mono text-lg sm:text-2xl font-extrabold text-lime">${escapeHtml(winner.num)}</div>
+                  <div class="font-display font-extrabold text-2xl sm:text-4xl uppercase text-white leading-tight">${escapeHtml(winner.name)}</div>
+                  <div class="font-mono text-xs text-lime font-bold mt-1">${winner.pct}% DES SUFFRAGES</div>
+                </div>
+              </div>
+              <div class="w-full h-3 bg-surface border border-white/20 overflow-hidden">
+                <div class="h-full" style="width:${Math.max(8, parseFloat(winner.pct))}%; background:${accentHex}"></div>
+              </div>
+            </div>`;
+        };
+        stage.innerHTML = `
+          <div class="max-w-5xl w-full border-2 border-lime bg-surface p-4 sm:p-8 space-y-5">
+            <div class="text-center space-y-1">
+              <span class="px-3 py-1 bg-lime text-black font-mono text-xs font-extrabold uppercase">COURONNEMENT OFFICIEL // 한복 콘테스트 ’26</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-5xl uppercase text-white">
+                REINE &amp; ROI HANBOK GALA ’26
+              </h2>
+            </div>
+            <div class="desktop-slide-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              ${renderWinnerBox(qTop, "REINE HANBOK ’26 // 여왕", "#FF1A4B")}
+              ${renderWinnerBox(kTop, "ROI HANBOK ’26 // 왕", "#2B59FF")}
+            </div>
+          </div>`;
+      } else if (slide.type === "social_contest") {
+        stage.innerHTML = `
+          <div class="max-w-4xl w-full border-2 border-lime bg-surface p-5 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+              <h2 class="font-display font-extrabold text-xl sm:text-4xl uppercase text-white">
+                CONCOURS PHOTO // #KABGALA2026
+              </h2>
+              <span class="px-3 py-1 bg-lime text-black font-mono text-xs font-extrabold uppercase">IG &amp; FB</span>
+            </div>
+            <div class="space-y-3 font-mono text-xs sm:text-base text-zinc-200 leading-relaxed">
+              <p><span class="text-lime font-extrabold">01.</span> Suivez <strong class="text-white">@korean_adoptees_in_belgium</strong> (Instagram) ou <strong class="text-white">KAB - Korean Adoptees in Belgium</strong> (Facebook).</p>
+              <p><span class="text-lime font-extrabold">02.</span> Partagez vos meilleurs moments de la soirée en nous taguant avec <strong class="text-lime">#KABGala2026</strong>.</p>
+              <p><span class="text-lime font-extrabold">03.</span> Gagnant annoncé la semaine prochaine ! (Compte privé ? Envoyez votre photo en DM).</p>
+            </div>
+          </div>`;
       } else if (slide.type === "contestant") {
         const c = slide.candidate;
         const isQueen = c.category === "queen";
@@ -2924,23 +3146,43 @@
               </div>
             </div>
           </div>`;
-      } else if (slide.type === "guest_photo") {
-        const p = slide.post;
+      } else if (slide.type === "guest_photo_trio") {
+        const posts = slide.posts || [];
+        const gridCols = posts.length === 1
+          ? "max-w-3xl mx-auto grid-cols-1"
+          : posts.length === 2
+          ? "max-w-5xl mx-auto grid-cols-1 md:grid-cols-2"
+          : "max-w-6xl mx-auto grid-cols-1 md:grid-cols-3";
         stage.innerHTML = `
-          <div class="desktop-slide-grid max-w-5xl w-full border-2 border-lime bg-surface p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center">
-            <div class="md:col-span-7 bg-black border border-white/20 overflow-hidden flex items-center justify-center max-h-[45vh] sm:max-h-[58vh]">
-              <img src="${p.photo}" alt="${escapeHtml(p.author)}" class="w-full h-full max-h-[44vh] sm:max-h-[56vh] object-contain" />
-            </div>
-            <div class="md:col-span-5 space-y-3 sm:space-y-4">
-              <div class="inline-block px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">
+          <div class="w-full space-y-3 sm:space-y-4 px-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 max-w-6xl mx-auto">
+              <span class="px-3 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">
                 MUR PHOTO LIVE // #KABGALA2026
-              </div>
-              <p class="text-base sm:text-2xl text-white font-medium leading-relaxed">
-                “${escapeHtml(p.message || "En direct de la soirée KAB Gala ’26 à De Ark !")}”
-              </p>
-              <div class="pt-2.5 border-t border-white/15 font-mono text-xs text-lime font-bold uppercase">
-                PARTAGÉ PAR ${escapeHtml(p.author)} · ${escapeHtml(p.ts || "LIVE")}
-              </div>
+              </span>
+              <span class="font-mono text-[10px] sm:text-xs text-zinc-400 uppercase">
+                ${posts.length} SOUVENIR${posts.length > 1 ? "S" : ""} EN DIRECT DE DE ARK
+              </span>
+            </div>
+            <div class="desktop-slide-grid grid ${gridCols} gap-3.5 sm:gap-5">
+              ${posts
+                .map(
+                  (p) => `
+                <div class="border-2 border-lime/75 bg-surface flex flex-col justify-between overflow-hidden">
+                  <div class="bg-black border-b border-white/15 overflow-hidden flex items-center justify-center h-56 sm:h-72 lg:h-80">
+                    <img src="${p.photo}" alt="${escapeHtml(p.author)}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                    <p class="text-xs sm:text-base text-white font-medium leading-snug line-clamp-3">
+                      “${escapeHtml(p.message || "En direct de la soirée KAB Gala ’26 à De Ark !")}”
+                    </p>
+                    <div class="pt-2 border-t border-white/15 flex items-center justify-between font-mono text-[10px] sm:text-xs text-lime font-bold uppercase">
+                      <span class="truncate">${escapeHtml(p.author)}</span>
+                      <span class="text-zinc-400 shrink-0 ml-2">${escapeHtml(p.ts || "LIVE")}</span>
+                    </div>
+                  </div>
+                </div>`
+                )
+                .join("")}
             </div>
           </div>`;
       } else if (slide.type === "guest_notes") {
@@ -3110,16 +3352,25 @@
           <div class="border-2 bg-surface p-5 sm:p-8 text-left space-y-4" style="border-color:${accentHex}">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 font-mono text-xs font-extrabold uppercase text-black" style="background:${accentHex}">${titleLabel}</span>
-              <span class="font-mono text-2xl sm:text-4xl font-extrabold" style="color:${accentHex}">${top.pct}%</span>
+              <span class="font-mono text-3xl sm:text-5xl font-extrabold" style="color:${accentHex}">${top.pct}%</span>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-              <span class="px-3 py-1 bg-black border border-white/25 font-mono text-base sm:text-lg font-extrabold text-lime">${top.num}</span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-5xl uppercase text-white">${top.name}</h3>
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-24 sm:w-28 sm:h-32 border-2 bg-black overflow-hidden shrink-0 flex items-center justify-center" style="border-color:${accentHex}">
+                ${
+                  top.photo
+                    ? `<img src="${top.photo}" alt="${escapeHtml(top.name)}" class="w-full h-full object-cover" />`
+                    : `<span class="font-display font-extrabold text-2xl sm:text-3xl" style="color:${accentHex}">${escapeHtml(top.name.slice(0, 2))}</span>`
+                }
+              </div>
+              <div class="min-w-0 space-y-1">
+                <span class="inline-block px-2.5 py-0.5 bg-black border border-white/25 font-mono text-sm sm:text-base font-extrabold text-lime">${top.num}</span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-5xl uppercase text-white leading-none">${top.name}</h3>
+              </div>
             </div>
             <div class="space-y-1.5">
               <div class="flex justify-between font-mono text-xs text-zinc-300">
-                <span>SCORE OFFICIEL : ${top.votes} VOTE(S) / ${top.totalCatVotes}</span>
-                <span>${top.pct}% DES SUFFRAGES</span>
+                <span>RÉSULTAT OFFICIEL GALA ’26</span>
+                <span class="font-extrabold text-white">${top.pct}% DES SUFFRAGES</span>
               </div>
               <div class="w-full h-4 bg-black border border-white/20 overflow-hidden">
                 <div class="h-full transition-all duration-1000" style="width:${Math.max(8, parseFloat(top.pct))}%; background:${accentHex}"></div>
@@ -3225,12 +3476,26 @@
         await setDoc(doc(db, "gala", "state"), {
           voteMode: appState.voteMode,
           tieBreakerActive: appState.tieBreakerActive,
+          liveWallPhase: appState.liveWallPhase || "auto",
           flashMessage: appState.flashMessage,
           updatedAt: serverTimestamp()
         }, { merge: true });
       } catch (err) {
         console.error("Erreur sync gala/state:", err);
       }
+    }
+
+    function setLiveWallPhase(phase) {
+      appState.liveWallPhase = phase;
+      saveState();
+      syncGalaStateDoc();
+      showToast(
+        phase === "winners"
+          ? "Live Wall : Diffusion Roi & Reine activée ✓"
+          : phase === "contestants"
+          ? "Live Wall : Affichage candidats activé"
+          : "Live Wall : Bascule automatique à 21:30"
+      );
     }
 
     function setStaffVoteMode(mode) {
@@ -3346,6 +3611,45 @@
       saveState();
     }
 
+    async function handleStaffDjAdd(e) {
+      e.preventDefault();
+      const song = document.getElementById("staff-dj-song").value.trim();
+      const artist = document.getElementById("staff-dj-artist").value.trim();
+      if (!song || !artist) return;
+
+      const newReq = {
+        id: "dj_" + Date.now(),
+        song,
+        artist,
+        dedication: "Sélection Régie KAB ’26",
+        approved: true
+      };
+
+      if (window.KAB_FB && window.KAB_FB.uid) {
+        try {
+          const { db, collection, addDoc, serverTimestamp } = window.KAB_FB;
+          await addDoc(collection(db, "djRequests"), {
+            song,
+            artist,
+            dedication: "Sélection Régie KAB ’26",
+            approved: true,
+            uid: window.KAB_FB.uid,
+            createdAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error("Erreur Firestore staff djRequests:", err);
+          appState.djRequests.unshift(newReq);
+          saveState();
+        }
+      } else {
+        appState.djRequests.unshift(newReq);
+        saveState();
+      }
+
+      e.target.reset();
+      showToast(`Titre ajouté et validé (OK) : ${song} ✓`);
+    }
+
     async function approveDjRequest(id) {
       const d = appState.djRequests.find((x) => x.id === id);
       if (d) {
@@ -3357,11 +3661,11 @@
           } catch (err) {}
         }
         saveState();
-        showToast("Titre validé pour le DJ ✓");
+        showToast("Chanson validée (OK) pour la playlist DJ ✓");
       }
     }
 
-    async function deleteDjRequest(id) {
+    async function rejectDjRequest(id) {
       if (window.KAB_FB) {
         try {
           const { db, doc, deleteDoc } = window.KAB_FB;
@@ -3370,6 +3674,7 @@
       }
       appState.djRequests = appState.djRequests.filter((x) => x.id !== id);
       saveState();
+      showToast("Chanson refusée / retirée (NON).");
     }
 
     function renderStaffConsole() {
@@ -3388,6 +3693,16 @@
       tbBtn.textContent = appState.tieBreakerActive ? "ACTIVÉ ✓" : "DÉSACTIVÉ";
       tbBtn.classList.toggle("bg-crimson", appState.tieBreakerActive);
       tbBtn.classList.toggle("text-white", appState.tieBreakerActive);
+
+      ["auto", "contestants", "winners"].forEach((ph) => {
+        const b = document.getElementById(`btn-lwphase-${ph}`);
+        if (!b) return;
+        const active = (appState.liveWallPhase || "auto") === ph;
+        b.classList.toggle("bg-lime", active);
+        b.classList.toggle("text-black", active);
+        b.classList.toggle("bg-black", !active);
+        b.classList.toggle("text-white", !active);
+      });
 
       document.getElementById("staff-flash-presets").innerHTML = FLASH_PRESETS.map(
         (txt, i) => `
@@ -3466,14 +3781,75 @@
             <div class="flex items-center gap-1.5 font-mono text-[11px] shrink-0">
               ${
                 !d.approved
-                  ? `<button type="button" onclick="approveDjRequest('${d.id}')" class="px-2.5 py-1 bg-cobalt text-white font-extrabold uppercase">VALIDER</button>`
-                  : `<span class="px-2 py-0.5 border border-white/20 text-zinc-400">VALIDÉ</span>`
+                  ? `<button type="button" onclick="approveDjRequest('${d.id}')" class="px-2.5 py-1 bg-lime text-black font-extrabold uppercase hover:bg-white">OK</button>`
+                  : `<span class="px-2 py-0.5 border border-lime/50 text-lime font-bold">OK ✓</span>`
               }
-              <button type="button" onclick="deleteDjRequest('${d.id}')" class="px-2 py-1 border border-crimson text-crimson hover:bg-crimson hover:text-white">✕</button>
+              <button type="button" onclick="rejectDjRequest('${d.id}')" class="px-2.5 py-1 border border-crimson bg-crimson/15 text-crimson hover:bg-crimson hover:text-white font-extrabold uppercase">NON</button>
             </div>
           </div>`
         )
         .join("");
+    }
+
+    let zeroResetConfirm = false;
+    let zeroResetTimer = null;
+
+    async function resetToZeroCandidates() {
+      if (!zeroResetConfirm) {
+        zeroResetConfirm = true;
+        showToast("CLIQUEZ À NOUVEAU POUR TOUT VIDER (0 CANDIDAT, 0 VOTE, BASE VIERGE) !");
+        clearTimeout(zeroResetTimer);
+        zeroResetTimer = setTimeout(() => {
+          zeroResetConfirm = false;
+        }, 4500);
+        return;
+      }
+
+      zeroResetConfirm = false;
+      clearTimeout(zeroResetTimer);
+      showToast("Nettoyage complet en cours (0 candidat)...");
+
+      appState = {
+        voteMode: "auto",
+        tieBreakerActive: false,
+        liveWallPhase: "auto",
+        flashMessage: "",
+        candidates: [],
+        wallPosts: JSON.parse(JSON.stringify(DEFAULT_STATE.wallPosts)),
+        djRequests: JSON.parse(JSON.stringify(DEFAULT_STATE.djRequests))
+      };
+
+      deviceVotes = { queen: null, king: null };
+      saveDeviceVotes();
+      saveState();
+
+      if (window.KAB_FB) {
+        try {
+          const { db, collection, getDocs, deleteDoc, doc, setDoc } = window.KAB_FB;
+          await setDoc(doc(db, "gala", "state"), {
+            voteMode: "auto",
+            tieBreakerActive: false,
+            liveWallPhase: "auto",
+            flashMessage: "",
+            candidatesCleared: true
+          }, { merge: true });
+
+          const candSnap = await getDocs(collection(db, "candidates"));
+          for (const cDoc of candSnap.docs) {
+            await deleteDoc(doc(db, "candidates", cDoc.id));
+          }
+
+          const voteSnap = await getDocs(collection(db, "votes"));
+          for (const vDoc of voteSnap.docs) {
+            await deleteDoc(doc(db, "votes", vDoc.id));
+          }
+        } catch (err) {
+          console.error("Erreur resetToZeroCandidates Firestore:", err);
+        }
+      }
+
+      refreshAllViews();
+      showToast("Base vierge prête : 0 candidat, 0 vote (Local + Firebase) ✓");
     }
 
     async function resetDemoData() {
@@ -3484,11 +3860,17 @@
       if (window.KAB_FB) {
         try {
           const { db, collection, getDocs, deleteDoc, doc, setDoc } = window.KAB_FB;
+          await setDoc(doc(db, "gala", "state"), {
+            voteMode: "auto",
+            tieBreakerActive: false,
+            liveWallPhase: "auto",
+            flashMessage: "",
+            candidatesCleared: false
+          }, { merge: true });
           const voteSnap = await getDocs(collection(db, "votes"));
           for (const vDoc of voteSnap.docs) {
             await deleteDoc(doc(db, "votes", vDoc.id));
           }
-          await syncGalaStateDoc();
           for (const c of DEFAULT_STATE.candidates) {
             await setDoc(doc(db, "candidates", c.id), c);
           }
@@ -3496,7 +3878,7 @@
           console.error("Erreur reset Firestore:", err);
         }
       }
-      showToast("Données réinitialisées (Local + Firebase) !");
+      showToast("Données démo réinitialisées (Local + Firebase) !");
     }
 
     function saveFirebaseConfig() {
@@ -3653,8 +4035,15 @@
 
             // 1. Seed initial candidates / welcome posts / DJ queue if Firestore is completely empty
             try {
+              const stateSnapCheck = await getDocs(collection(db, "gala"));
+              let isCleared = false;
+              stateSnapCheck.forEach((d) => {
+                if (d.id === "state" && d.data() && d.data().candidatesCleared === true) {
+                  isCleared = true;
+                }
+              });
               const candCheck = await getDocs(collection(db, "candidates"));
-              if (candCheck.empty) {
+              if (candCheck.empty && !isCleared) {
                 for (const c of DEFAULT_STATE.candidates) {
                   await setDoc(doc(db, "candidates", c.id), c);
                 }
@@ -3681,6 +4070,7 @@
                 const data = snap.data();
                 if (data.voteMode) appState.voteMode = data.voteMode;
                 if (typeof data.tieBreakerActive === "boolean") appState.tieBreakerActive = data.tieBreakerActive;
+                if (data.liveWallPhase) appState.liveWallPhase = data.liveWallPhase;
                 if (typeof data.flashMessage === "string") appState.flashMessage = data.flashMessage;
                 refreshAllViews();
               }
@@ -3696,12 +4086,10 @@
             };
 
             onSnapshot(collection(db, "candidates"), (snap) => {
-              if (!snap.empty) {
-                const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                list.sort((a, b) => (a.num || "").localeCompare(b.num || ""));
-                appState.candidates = list;
-                applyVoteCounts();
-              }
+              const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              list.sort((a, b) => (a.num || "").localeCompare(b.num || ""));
+              appState.candidates = list;
+              applyVoteCounts();
             });
 
             onSnapshot(collection(db, "votes"), (snap) => {
@@ -3736,8 +4124,8 @@
             onSnapshot(collection(db, "djRequests"), (snap) => {
               const reqs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
               reqs.sort((a, b) => {
-                const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
-                const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+                const ta = a.createdAt && typeof a.createdAt.toMillis === "function" ? a.createdAt.toMillis() : (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : Date.now());
+                const tb = b.createdAt && typeof b.createdAt.toMillis === "function" ? b.createdAt.toMillis() : (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : Date.now());
                 return tb - ta;
               });
               appState.djRequests = reqs;
