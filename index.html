@@ -209,6 +209,8 @@
     body.force-mobile .desktop-slide-grid {
       grid-template-columns: 1fr !important;
     }
+    body.force-mobile #mobile-tinder-wall { display: block !important; }
+    body.force-mobile #public-wall-grid { display: none !important; }
     body.force-mobile .hide-in-mobile-mode {
       display: none !important;
     }
@@ -257,6 +259,26 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #D4FF00;
+    }
+
+    /* Tinder-style mobile card deck for Photo Wall */
+    .tinder-deck-stage {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: 430px;
+      margin: 0 auto;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .tinder-card {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      will-change: transform, opacity;
+    }
+    .tinder-card.is-dragging {
+      transition: none !important;
     }
 
     /* Printable A4 QR Poster styling */
@@ -363,13 +385,13 @@
     <div class="w-full bg-lime text-black border-b border-black overflow-hidden py-1.5 font-mono text-[10px] sm:text-xs font-bold tracking-wider uppercase select-none z-40">
       <div class="animate-marquee">
         <span class="mx-5">DE ARK // 51.2194°N 4.4025°E</span>
-        <span class="mx-5">12.12.2026 // 21:00 CET</span>
+        <span class="mx-5">12.12.2026 // 21:30 CET</span>
         <span class="mx-5">KING &amp; QUEEN VOTE</span>
         <span class="mx-5">KAB // ANTWERP</span>
         <span class="mx-5">한복 콘테스트 ’26</span>
         <span class="mx-5">K-A-B.BE</span>
         <span class="mx-5">DE ARK // 51.2194°N 4.4025°E</span>
-        <span class="mx-5">12.12.2026 // 21:00 CET</span>
+        <span class="mx-5">12.12.2026 // 21:30 CET</span>
         <span class="mx-5">KING &amp; QUEEN VOTE</span>
         <span class="mx-5">KAB // ANTWERP</span>
         <span class="mx-5">한복 콘테스트 ’26</span>
@@ -572,11 +594,11 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15">
             <div class="flex items-center gap-2 font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-lime">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-              <span data-i18n="countdown_label">COMPTE À REBOURS JOUR J // COURONNEMENT &amp; CLÔTURE DES VOTES (12.12.2026 · 21:00 CET)</span>
+              <span data-i18n="countdown_label">COMPTE À REBOURS JOUR J // COURONNEMENT &amp; CLÔTURE DES VOTES (12.12.2026 · 21:30 CET)</span>
             </div>
             <div class="flex items-center gap-2 self-start sm:self-auto">
               <span id="countdown-sync-label" class="px-2 py-0.5 border border-white/25 bg-black font-mono text-[10px] text-zinc-300 uppercase">MODE LOCAL / DÉMO</span>
-              <span id="vote-status-pill" class="no-wrap-badge px-2.5 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase shrink-0">AUTO 21:00 · OUVERT</span>
+              <span id="vote-status-pill" class="no-wrap-badge px-2.5 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase shrink-0">AUTO 21:30 · OUVERT</span>
             </div>
           </div>
 
@@ -626,12 +648,12 @@
                   <svg class="w-5 h-5 text-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
                   <span data-i18n="tombola_title">CONCOURS &amp; TOMBOLA</span>
                 </h2>
-                <span class="no-wrap-badge px-2 py-0.5 bg-lime text-black font-mono text-xs font-extrabold shrink-0">21:00</span>
+                <span class="no-wrap-badge px-2 py-0.5 bg-lime text-black font-mono text-xs font-extrabold shrink-0">21:30</span>
               </div>
 
               <div class="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 <p data-i18n="hanbok_rule_desc">
-                  <strong class="text-white">■ Concours de Hanbok :</strong> Porter un hanbok est magnifique, mais tout à fait facultatif ! Vote ouvert jusqu'à 21h00 pour élire la Reine et le Roi de la soirée.
+                  <strong class="text-white">■ Concours de Hanbok :</strong> Porter un hanbok est magnifique, mais tout à fait facultatif ! Vote ouvert jusqu'à 21h30 pour élire la Reine et le Roi de la soirée.
                 </p>
                 <p data-i18n="tombola_desc">
                   <strong class="text-white">■ Tombola :</strong> Tentez votre chance pour remporter un bon pour un <strong class="text-lime">restaurant 2★ Michelin (L'Air du Temps · San Degeimbre)</strong>, un <strong class="text-lime">atelier kimchi</strong>, et d'autres belles surprises partenaires !
@@ -685,7 +707,7 @@
             </p>
           </div>
           <div id="vote-state-banner" class="px-3 py-1.5 border border-lime bg-lime/10 text-lime font-mono text-xs font-bold uppercase self-start sm:self-auto shrink-0">
-            AUTO 21:00 · VOTES OUVERTS
+            AUTO 21:30 · VOTES OUVERTS
           </div>
         </div>
 
@@ -813,10 +835,43 @@
             </form>
           </div>
 
-          <!-- Public Approved Wall Grid -->
-          <div class="lg:col-span-7">
-            <div id="public-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Public Approved Wall Grid + Mobile Tinder-style Quick Swipe Deck -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Mobile / Force-Mobile Tinder-style Swipe Deck -->
+            <div id="mobile-tinder-wall" class="md:hidden border-2 border-lime/60 bg-black/90 p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
+                <span class="px-2 py-0.5 bg-lime text-black font-extrabold">MODE RAPIDE · GLISSEZ ← / →</span>
+                <span id="tinder-card-counter" class="text-zinc-300 font-bold">1 / 1</span>
+              </div>
+              <div id="tinder-deck-stage" class="tinder-deck-stage">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="flex items-center justify-between gap-2 font-mono text-xs font-extrabold">
+                <button type="button" onclick="swipeTinderCard(-1)" class="flex-1 py-2.5 border border-white/25 bg-surface text-white hover:border-lime uppercase">
+                  ← PRÉCÉDENT
+                </button>
+                <button type="button" onclick="swipeTinderCard(1)" class="flex-1 py-2.5 bg-lime text-black hover:bg-white uppercase">
+                  SUIVANT →
+                </button>
+              </div>
+            </div>
+
+            <!-- Standard Grid (Desktop + fallback) -->
+            <div id="public-wall-grid" class="hidden md:grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- Populated dynamically with approved posts only -->
+            </div>
+
+            <!-- Dedicated Community Notes Feed ("Mots de la communauté") -->
+            <div class="border border-lime/40 bg-surface p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2">
+                <h3 class="font-display font-extrabold text-sm sm:text-base uppercase text-white">
+                  ✦ MOTS DE LA COMMUNAUTÉ KAB
+                </h3>
+                <span id="community-notes-count" class="px-2 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase">0 MOTS</span>
+              </div>
+              <div id="community-notes-list" class="divide-y divide-dashed divide-white/15">
+                <!-- Populated dynamically -->
+              </div>
             </div>
           </div>
         </div>
@@ -897,6 +952,18 @@
           <div class="lg:col-span-5 border-2 border-cobalt bg-surface p-4 sm:p-6 space-y-4 self-start">
             <form onsubmit="handleDjSubmit(event)" class="space-y-3.5">
               <div>
+                <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1.5">TYPE DE DEMANDE *</label>
+                <div class="grid grid-cols-2 gap-2 font-mono text-xs font-extrabold">
+                  <button type="button" id="dj-type-btn-playlist" onclick="setDjRequestType('playlist')" class="py-2 px-2.5 bg-cobalt text-white border border-cobalt uppercase transition">
+                    ♫ PLAYLIST DJ
+                  </button>
+                  <button type="button" id="dj-type-btn-karaoke" onclick="setDjRequestType('karaoke')" class="py-2 px-2.5 bg-black text-zinc-300 border border-white/25 hover:border-lime hover:text-white uppercase transition">
+                    🎤 KARAOKÉ
+                  </button>
+                </div>
+                <input id="dj-type-input" type="hidden" value="playlist" />
+              </div>
+              <div>
                 <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1" data-i18n="dj_song_label">TITRE DU MORCEAU *</label>
                 <input id="dj-song-input" type="text" required maxlength="80" placeholder="Ex: Super Shy" class="w-full bg-black border border-white/25 focus:border-cobalt px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none" />
               </div>
@@ -920,12 +987,31 @@
             </form>
           </div>
 
-          <div class="lg:col-span-7 border border-white/20 bg-surface p-4 sm:p-6">
-            <h3 class="font-display font-extrabold text-base sm:text-lg uppercase text-white border-b border-white/15 pb-3 mb-3" data-i18n="dj_queue_title">
-              PLAYLIST VALIDÉE PAR LA RÉGIE
-            </h3>
-            <div id="dj-approved-list" class="divide-y divide-dashed divide-white/15">
-              <!-- Populated dynamically -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- List 1: DJ Playlist -->
+            <div class="border border-white/20 bg-surface p-4 sm:p-6">
+              <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3 mb-3">
+                <h3 class="font-display font-extrabold text-base sm:text-lg uppercase text-white" data-i18n="dj_queue_title">
+                  PLAYLIST DJ // DANCEFLOOR
+                </h3>
+                <span id="dj-playlist-count" class="px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-extrabold uppercase">0 TITRES</span>
+              </div>
+              <div id="dj-approved-list" class="divide-y divide-dashed divide-white/15">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- List 2: Karaoke -->
+            <div class="border border-lime/50 bg-surface p-4 sm:p-6">
+              <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3 mb-3">
+                <h3 class="font-display font-extrabold text-base sm:text-lg uppercase text-white">
+                  🎤 LISTE KARAOKÉ // 노래방
+                </h3>
+                <span id="karaoke-list-count" class="px-2 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase">0 TITRES</span>
+              </div>
+              <div id="karaoke-approved-list" class="divide-y divide-dashed divide-white/15">
+                <!-- Populated dynamically -->
+              </div>
             </div>
           </div>
         </div>
@@ -960,10 +1046,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 border border-white/20 bg-surface p-4 sm:p-6 space-y-4">
             <h3 class="font-display font-extrabold text-base uppercase text-white border-b border-white/15 pb-2">
-              01 // CONTRÔLE DES VOTES (PRIORITAIRE SUR 21:00)
+              01 // CONTRÔLE DES VOTES (PRIORITAIRE SUR 21:30)
             </h3>
             <div class="grid grid-cols-3 gap-2 font-mono text-xs font-extrabold">
-              <button type="button" id="btn-vmode-auto" onclick="setStaffVoteMode('auto')" class="py-2.5 border border-white/25 uppercase">AUTO 21:00</button>
+              <button type="button" id="btn-vmode-auto" onclick="setStaffVoteMode('auto')" class="py-2.5 border border-white/25 uppercase">AUTO 21:30</button>
               <button type="button" id="btn-vmode-open" onclick="setStaffVoteMode('open')" class="py-2.5 border border-white/25 uppercase">OUVERT FORCÉ</button>
               <button type="button" id="btn-vmode-closed" onclick="setStaffVoteMode('closed')" class="py-2.5 border border-white/25 uppercase">CLÔTURÉ FORCÉ</button>
             </div>
@@ -1055,10 +1141,14 @@
             <h3 class="font-display font-extrabold text-base uppercase text-white border-b border-white/15 pb-2">
               05 // CONTRÔLE KARAOKÉ / DJ (<span id="staff-pending-dj-count" class="text-lime">0</span> EN ATTENTE)
             </h3>
-            <form onsubmit="handleStaffDjAdd(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-black p-2.5 border border-white/15 font-mono text-xs">
+            <form onsubmit="handleStaffDjAdd(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-black p-2.5 border border-white/15 font-mono text-xs">
+              <select id="staff-dj-mode" class="bg-surface border border-white/25 px-2 py-1.5 text-white">
+                <option value="playlist">PLAYLIST DJ</option>
+                <option value="karaoke">KARAOKÉ</option>
+              </select>
               <input id="staff-dj-song" type="text" required maxlength="80" placeholder="TITRE CHANSON" class="bg-surface border border-white/25 px-2.5 py-1.5 text-white" />
               <input id="staff-dj-artist" type="text" required maxlength="80" placeholder="ARTISTE" class="bg-surface border border-white/25 px-2.5 py-1.5 text-white" />
-              <button type="submit" class="bg-cobalt text-white font-extrabold py-1.5 uppercase hover:bg-lime hover:text-black">+ AJOUTER TITRE</button>
+              <button type="submit" class="bg-cobalt text-white font-extrabold py-1.5 uppercase hover:bg-lime hover:text-black">+ AJOUTER</button>
             </form>
             <div id="staff-dj-mod-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
           </div>
@@ -1197,6 +1287,7 @@
       </div>
 
       <div class="grid grid-cols-4 sm:flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-extrabold">
+        <button type="button" id="slide-photos-only-btn" onclick="togglePhotosOnlyMode()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-zinc-200 hover:border-lime uppercase">MUR PHOTO SEUL</button>
         <button type="button" onclick="prevSlide()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase">← PRÉC.</button>
         <button type="button" id="slide-play-btn" onclick="toggleSlidePlay()" class="px-2 sm:px-3 py-2 bg-lime text-black uppercase">PAUSE</button>
         <button type="button" onclick="nextSlide()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase">SUIV. →</button>
@@ -1227,7 +1318,7 @@
           <div class="font-mono text-[10px] leading-tight">
             <div class="font-extrabold uppercase">VOTE &amp; WALL</div>
             <div class="bg-black text-lime px-1 font-bold inline-block">SCAN ME</div>
-            <div class="text-zinc-600">21:00 CET</div>
+            <div class="text-zinc-600">21:30 CET</div>
           </div>
         </div>
       </div>
@@ -1346,15 +1437,15 @@
         <div class="border-t border-dashed border-white/25 pt-3 space-y-1.5 font-mono text-xs">
           <div class="flex items-center gap-2">
             <span class="px-1.5 py-0.5 bg-lime text-black font-extrabold text-[10px]">FR</span>
-            <span class="text-white">Scannez pour élire le Roi &amp; la Reine (jusqu'à 21:00)</span>
+            <span class="text-white">Scannez pour élire le Roi &amp; la Reine (jusqu'à 21:30)</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="px-1.5 py-0.5 bg-lime text-black font-extrabold text-[10px]">NL</span>
-            <span class="text-white">Scan om de Koning &amp; Koningin te kiezen (tot 21:00)</span>
+            <span class="text-white">Scan om de Koning &amp; Koningin te kiezen (tot 21:30)</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="px-1.5 py-0.5 bg-lime text-black font-extrabold text-[10px]">EN</span>
-            <span class="text-white">Scan to vote for King &amp; Queen (until 21:00)</span>
+            <span class="text-white">Scan to vote for King &amp; Queen (until 21:30)</span>
           </div>
         </div>
 
@@ -1392,7 +1483,7 @@
         mnav_wall: "MUR",
         mnav_agenda: "AGENDA",
         hero_about_kab: "Fondée pour rassembler les adoptés coréens en Belgique et leurs proches, l'association KAB (Korean Adoptees in Belgium) célèbre la solidarité, le partage culturel et la convivialité. Le 12 décembre 2026 à De Ark (Anvers), rejoignez-nous pour une soirée chaleureuse : rencontres communautaires, 3 bars (coréen, asiatique et belge), concours Hanbok facultatif, tombola et soirée dansante jusqu'à 02:00.",
-        countdown_label: "COURONNEMENT & CLÔTURE DES VOTES · 21:00 CET",
+        countdown_label: "COURONNEMENT & CLÔTURE DES VOTES · 21:30 CET",
         cd_days: "JOURS",
         cd_hours: "HEURES",
         cd_mins: "MIN",
@@ -1407,12 +1498,12 @@
           { time: "18:30", title: "Réception", desc: "Verre de bienvenue & photo à l'arrivée pour les hanboks" },
           { time: "19:00", title: "Discours de bienvenue", desc: "Par notre présidente Sophie Jonot" },
           { time: "19:30", title: "Dîner buffet", desc: "Bars coréen, asiatique et belge • Vins, bières et softs inclus jusqu'à 22:00" },
-          { time: "21:00", title: "Couronnement Hanbok King & Queen + Tombola", desc: "Clôture des votes à 21:00 & tirage des lots partenaires" },
+          { time: "21:30", title: "Couronnement Hanbok King & Queen + Tombola", desc: "Clôture des votes à 21:30 & tirage des lots partenaires" },
           { time: "22:00", title: "Let's Dance!", desc: "Soirée dansante • Boissons sur jetons disponibles à l'accueil" },
           { time: "02:00", title: "Fin de la soirée", desc: "Merci d'avoir célébré avec KAB !" }
         ],
         tombola_title: "CONCOURS & TOMBOLA",
-        hanbok_rule_desc: "■ Concours de Hanbok : Porter un hanbok est super, mais facultatif ! Vote ouvert jusqu'à 21:00 pour élire la Reine et le Roi de la soirée.",
+        hanbok_rule_desc: "■ Concours de Hanbok : Porter un hanbok est super, mais facultatif ! Vote ouvert jusqu'à 21:30 pour élire la Reine et le Roi de la soirée.",
         tombola_desc: "■ Tombola & Prix Hanbok : 1er Prix 2 Menus Suprématie (490 €) & 2ème Prix 2 Menus Signature (390 €) au restaurant 2★ Michelin L'Air du Temps (San Degeimbre), ateliers cuisine Ae Jin Huys / Mokja (100 €), ateliers Ongo & calligraphie Chingu, aquarelle Nanga Lebrun, livres dédicacés de Jung, CD Youn Sun Nah & 15 sacs surprises !",
         tombola_price_label: "TARIFS TICKETS :",
         social_contest_title: "CONCOURS PHOTO RÉSEAUX // #KABGALA2026",
@@ -1500,7 +1591,7 @@
         mnav_wall: "MUUR",
         mnav_agenda: "AGENDA",
         hero_about_kab: "KAB (Korean Adoptees in Belgium) brengt Koreaanse geadopteerden in België en hun dierbaren samen rond verbondenheid, cultuur en gezelligheid. Vier op 12 december 2026 mee in De Ark (Antwerpen): ontmoetingen, 3 bars (Koreaans, Aziatisch en Belgisch), optionele Hanbok-wedstrijd, tombola en dansfeest tot 02:00.",
-        countdown_label: "KRONING & SLUITING STEMMEN · 21:00 CET",
+        countdown_label: "KRONING & SLUITING STEMMEN · 21:30 CET",
         cd_days: "DAGEN",
         cd_hours: "UUR",
         cd_mins: "MIN",
@@ -1515,12 +1606,12 @@
           { time: "18:30", title: "Receptie", desc: "Welkomstdrankje & aankomstfoto voor hanboks" },
           { time: "19:00", title: "Welkomstwoord", desc: "Door onze voorzitster Sophie Jonot" },
           { time: "19:30", title: "Buffetdiner", desc: "Koreaanse, Aziatische en Belgische bars • Wijn, bier en frisdrank inbegrepen tot 22:00" },
-          { time: "21:00", title: "Kroning Hanbok King & Queen + Tombola", desc: "Sluiting van de stemming om 21:00 & prijstrekking" },
+          { time: "21:30", title: "Kroning Hanbok King & Queen + Tombola", desc: "Sluiting van de stemming om 21:30 & prijstrekking" },
           { time: "22:00", title: "Let's Dance!", desc: "Dansfeest • Drankjes met jetons verkrijgbaar aan het onthaal" },
           { time: "02:00", title: "Einde van de avond", desc: "Bedankt om samen met KAB te vieren!" }
         ],
         tombola_title: "WEDSTRIJD & TOMBOLA",
-        hanbok_rule_desc: "■ Hanbok-wedstrijd: Een hanbok dragen is geweldig, maar helemaal vrijblijvend! Stemmen kan tot 21:00 voor de Koningin en Koning van de avond.",
+        hanbok_rule_desc: "■ Hanbok-wedstrijd: Een hanbok dragen is geweldig, maar helemaal vrijblijvend! Stemmen kan tot 21:30 voor de Koningin en Koning van de avond.",
         tombola_desc: "■ Tombola: Maak kans op een waardebon voor een 2★ Michelin-restaurant (L'Air du Temps · San Degeimbre), een kimchi-workshop en andere verrassingen!",
         tombola_price_label: "TICKETPRIJZEN:",
         social_contest_title: "SOCIAL MEDIA FOTOWEDSTRIJD // #KABGALA2026",
@@ -1608,7 +1699,7 @@
         mnav_wall: "WALL",
         mnav_agenda: "AGENDA",
         hero_about_kab: "Founded to bring together Korean adoptees in Belgium and their loved ones, KAB (Korean Adoptees in Belgium) celebrates community, cultural sharing, and warmth. On December 12, 2026 at De Ark (Antwerp), join us for an unforgettable evening: community connections, 3 bars (Korean, Asian & Belgian), optional Hanbok contest, raffle, and dancing until 02:00.",
-        countdown_label: "CROWNING & VOTING CLOSES · 21:00 CET",
+        countdown_label: "CROWNING & VOTING CLOSES · 21:30 CET",
         cd_days: "DAYS",
         cd_hours: "HOURS",
         cd_mins: "MIN",
@@ -1623,12 +1714,12 @@
           { time: "18:30", title: "Reception", desc: "Welcome drink & arrival photo for hanboks" },
           { time: "19:00", title: "Welcome Speech", desc: "By our president Sophie Jonot" },
           { time: "19:30", title: "Buffet Dinner", desc: "Korean, Asian & Belgian bars • Wines, beers & soft drinks included until 22:00" },
-          { time: "21:00", title: "Hanbok King & Queen Crowning + Raffle", desc: "Voting closes at 21:00 & raffle prize draw" },
+          { time: "21:30", title: "Hanbok King & Queen Crowning + Raffle", desc: "Voting closes at 21:30 & raffle prize draw" },
           { time: "22:00", title: "Let's Dance!", desc: "Dance party • Drink tokens available at the reception desk" },
           { time: "02:00", title: "End of the Evening", desc: "Thank you for celebrating with KAB!" }
         ],
         tombola_title: "CONTEST & RAFFLE",
-        hanbok_rule_desc: "■ Hanbok Contest: Wearing a hanbok is awesome, yet completely optional! Voting is open until 21:00 to crown our King & Queen.",
+        hanbok_rule_desc: "■ Hanbok Contest: Wearing a hanbok is awesome, yet completely optional! Voting is open until 21:30 to crown our King & Queen.",
         tombola_desc: "■ Raffle: Try your luck to win a voucher for a 2★ Michelin restaurant (L'Air du Temps · San Degeimbre), a kimchi workshop, and more partner surprises!",
         tombola_price_label: "TICKET PRICES:",
         social_contest_title: "SOCIAL PHOTO CONTEST // #KABGALA2026",
@@ -1814,7 +1905,7 @@
     const STORAGE_KEY = "KAB_GALA_2026_STATE_V1";
     const DEVICE_VOTE_KEY = "KAB_GALA_2026_DEVICE_VOTES";
     const STAFF_PIN = "2026";
-    const GALA_TARGET_ISO = "2026-12-12T21:00:00+01:00";
+    const GALA_TARGET_ISO = "2026-12-12T21:30:00+01:00";
 
     // Configuration officielle du projet Firebase KAB Gala '26
     const FIREBASE_CONFIG = (() => {
@@ -1977,7 +2068,7 @@
     }
 
     /* ============================================================
-       4. VOTING OPEN/CLOSED LOGIC (MANUAL OVERRIDE > 21:00 CLOCK)
+       4. VOTING OPEN/CLOSED LOGIC (MANUAL OVERRIDE > 21:30 CLOCK)
        ============================================================ */
     function isVotingOpen() {
       if (appState.voteMode === "open") return true;
@@ -2068,7 +2159,7 @@
     }
 
     /* ============================================================
-       6. COUNTDOWN TIMER TO 12/12/2026 21:00 CET
+       6. COUNTDOWN TIMER TO 12/12/2026 21:30 CET
        ============================================================ */
     function updateCountdown() {
       const targetMs = new Date(GALA_TARGET_ISO).getTime();
@@ -2089,7 +2180,7 @@
       const dict = I18N[currentLang];
       const pill = document.getElementById("vote-status-pill");
       const banner = document.getElementById("vote-state-banner");
-      const modeTag = appState.voteMode === "open" ? "OUVERT FORCÉ" : appState.voteMode === "closed" ? "CLÔTURÉ FORCÉ" : "AUTO 21:00";
+      const modeTag = appState.voteMode === "open" ? "OUVERT FORCÉ" : appState.voteMode === "closed" ? "CLÔTURÉ FORCÉ" : "AUTO 21:30";
 
       if (open) {
         pill.textContent = `${modeTag} · ${dict.status_open}`;
@@ -2630,11 +2721,192 @@
       showToast("Merci ! Votre envoi est en attente de validation par le Staff.");
     }
 
+    const DEVICE_LIKES_KEY = "KAB_GALA_2026_DEVICE_LIKES";
+    let deviceLikes = (() => {
+      try {
+        const raw = localStorage.getItem(DEVICE_LIKES_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    })();
+
+    function saveDeviceLikes() {
+      try {
+        localStorage.setItem(DEVICE_LIKES_KEY, JSON.stringify(deviceLikes));
+      } catch (e) {}
+    }
+
+    async function toggleWallLike(postId) {
+      const post = (appState.wallPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      const alreadyLiked = Boolean(deviceLikes[postId]);
+      const currentLikes = Number(post.likes || 0);
+      const nextLikes = alreadyLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+
+      deviceLikes[postId] = !alreadyLiked;
+      post.likes = nextLikes;
+      saveDeviceLikes();
+      saveState();
+
+      if (window.KAB_FB && window.KAB_FB.db && post.id && !String(post.id).startsWith("w_")) {
+        try {
+          const { db, doc, updateDoc } = window.KAB_FB;
+          await updateDoc(doc(db, "wallPosts", post.id), { likes: nextLikes });
+        } catch (err) {
+          console.error("Erreur sync like wallPosts:", err);
+        }
+      }
+    }
+
+    let tinderWallIndex = 0;
+
+    function swipeTinderCard(dir) {
+      const approved = appState.wallPosts.filter((p) => p.approved === true);
+      if (approved.length <= 1) return;
+      tinderWallIndex = (tinderWallIndex + (dir >= 0 ? 1 : -1) + approved.length) % approved.length;
+      renderTinderDeck(approved);
+    }
+
+    function renderTinderDeck(approved) {
+      const stage = document.getElementById("tinder-deck-stage");
+      const counter = document.getElementById("tinder-card-counter");
+      if (!stage || !counter) return;
+
+      if (!approved || approved.length === 0) {
+        counter.textContent = "0 / 0";
+        stage.innerHTML = `<div class="h-full border border-dashed border-white/20 flex items-center justify-center p-6 text-center font-mono text-xs text-zinc-400">AUCUNE PUBLICATION VALIDÉE POUR LE MOMENT.</div>`;
+        return;
+      }
+
+      if (tinderWallIndex >= approved.length) tinderWallIndex = 0;
+      counter.textContent = `${tinderWallIndex + 1} / ${approved.length}`;
+
+      const visibleCards = [];
+      const countToShow = Math.min(3, approved.length);
+      for (let offset = countToShow - 1; offset >= 0; offset--) {
+        const idx = (tinderWallIndex + offset) % approved.length;
+        visibleCards.push({ post: approved[idx], offset });
+      }
+
+      stage.innerHTML = visibleCards
+        .map(({ post, offset }) => {
+          const isTop = offset === 0;
+          const scale = 1 - offset * 0.04;
+          const translateY = offset * 10;
+          const opacity = offset === 0 ? 1 : offset === 1 ? 0.82 : 0.55;
+          const zIndex = 30 - offset;
+          return `
+            <article data-top-card="${isTop ? "1" : "0"}"
+              style="transform: translateY(${translateY}px) scale(${scale}); opacity: ${opacity}; z-index: ${zIndex};"
+              class="tinder-card border-2 ${isTop ? "border-lime" : "border-white/20"} bg-surface flex flex-col justify-between overflow-hidden shadow-2xl">
+              ${
+                post.photo
+                  ? `<div class="h-56 w-full bg-black overflow-hidden border-b border-white/15 shrink-0">
+                      <img src="${post.photo}" alt="${escapeHtml(post.author)}" class="w-full h-full object-cover pointer-events-none" />
+                    </div>`
+                  : `<div class="px-4 pt-4">
+                      <span class="px-2 py-0.5 border border-lime/50 text-lime font-mono text-[10px] uppercase">PETIT MOT // KAB ’26</span>
+                    </div>`
+              }
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                <p class="text-xs text-zinc-100 leading-relaxed line-clamp-4">“${escapeHtml(post.message || "Souvenir en direct de De Ark !")}”</p>
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 border-t border-white/10 pt-2.5">
+                  <span class="text-lime font-bold truncate">${escapeHtml(post.author)}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="event.stopPropagation(); toggleWallLike('${escapeHtml(post.id)}')" class="px-2 py-1 border ${deviceLikes[post.id] ? "border-crimson bg-crimson text-white" : "border-white/25 bg-black text-zinc-200 hover:border-crimson"} font-extrabold uppercase transition">
+                      ♥ ${Number(post.likes || 0)}
+                    </button>
+                    <span>${escapeHtml(post.ts || "LIVE")}</span>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      const topCard = stage.querySelector('[data-top-card="1"]');
+      if (topCard && approved.length > 1) {
+        let startX = 0;
+        let currentDx = 0;
+        let dragging = false;
+
+        const onStart = (clientX) => {
+          dragging = true;
+          startX = clientX;
+          currentDx = 0;
+          topCard.classList.add("is-dragging");
+        };
+
+        const onMove = (clientX) => {
+          if (!dragging) return;
+          currentDx = clientX - startX;
+          const rot = Math.max(-14, Math.min(14, currentDx * 0.06));
+          topCard.style.transform = `translateX(${currentDx}px) rotate(${rot}deg)`;
+        };
+
+        const onEnd = () => {
+          if (!dragging) return;
+          dragging = false;
+          topCard.classList.remove("is-dragging");
+          if (Math.abs(currentDx) > 65) {
+            const dir = currentDx < 0 ? 1 : -1;
+            topCard.style.transform = `translateX(${currentDx < 0 ? -420 : 420}px) rotate(${currentDx < 0 ? -18 : 18}deg)`;
+            topCard.style.opacity = "0";
+            setTimeout(() => swipeTinderCard(dir), 160);
+          } else {
+            topCard.style.transform = "translateY(0px) scale(1)";
+          }
+        };
+
+        topCard.addEventListener("touchstart", (e) => {
+          if (e.touches && e.touches[0]) onStart(e.touches[0].clientX);
+        }, { passive: true });
+        topCard.addEventListener("touchmove", (e) => {
+          if (e.touches && e.touches[0]) onMove(e.touches[0].clientX);
+        }, { passive: true });
+        topCard.addEventListener("touchend", onEnd, { passive: true });
+
+        topCard.addEventListener("mousedown", (e) => onStart(e.clientX));
+        window.addEventListener("mousemove", (e) => { if (dragging) onMove(e.clientX); });
+        window.addEventListener("mouseup", () => { if (dragging) onEnd(); });
+      }
+    }
+
+    function renderCommunityNotes(approved) {
+      const notesList = document.getElementById("community-notes-list");
+      const notesCount = document.getElementById("community-notes-count");
+      const notes = (approved || []).filter((p) => p && String(p.message || "").trim().length > 0);
+      if (notesCount) notesCount.textContent = `${notes.length} MOT${notes.length > 1 ? "S" : ""}`;
+      if (!notesList) return;
+      if (notes.length === 0) {
+        notesList.innerHTML = `<div class="py-4 text-center font-mono text-xs text-zinc-400">AUCUN PETIT MOT PUBLIÉ POUR LE MOMENT.</div>`;
+        return;
+      }
+      notesList.innerHTML = notes
+        .map(
+          (n) => `
+          <div class="py-3 flex items-start justify-between gap-3">
+            <div class="min-w-0 space-y-1">
+              <p class="text-xs sm:text-sm text-zinc-100 leading-relaxed">“${escapeHtml(n.message)}”</p>
+              <div class="font-mono text-[11px] text-lime font-bold">— ${escapeHtml(n.author)} <span class="text-zinc-500 font-normal">· ${escapeHtml(n.ts || "LIVE")}</span></div>
+            </div>
+            <button type="button" onclick="toggleWallLike('${escapeHtml(n.id)}')" class="px-2 py-1 border ${deviceLikes[n.id] ? "border-crimson bg-crimson text-white" : "border-white/25 bg-black text-zinc-200 hover:border-crimson"} font-mono text-[11px] font-extrabold uppercase shrink-0 transition">
+              ♥ ${Number(n.likes || 0)}
+            </button>
+          </div>`
+        )
+        .join("");
+    }
+
     function renderPublicWall() {
       const approved = appState.wallPosts.filter((p) => p.approved === true);
       document.getElementById("approved-wall-count").textContent = approved.length;
+      renderTinderDeck(approved);
+      renderCommunityNotes(approved);
 
       const grid = document.getElementById("public-wall-grid");
+      if (!grid) return;
       if (approved.length === 0) {
         grid.innerHTML = `<div class="col-span-full border border-dashed border-white/20 p-8 text-center font-mono text-xs text-zinc-400">AUCUNE PUBLICATION VALIDÉE POUR LE MOMENT.</div>`;
         return;
@@ -2655,9 +2927,14 @@
             }
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
               <p class="text-xs sm:text-sm text-zinc-100 leading-relaxed">“${escapeHtml(post.message || "Souvenir en direct de De Ark !")}”</p>
-              <div class="flex items-center justify-between font-mono text-[11px] text-zinc-400 border-t border-white/10 pt-2.5">
-                <span class="text-lime font-bold">${escapeHtml(post.author)}</span>
-                <span>${post.ts || "LIVE"}</span>
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 border-t border-white/10 pt-2.5">
+                <span class="text-lime font-bold truncate">${escapeHtml(post.author)}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="toggleWallLike('${escapeHtml(post.id)}')" class="px-2 py-1 border ${deviceLikes[post.id] ? "border-crimson bg-crimson text-white" : "border-white/25 bg-black text-zinc-200 hover:border-crimson"} font-extrabold uppercase transition">
+                    ♥ ${Number(post.likes || 0)}
+                  </button>
+                  <span>${post.ts || "LIVE"}</span>
+                </div>
               </div>
             </div>
           </article>`
@@ -2668,11 +2945,37 @@
     /* ============================================================
        11. KARAOKÉ / DJ BOX
        ============================================================ */
+    function setDjRequestType(reqType) {
+      const hiddenInp = document.getElementById("dj-type-input");
+      const pBtn = document.getElementById("dj-type-btn-playlist");
+      const kBtn = document.getElementById("dj-type-btn-karaoke");
+      const mode = reqType === "karaoke" ? "karaoke" : "playlist";
+      if (hiddenInp) hiddenInp.value = mode;
+      if (pBtn) {
+        const isP = mode === "playlist";
+        pBtn.className = `py-2 px-2.5 ${isP ? "bg-cobalt text-white border-cobalt" : "bg-black text-zinc-300 border-white/25 hover:border-lime hover:text-white"} border font-mono text-xs font-extrabold uppercase transition`;
+      }
+      if (kBtn) {
+        const isK = mode === "karaoke";
+        kBtn.className = `py-2 px-2.5 ${isK ? "bg-lime text-black border-lime" : "bg-black text-zinc-300 border-white/25 hover:border-lime hover:text-white"} border font-mono text-xs font-extrabold uppercase transition`;
+      }
+    }
+
+    function detectDjMode(item) {
+      if (item && item.mode === "karaoke") return "karaoke";
+      if (item && item.mode === "playlist") return "playlist";
+      const txt = `${item && item.dedication ? item.dedication : ""} ${item && item.song ? item.song : ""}`.toLowerCase();
+      if (txt.includes("karaok") || txt.includes("노래방") || txt.includes("noraebang")) return "karaoke";
+      return "playlist";
+    }
+
     async function handleDjSubmit(e) {
       e.preventDefault();
       const song = document.getElementById("dj-song-input").value.trim();
       const artist = document.getElementById("dj-artist-input").value.trim();
       const dedication = document.getElementById("dj-dedication-input").value.trim();
+      const modeInp = document.getElementById("dj-type-input");
+      const mode = modeInp && modeInp.value === "karaoke" ? "karaoke" : "playlist";
 
       if (!song || !artist) return;
 
@@ -2681,6 +2984,7 @@
         song,
         artist,
         dedication,
+        mode,
         approved: true
       };
 
@@ -2691,6 +2995,7 @@
             song,
             artist,
             dedication,
+            mode,
             approved: true,
             uid: window.KAB_FB.uid,
             createdAt: serverTimestamp()
@@ -2706,36 +3011,108 @@
       }
 
       e.target.reset();
-      showToast(`Chanson ajoutée à la playlist : ${song} ✓`);
+      setDjRequestType(mode);
+      showToast(mode === "karaoke" ? `Titre ajouté au Karaoké : ${song} ✓` : `Titre ajouté à la playlist DJ : ${song} ✓`);
     }
 
-    function renderDjQueue() {
-      const approved = (appState.djRequests || []).filter((d) => d && d.approved === true && (d.song || d.title));
-      const list = document.getElementById("dj-approved-list");
+    const DEVICE_DJ_LIKES_KEY = "KAB_GALA_2026_DEVICE_DJ_LIKES";
+    let deviceDjLikes = (() => {
+      try {
+        const raw = localStorage.getItem(DEVICE_DJ_LIKES_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    })();
+
+    function saveDeviceDjLikes() {
+      try {
+        localStorage.setItem(DEVICE_DJ_LIKES_KEY, JSON.stringify(deviceDjLikes));
+      } catch (e) {}
+    }
+
+    async function toggleDjLike(reqId) {
+      const item = (appState.djRequests || []).find((d) => d && d.id === reqId);
+      if (!item) return;
+      const alreadyLiked = Boolean(deviceDjLikes[reqId]);
+      const currentLikes = Number(item.likes || 0);
+      const nextLikes = alreadyLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+
+      deviceDjLikes[reqId] = !alreadyLiked;
+      item.likes = nextLikes;
+      saveDeviceDjLikes();
+      saveState();
+
+      if (window.KAB_FB && window.KAB_FB.db && item.id && !String(item.id).startsWith("dj_") && !String(item.id).startsWith("d")) {
+        try {
+          const { db, doc, updateDoc } = window.KAB_FB;
+          await updateDoc(doc(db, "djRequests", item.id), { likes: nextLikes });
+        } catch (err) {
+          console.error("Erreur sync like djRequests:", err);
+        }
+      }
+    }
+
+    function renderSeparateMusicList(items, containerId, countId, badgeText, badgeClass, numColorClass) {
+      const list = document.getElementById(containerId);
+      const countEl = document.getElementById(countId);
+      if (countEl) {
+        countEl.textContent = `${items.length} TITRE${items.length > 1 ? "S" : ""}`;
+      }
       if (!list) return;
-      if (approved.length === 0) {
-        list.innerHTML = `<div class="py-6 text-center font-mono text-xs text-zinc-400">LA PLAYLIST EST EN COURS DE PRÉPARATION...</div>`;
+      if (items.length === 0) {
+        list.innerHTML = `<div class="py-5 text-center font-mono text-xs text-zinc-400">AUCUN MORCEAU DANS CETTE LISTE POUR LE MOMENT.</div>`;
         return;
       }
 
-      list.innerHTML = approved
+      const sorted = [...items].sort((a, b) => Number(b.likes || 0) - Number(a.likes || 0));
+      list.innerHTML = sorted
         .map(
           (item, idx) => {
             const titleText = item.song || item.title || "Titre";
+            const liked = Boolean(deviceDjLikes[item.id]);
             return `
-          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="py-3 flex items-center justify-between gap-2.5">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="font-mono text-xs font-extrabold text-cobalt shrink-0">#${String(idx + 1).padStart(2, "0")}</span>
+              <span class="font-mono text-xs font-extrabold ${numColorClass} shrink-0">#${String(idx + 1).padStart(2, "0")}</span>
               <div class="min-w-0">
                 <div class="font-bold text-xs sm:text-sm text-white">${escapeHtml(titleText)} <span class="text-zinc-400 font-normal">— ${escapeHtml(item.artist || "")}</span></div>
                 ${item.dedication ? `<div class="font-mono text-[11px] text-lime mt-0.5">“${escapeHtml(item.dedication)}”</div>` : ""}
               </div>
             </div>
-            <span class="no-wrap-badge px-2 py-0.5 border border-cobalt/50 text-cobalt font-mono text-[10px] uppercase self-start sm:self-auto shrink-0">PLAYLIST DJ</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="toggleDjLike('${escapeHtml(item.id)}')" class="px-2.5 py-1 border ${liked ? "border-crimson bg-crimson text-white" : "border-white/25 bg-black text-zinc-200 hover:border-crimson"} font-mono text-[11px] font-extrabold uppercase transition">
+                ♥ ${Number(item.likes || 0)}
+              </button>
+              <span class="no-wrap-badge hidden sm:inline-block px-2 py-0.5 border ${badgeClass} font-mono text-[10px] uppercase">${badgeText}</span>
+            </div>
           </div>`;
           }
         )
         .join("");
+    }
+
+    function renderDjQueue() {
+      const approved = (appState.djRequests || []).filter((d) => d && d.approved === true && (d.song || d.title));
+      const playlistItems = approved.filter((d) => detectDjMode(d) !== "karaoke");
+      const karaokeItems = approved.filter((d) => detectDjMode(d) === "karaoke");
+
+      renderSeparateMusicList(
+        playlistItems,
+        "dj-approved-list",
+        "dj-playlist-count",
+        "PLAYLIST DJ",
+        "border-cobalt/50 text-cobalt",
+        "text-cobalt"
+      );
+      renderSeparateMusicList(
+        karaokeItems,
+        "karaoke-approved-list",
+        "karaoke-list-count",
+        "KARAOKÉ",
+        "border-lime/50 text-lime",
+        "text-lime"
+      );
     }
 
     /* ============================================================
@@ -2745,25 +3122,69 @@
     let slidePlaying = true;
     let slideTimer = null;
 
+    let liveWallPhotosOnly = false;
+
+    function togglePhotosOnlyMode() {
+      liveWallPhotosOnly = !liveWallPhotosOnly;
+      const btn = document.getElementById("slide-photos-only-btn");
+      if (btn) {
+        btn.classList.toggle("bg-lime", liveWallPhotosOnly);
+        btn.classList.toggle("text-black", liveWallPhotosOnly);
+        btn.classList.toggle("border-lime", liveWallPhotosOnly);
+        btn.classList.toggle("bg-surface", !liveWallPhotosOnly);
+        btn.classList.toggle("text-zinc-200", !liveWallPhotosOnly);
+        btn.textContent = liveWallPhotosOnly ? "MUR PHOTO SEUL ✓" : "MUR PHOTO SEUL";
+      }
+      slideIndex = 0;
+      renderCurrentSlide();
+      showToast(liveWallPhotosOnly ? "Live Wall : Mur Photo seul activé ✓" : "Live Wall : boucle complète activée");
+    }
+
     function buildDynamicSlideDeck() {
       const deck = [];
       const winnersMode = isLiveWallWinnersMode();
+
+      const approvedPhotos = appState.wallPosts.filter((p) => p.approved === true && p.photo).slice(0, 18);
+      const photoDeck = [];
+      for (let i = 0; i < approvedPhotos.length; i += 3) {
+        const batch = approvedPhotos.slice(i, i + 3);
+        const startNum = i + 1;
+        const endNum = i + batch.length;
+        photoDeck.push({
+          type: "guest_photo_trio",
+          label: batch.length > 1
+            ? `MUR PHOTO LIVE #${startNum}–#${endNum} // #KABGALA2026`
+            : `MUR PHOTO LIVE #${startNum} // PAR ${batch[0].author.toUpperCase()}`,
+          posts: batch
+        });
+      }
+
+      if (liveWallPhotosOnly) {
+        if (photoDeck.length > 0) return photoDeck;
+        return [{
+          type: "guest_photo_trio",
+          label: "MUR PHOTO LIVE // #KABGALA2026",
+          posts: []
+        }];
+      }
 
       deck.push({
         type: "opening",
         label: "OUVERTURE // KOREAN ADOPTEES IN BELGIUM — GALA ’26"
       });
 
-      // Slides Tombola & Lots (en début de boucle, surtout avant le tirage)
-      deck.push({
-        type: "tombola_grand",
-        label: "TOMBOLA & PRIX HANBOK // TICKETS EN VENTE À L'ACCUEIL (5 € / 20 €)"
-      });
+      // Slides Tombola & Lots (uniquement avant 21h30, sauf forçage manuel sur candidats)
+      if (!winnersMode) {
+        deck.push({
+          type: "tombola_grand",
+          label: "TOMBOLA & PRIX HANBOK // TICKETS EN VENTE À L'ACCUEIL (5 € / 20 €)"
+        });
 
-      deck.push({
-        type: "tombola_lots",
-        label: "TOMBOLA KAB ’26 // TOUS LES CADEAUX À GAGNER CE SOIR"
-      });
+        deck.push({
+          type: "tombola_lots",
+          label: "TOMBOLA KAB ’26 // TOUS LES CADEAUX À GAGNER CE SOIR"
+        });
+      }
 
       if (winnersMode) {
         // Après 21h30 : on diffuse le Roi et la Reine élus et plus les candidats
@@ -2786,19 +3207,7 @@
         });
       }
 
-      const approvedPhotos = appState.wallPosts.filter((p) => p.approved === true && p.photo).slice(0, 18);
-      for (let i = 0; i < approvedPhotos.length; i += 3) {
-        const batch = approvedPhotos.slice(i, i + 3);
-        const startNum = i + 1;
-        const endNum = i + batch.length;
-        deck.push({
-          type: "guest_photo_trio",
-          label: batch.length > 1
-            ? `MUR PHOTO LIVE #${startNum}–#${endNum} // #KABGALA2026`
-            : `MUR PHOTO LIVE #${startNum} // PAR ${batch[0].author.toUpperCase()}`,
-          posts: batch
-        });
-      }
+      photoDeck.forEach((ps) => deck.push(ps));
 
       const approvedNotes = appState.wallPosts.filter((p) => p.approved === true && p.message);
       for (let i = 0; i < approvedNotes.length; i += 2) {
@@ -3007,7 +3416,7 @@
                   </div>
                 </div>
                 <div class="p-2.5 border border-dashed border-lime/50 font-mono text-[11px] text-lime text-center uppercase">
-                  TIRAGE AU SORT &amp; COURONNEMENT À 21:00 !
+                  TIRAGE AU SORT &amp; COURONNEMENT À 21:30 !
                 </div>
               </div>
             </div>
@@ -3148,6 +3557,10 @@
           </div>`;
       } else if (slide.type === "guest_photo_trio") {
         const posts = slide.posts || [];
+        if (posts.length === 0) {
+          stage.innerHTML = `<div class="border border-dashed border-white/25 bg-surface p-8 text-center font-mono text-xs sm:text-sm text-zinc-400">EN ATTENTE DE PHOTOS VALIDÉES SUR LE MUR LIVE (#KABGALA2026)...</div>`;
+          return;
+        }
         const gridCols = posts.length === 1
           ? "max-w-3xl mx-auto grid-cols-1"
           : posts.length === 2
@@ -3268,7 +3681,7 @@
                 SCANNEZ LE QR CODE
               </h2>
               <ul class="space-y-1.5 font-mono text-xs sm:text-sm text-zinc-200">
-                <li>■ Votez pour la Reine &amp; le Roi Hanbok (jusqu'à 21:00)</li>
+                <li>■ Votez pour la Reine &amp; le Roi Hanbok (jusqu'à 21:30)</li>
                 <li>■ Téléchargez votre Pass VIP Story 1080×1920</li>
                 <li>■ Postez vos photos &amp; petits mots sur le Mur Live</li>
                 <li>■ Retrouvez-nous sur www.k-a-b.be</li>
@@ -3615,6 +4028,8 @@
       e.preventDefault();
       const song = document.getElementById("staff-dj-song").value.trim();
       const artist = document.getElementById("staff-dj-artist").value.trim();
+      const modeSel = document.getElementById("staff-dj-mode");
+      const mode = modeSel && modeSel.value === "karaoke" ? "karaoke" : "playlist";
       if (!song || !artist) return;
 
       const newReq = {
@@ -3622,6 +4037,7 @@
         song,
         artist,
         dedication: "Sélection Régie KAB ’26",
+        mode,
         approved: true
       };
 
@@ -3632,6 +4048,7 @@
             song,
             artist,
             dedication: "Sélection Régie KAB ’26",
+            mode,
             approved: true,
             uid: window.KAB_FB.uid,
             createdAt: serverTimestamp()
@@ -3647,7 +4064,7 @@
       }
 
       e.target.reset();
-      showToast(`Titre ajouté et validé (OK) : ${song} ✓`);
+      showToast(`Titre ajouté (${mode === "karaoke" ? "Karaoké" : "Playlist DJ"}) : ${song} ✓`);
     }
 
     async function approveDjRequest(id) {
