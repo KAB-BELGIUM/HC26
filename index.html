@@ -582,7 +582,7 @@
                   <svg class="w-full h-full hidden"><use href="#kab-disco-logo-svg"/></svg>
                 </div>
               </div>
-              <div class="mt-3 px-3 py-1 border border-lime/40 bg-black font-mono text-[10px] sm:text-[11px] text-lime tracking-widest uppercase text-center">
+              <div class="mt-3 px-3 py-1 border border-lime/40 bg-black font-mono text-[10px] sm:text-[11px] text-lime tracking-widest uppercase text-center" data-i18n="hero_badge_queen_king">
                 한복 // 축제 · 1 REINE + 1 ROI
               </div>
             </div>
@@ -711,6 +711,22 @@
           </div>
         </div>
 
+        <!-- Venue / Room Code Box (shown when venueCodeRequired is enabled in Staff Console) -->
+        <div id="venue-code-gate" class="hidden border-2 border-lime bg-black p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] font-extrabold uppercase text-lime" data-i18n="venue_gate_title">ACCÈS VOTE HANBOK // CODE DE LA SALLE DE ARK</div>
+            <div id="venue-code-status-text" class="text-xs sm:text-sm text-zinc-200">
+              Entrez le code affiché sur l'écran / panneau de la salle pour débloquer votre vote au concours Hanbok.
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input id="venue-code-input" type="text" maxlength="24" data-i18n-placeholder="venue_code_placeholder" placeholder="CODE DE LA SALLE" class="bg-surface border border-white/30 focus:border-lime px-3 py-2 font-mono text-xs sm:text-sm uppercase text-white focus:outline-none w-36 sm:w-44" />
+            <button type="button" onclick="unlockVenueCode()" class="px-4 py-2 bg-lime text-black font-mono text-xs font-extrabold uppercase hover:bg-white transition" data-i18n="venue_validate_btn">
+              VALIDER
+            </button>
+          </div>
+        </div>
+
         <!-- Tie-breaker Notice (only shown when activated by Staff) -->
         <div id="tiebreaker-banner" class="hidden border-2 border-crimson bg-crimson/15 p-3.5 sm:p-4 flex items-center gap-3 font-mono text-xs sm:text-sm text-white">
           <span class="px-2 py-0.5 bg-crimson text-white font-extrabold uppercase shrink-0">VOTE ÉCLAIR</span>
@@ -720,22 +736,22 @@
         <!-- 3-Step Selector: 01 REINE / 02 ROI / 03 PASS VIP -->
         <div class="grid grid-cols-3 border border-white/20 bg-black">
           <button type="button" id="step-btn-queen" onclick="setVoteStep('queen')" class="py-3 px-1.5 sm:px-4 text-center font-mono transition border-r border-white/15 bg-crimson text-white">
-            <div class="text-[11px] sm:text-sm font-extrabold">01 // REINE</div>
+            <div class="text-[11px] sm:text-sm font-extrabold" data-i18n="step_queen">01 // REINE</div>
             <div class="text-[10px] opacity-85">여왕</div>
           </button>
           <button type="button" id="step-btn-king" onclick="setVoteStep('king')" class="py-3 px-1.5 sm:px-4 text-center font-mono transition border-r border-white/15 bg-black text-zinc-300">
-            <div class="text-[11px] sm:text-sm font-extrabold">02 // ROI</div>
+            <div class="text-[11px] sm:text-sm font-extrabold" data-i18n="step_king">02 // ROI</div>
             <div class="text-[10px] opacity-85">왕</div>
           </button>
           <button type="button" id="step-btn-pass" onclick="setVoteStep('pass')" class="py-3 px-1.5 sm:px-4 text-center font-mono transition bg-black text-zinc-300">
-            <div class="text-[11px] sm:text-sm font-extrabold">03 // PASS VIP</div>
+            <div class="text-[11px] sm:text-sm font-extrabold" data-i18n="step_pass">03 // PASS VIP</div>
             <div class="text-[10px] opacity-85">1080×1920</div>
           </button>
         </div>
 
         <!-- Filter Input -->
         <div id="candidate-search-wrapper" class="relative">
-          <input id="candidate-search-input" type="text" oninput="renderVoteCandidates()" placeholder="FILTRER PAR NUMÉRO (#01) OU PRÉNOM..." class="w-full bg-black border border-white/25 focus:border-lime px-4 py-3 font-mono text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none" />
+          <input id="candidate-search-input" type="text" oninput="renderVoteCandidates()" data-i18n-placeholder="search_cand_placeholder" placeholder="FILTRER PAR NUMÉRO (#01) OU PRÉNOM..." class="w-full bg-black border border-white/25 focus:border-lime px-4 py-3 font-mono text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none" />
         </div>
 
         <!-- Candidates Grid (Zero raw scores or percentages shown) -->
@@ -747,7 +763,7 @@
         <div id="vip-pass-panel" class="hidden border-2 border-lime bg-surface p-4 sm:p-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-6 space-y-4">
-              <span class="px-2.5 py-1 bg-lime text-black font-mono text-xs font-extrabold uppercase">SOUVENIR OFFICIEL // STORY IG</span>
+              <span class="px-2.5 py-1 bg-lime text-black font-mono text-xs font-extrabold uppercase" data-i18n="vip_badge">SOUVENIR OFFICIEL // STORY IG</span>
               <h3 class="font-display font-extrabold text-xl sm:text-3xl uppercase text-white" data-i18n="vip_title">
                 VOTRE PASS VIP OFFICIEL GALA '26
               </h3>
@@ -757,11 +773,11 @@
 
               <div class="border border-white/20 bg-black p-4 space-y-2 font-mono text-xs">
                 <div class="flex justify-between gap-2">
-                  <span class="text-crimson font-bold">01 // REINE 여왕 :</span>
+                  <span class="text-crimson font-bold" data-i18n="vip_queen_label">01 // REINE 여왕 :</span>
                   <span id="vip-selected-queen" class="text-white font-extrabold">Non sélectionné</span>
                 </div>
                 <div class="flex justify-between gap-2">
-                  <span class="text-cobalt font-bold">02 // ROI 왕 :</span>
+                  <span class="text-cobalt font-bold" data-i18n="vip_king_label">02 // ROI 왕 :</span>
                   <span id="vip-selected-king" class="text-white font-extrabold">Non sélectionné</span>
                 </div>
               </div>
@@ -770,7 +786,7 @@
                 <button type="button" onclick="downloadVipPassPng()" class="px-4 py-3 bg-lime text-black font-mono text-xs font-extrabold uppercase hover:bg-white transition" data-i18n="vip_download_btn">
                   TÉLÉCHARGER PASS VIP (PNG 1080×1920)
                 </button>
-                <button type="button" onclick="setVoteStep('queen')" class="px-4 py-3 border border-white/25 bg-black text-white font-mono text-xs uppercase hover:border-lime">
+                <button type="button" onclick="setVoteStep('queen')" class="px-4 py-3 border border-white/25 bg-black text-white font-mono text-xs uppercase hover:border-lime" data-i18n="vip_edit_votes">
                   ← MODIFIER MES VOTES
                 </button>
               </div>
@@ -813,7 +829,7 @@
             <form onsubmit="handleWallSubmit(event)" class="space-y-3.5">
               <div>
                 <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1" data-i18n="wall_name_label">VOTRE PRÉNOM / PSEUDO *</label>
-                <input id="wall-author-input" type="text" required maxlength="45" placeholder="Ex: Min-Ji &amp; Thomas" class="w-full bg-black border border-white/25 focus:border-lime px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none" />
+                <input id="wall-author-input" type="text" required maxlength="45" data-i18n-placeholder="wall_name_placeholder" placeholder="Ex: Min-Ji &amp; Thomas" class="w-full bg-black border border-white/25 focus:border-lime px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none" />
               </div>
               <div>
                 <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1" data-i18n="wall_photo_label">PHOTO (OPTIONNEL — COMPRESSION AUTO)</label>
@@ -821,7 +837,7 @@
               </div>
               <div>
                 <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1" data-i18n="wall_msg_label">VOTRE PETIT MOT POUR LA COMMUNAUTÉ KAB</label>
-                <textarea id="wall-message-input" rows="3" maxlength="240" placeholder="Un souvenir, un merci, une dédicace..." class="w-full bg-black border border-white/25 focus:border-lime px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"></textarea>
+                <textarea id="wall-message-input" rows="3" maxlength="240" data-i18n-placeholder="wall_msg_placeholder" placeholder="Un souvenir, un merci, une dédicace..." class="w-full bg-black border border-white/25 focus:border-lime px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"></textarea>
               </div>
               <p class="font-mono text-[11px] text-zinc-400" data-i18n="wall_mod_note">
                 ■ Modération active : votre publication apparaîtra dès validation par le Staff.
@@ -840,17 +856,17 @@
             <!-- Mobile / Force-Mobile Tinder-style Swipe Deck -->
             <div id="mobile-tinder-wall" class="md:hidden border-2 border-lime/60 bg-black/90 p-3.5 space-y-3">
               <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
-                <span class="px-2 py-0.5 bg-lime text-black font-extrabold">MODE RAPIDE · GLISSEZ ← / →</span>
+                <span class="px-2 py-0.5 bg-lime text-black font-extrabold" data-i18n="wall_swipe_hint">MODE RAPIDE · GLISSEZ ← / →</span>
                 <span id="tinder-card-counter" class="text-zinc-300 font-bold">1 / 1</span>
               </div>
               <div id="tinder-deck-stage" class="tinder-deck-stage">
                 <!-- Populated dynamically -->
               </div>
               <div class="flex items-center justify-between gap-2 font-mono text-xs font-extrabold">
-                <button type="button" onclick="swipeTinderCard(-1)" class="flex-1 py-2.5 border border-white/25 bg-surface text-white hover:border-lime uppercase">
+                <button type="button" onclick="swipeTinderCard(-1)" class="flex-1 py-2.5 border border-white/25 bg-surface text-white hover:border-lime uppercase" data-i18n="btn_prev">
                   ← PRÉCÉDENT
                 </button>
-                <button type="button" onclick="swipeTinderCard(1)" class="flex-1 py-2.5 bg-lime text-black hover:bg-white uppercase">
+                <button type="button" onclick="swipeTinderCard(1)" class="flex-1 py-2.5 bg-lime text-black hover:bg-white uppercase" data-i18n="btn_next">
                   SUIVANT →
                 </button>
               </div>
@@ -864,7 +880,7 @@
             <!-- Dedicated Community Notes Feed ("Mots de la communauté") -->
             <div class="border border-lime/40 bg-surface p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2">
-                <h3 class="font-display font-extrabold text-sm sm:text-base uppercase text-white">
+                <h3 class="font-display font-extrabold text-sm sm:text-base uppercase text-white" data-i18n="community_notes_title">
                   ✦ MOTS DE LA COMMUNAUTÉ KAB
                 </h3>
                 <span id="community-notes-count" class="px-2 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase">0 MOTS</span>
@@ -952,12 +968,12 @@
           <div class="lg:col-span-5 border-2 border-cobalt bg-surface p-4 sm:p-6 space-y-4 self-start">
             <form onsubmit="handleDjSubmit(event)" class="space-y-3.5">
               <div>
-                <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1.5">TYPE DE DEMANDE *</label>
+                <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1.5" data-i18n="dj_type_label">TYPE DE DEMANDE *</label>
                 <div class="grid grid-cols-2 gap-2 font-mono text-xs font-extrabold">
                   <button type="button" id="dj-type-btn-playlist" onclick="setDjRequestType('playlist')" class="py-2 px-2.5 bg-cobalt text-white border border-cobalt uppercase transition">
                     ♫ PLAYLIST DJ
                   </button>
-                  <button type="button" id="dj-type-btn-karaoke" onclick="setDjRequestType('karaoke')" class="py-2 px-2.5 bg-black text-zinc-300 border border-white/25 hover:border-lime hover:text-white uppercase transition">
+                  <button type="button" id="dj-type-btn-karaoke" onclick="setDjRequestType('karaoke')" class="py-2 px-2.5 bg-black text-zinc-300 border border-white/25 hover:border-lime hover:text-white uppercase transition" data-i18n="dj_type_karaoke">
                     🎤 KARAOKÉ
                   </button>
                 </div>
@@ -973,7 +989,7 @@
               </div>
               <div>
                 <label class="block font-mono text-[11px] text-zinc-300 uppercase mb-1" data-i18n="dj_dedication_label">VOTRE PRÉNOM &amp; DÉDICACE</label>
-                <input id="dj-dedication-input" type="text" maxlength="120" placeholder="Ex: Pour la table #4 !" class="w-full bg-black border border-white/25 focus:border-cobalt px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none" />
+                <input id="dj-dedication-input" type="text" maxlength="120" data-i18n-placeholder="dj_dedication_placeholder" placeholder="Ex: Pour la table #4 !" class="w-full bg-black border border-white/25 focus:border-cobalt px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none" />
               </div>
               <p class="font-mono text-[11px] text-zinc-400" data-i18n="dj_mod_note">
                 ■ Propositions transmises au DJ après validation Staff.
@@ -1004,7 +1020,7 @@
             <!-- List 2: Karaoke -->
             <div class="border border-lime/50 bg-surface p-4 sm:p-6">
               <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3 mb-3">
-                <h3 class="font-display font-extrabold text-base sm:text-lg uppercase text-white">
+                <h3 class="font-display font-extrabold text-base sm:text-lg uppercase text-white" data-i18n="karaoke_queue_title">
                   🎤 LISTE KARAOKÉ // 노래방
                 </h3>
                 <span id="karaoke-list-count" class="px-2 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase">0 TITRES</span>
@@ -1067,6 +1083,19 @@
                 <button type="button" id="btn-lwphase-auto" onclick="setLiveWallPhase('auto')" class="py-2 border border-white/25 uppercase">AUTO 21:30</button>
                 <button type="button" id="btn-lwphase-contestants" onclick="setLiveWallPhase('contestants')" class="py-2 border border-white/25 uppercase">CANDIDATS</button>
                 <button type="button" id="btn-lwphase-winners" onclick="setLiveWallPhase('winners')" class="py-2 border border-white/25 uppercase">ROI &amp; REINE</button>
+              </div>
+            </div>
+
+            <div class="border border-white/15 bg-black p-3 font-mono text-xs space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-zinc-300 font-bold uppercase">CODE SALLE VOTE HANBOK :</span>
+                <button type="button" id="btn-toggle-venue-code" onclick="toggleVenueCodeGate()" class="px-3 py-1 border border-white/25 font-extrabold uppercase">
+                  DÉSACTIVÉ
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+                <span>Code actif : <strong id="staff-venue-code-val" class="text-lime">HANBOK</strong></span>
+                <span>Demandé uniquement pour le vote Hanbok</span>
               </div>
             </div>
 
@@ -1187,7 +1216,7 @@
 
           <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
             <a href="https://www.k-a-b.be/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 min-h-[40px] inline-flex items-center bg-lime text-black font-extrabold hover:bg-white transition">
-              SITE OFFICIEL · K-A-B.BE ↗
+              <span data-i18n="footer_official_site">SITE OFFICIEL · K-A-B.BE ↗</span>
             </a>
             <a href="https://www.instagram.com/korean_adoptees_in_belgium/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 min-h-[40px] inline-flex items-center border border-white/25 bg-black text-white hover:border-lime hover:text-lime transition">
               INSTAGRAM ↗
@@ -1287,12 +1316,12 @@
       </div>
 
       <div class="grid grid-cols-4 sm:flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-extrabold">
-        <button type="button" id="slide-photos-only-btn" onclick="togglePhotosOnlyMode()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-zinc-200 hover:border-lime uppercase">MUR PHOTO SEUL</button>
-        <button type="button" onclick="prevSlide()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase">← PRÉC.</button>
+        <button type="button" id="slide-photos-only-btn" onclick="togglePhotosOnlyMode()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-zinc-200 hover:border-lime uppercase" data-i18n="lw_photos_only">MUR PHOTO SEUL</button>
+        <button type="button" onclick="prevSlide()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase" data-i18n="lw_prev">← PRÉC.</button>
         <button type="button" id="slide-play-btn" onclick="toggleSlidePlay()" class="px-2 sm:px-3 py-2 bg-lime text-black uppercase">PAUSE</button>
-        <button type="button" onclick="nextSlide()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase">SUIV. →</button>
-        <button type="button" onclick="toggleFullscreen()" class="hide-in-mobile-mode hidden sm:inline-flex px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase">PLEIN ÉCRAN</button>
-        <button type="button" onclick="closeSlideshow()" class="px-2 sm:px-3 py-2 border border-crimson bg-crimson/15 text-crimson hover:bg-crimson hover:text-white uppercase">✕ FERMER</button>
+        <button type="button" onclick="nextSlide()" class="px-2 sm:px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase" data-i18n="lw_next">SUIV. →</button>
+        <button type="button" onclick="toggleFullscreen()" class="hide-in-mobile-mode hidden sm:inline-flex px-3 py-2 border border-white/25 bg-surface text-white hover:border-lime uppercase" data-i18n="lw_fullscreen">PLEIN ÉCRAN</button>
+        <button type="button" onclick="closeSlideshow()" class="px-2 sm:px-3 py-2 border border-crimson bg-crimson/15 text-crimson hover:bg-crimson hover:text-white uppercase" data-i18n="btn_close">✕ FERMER</button>
       </div>
     </div>
 
@@ -1305,11 +1334,11 @@
     <div class="border-t border-white/15 bg-black/95 shrink-0">
       <div class="px-3 sm:px-6 py-2 flex items-center justify-between gap-3 border-b border-white/10">
         <div class="font-mono text-[10px] text-zinc-400 uppercase">
-          <span class="show-in-mobile-mode sm:hidden text-lime font-bold">GLISSEZ ← / → POUR NAVIGUER</span>
-          <span class="hide-in-mobile-mode hidden sm:inline">SCANNEZ LE QR CODE POUR VOTER &amp; ENVOYER VOS PHOTOS (#KABGALA2026)</span>
+          <span class="show-in-mobile-mode sm:hidden text-lime font-bold" data-i18n="lw_swipe_nav">GLISSEZ ← / → POUR NAVIGUER</span>
+          <span class="hide-in-mobile-mode hidden sm:inline" data-i18n="lw_scan_qr_hint">SCANNEZ LE QR CODE POUR VOTER &amp; ENVOYER VOS PHOTOS (#KABGALA2026)</span>
         </div>
 
-        <button type="button" onclick="closeSlideshow(); switchView('vote');" class="show-in-mobile-mode sm:hidden px-3 py-1.5 bg-lime text-black font-mono text-[11px] font-extrabold uppercase">
+        <button type="button" onclick="closeSlideshow(); switchView('vote');" class="show-in-mobile-mode sm:hidden px-3 py-1.5 bg-lime text-black font-mono text-[11px] font-extrabold uppercase" data-i18n="qa_vote">
           VOTER HANBOK →
         </button>
 
@@ -1335,13 +1364,27 @@
   <!-- ========================================================= -->
   <!-- 7. DRAMATIC 10 -> 0 REVEAL OVERLAY                        -->
   <!-- ========================================================= -->
-  <div id="reveal-overlay" class="hidden fixed inset-0 z-50 bg-black/95 tech-grid flex flex-col items-center justify-center p-4 sm:p-8 text-center">
-    <button type="button" onclick="closeRevealOverlay()" class="fixed top-4 right-4 px-3 py-1.5 border border-white/30 bg-black text-zinc-300 hover:text-white font-mono text-xs uppercase">
+  <div id="reveal-overlay" class="hidden fixed inset-0 z-50 bg-black/95 tech-grid flex flex-col items-center justify-between p-4 sm:p-8 text-center overflow-y-auto">
+    <button type="button" onclick="closeRevealOverlay()" class="fixed top-4 right-4 z-50 px-3 py-1.5 border border-white/30 bg-black text-zinc-300 hover:text-white font-mono text-xs uppercase" data-i18n="btn_close">
       ✕ FERMER
     </button>
 
-    <div class="max-w-4xl w-full space-y-6">
-      <div id="reveal-category-badge" class="inline-block px-4 py-1.5 bg-lime text-black font-mono text-xs sm:text-sm font-extrabold uppercase">
+    <!-- Top Official KAB Association Crest & Identity -->
+    <div class="flex flex-col items-center gap-2 pt-2 sm:pt-4 shrink-0">
+      <div class="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border border-dashed border-lime/60 ring-spin pointer-events-none"></div>
+        <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-lime shadow-[0_0_35px_rgba(212,255,0,0.3)] bg-black">
+          <img src="./KABgala.png" alt="Korean Adoptees in Belgium — Gala 2026" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <svg class="w-full h-full hidden"><use href="#kab-disco-logo-svg"/></svg>
+        </div>
+      </div>
+      <div class="font-display font-extrabold text-xs sm:text-base tracking-widest uppercase text-white">
+        KOREAN ADOPTEES IN BELGIUM <span class="text-lime">// GALA ’26</span>
+      </div>
+    </div>
+
+    <div class="max-w-4xl w-full space-y-5 my-auto py-4">
+      <div id="reveal-category-badge" class="inline-block px-4 py-1.5 bg-lime text-black font-mono text-xs sm:text-sm font-extrabold uppercase" data-i18n="reveal_default_badge">
         COURONNEMENT // HANBOK ’26
       </div>
 
@@ -1358,6 +1401,11 @@
       <div id="reveal-winner-stage" class="hidden">
         <!-- Populated by showFinalWinners() -->
       </div>
+    </div>
+
+    <!-- Bottom Official KAB Footer Stamp during Reveal -->
+    <div class="pb-2 font-mono text-[10px] sm:text-xs text-zinc-400 tracking-widest uppercase shrink-0">
+      WWW.K-A-B.BE · @KOREAN_ADOPTEES_IN_BELGIUM · DE ARK ANTWERP
     </div>
   </div>
 
@@ -1491,6 +1539,120 @@
         qa_vote: "VOTE HANBOK →",
         qa_wall: "MUR PHOTO →",
         qa_agenda: "AGENDA →",
+        qa_dj: "KARAOKÉ / DJ →",
+        hero_badge_queen_king: "한복 // 축제 · 1 REINE + 1 ROI",
+        venue_gate_title: "ACCÈS VOTE HANBOK // CODE DE LA SALLE DE ARK",
+        venue_code_placeholder: "CODE DE LA SALLE",
+        venue_validate_btn: "VALIDER",
+        venue_unlocked_msg: "✓ Code de la salle validé ({code}) — vote Hanbok débloqué sur cet appareil.",
+        venue_prompt_msg: "Entrez le code affiché sur l'écran ou l'affiche de la salle à De Ark pour voter au concours Hanbok.",
+        step_queen: "01 // REINE",
+        step_king: "02 // ROI",
+        step_pass: "03 // PASS VIP",
+        search_cand_placeholder: "FILTRER PAR NUMÉRO (#01) OU PRÉNOM...",
+        cat_queen_label: "REINE // 여왕",
+        cat_king_label: "ROI // 왕",
+        locked_btn: "VERROUILLÉ",
+        no_candidate_found: "AUCUN PARTICIPANT TROUVÉ.",
+        vip_badge: "SOUVENIR OFFICIEL // STORY IG",
+        vip_queen_label: "01 // REINE 여왕 :",
+        vip_king_label: "02 // ROI 왕 :",
+        vip_not_selected: "Non sélectionné",
+        vip_edit_votes: "← MODIFIER MES VOTES",
+        wall_name_placeholder: "Ex: Min-Ji & Thomas",
+        wall_msg_placeholder: "Un souvenir, un merci, une dédicace...",
+        wall_swipe_hint: "MODE RAPIDE · GLISSEZ ← / →",
+        btn_prev: "← PRÉCÉDENT",
+        btn_next: "SUIVANT →",
+        btn_close: "✕ FERMER",
+        community_notes_title: "✦ MOTS DE LA COMMUNAUTÉ KAB",
+        words_count_label: "MOTS",
+        word_count_label: "MOT",
+        no_notes_yet: "AUCUN PETIT MOT PUBLIÉ POUR LE MOMENT.",
+        no_posts_yet: "AUCUNE PUBLICATION VALIDÉE POUR LE MOMENT.",
+        wall_note_badge: "PETIT MOT // KAB ’26",
+        wall_default_caption: "Souvenir en direct de De Ark !",
+        dj_type_label: "TYPE DE DEMANDE *",
+        dj_type_karaoke: "🎤 KARAOKÉ",
+        dj_dedication_placeholder: "Ex: Pour la table #4 !",
+        karaoke_queue_title: "🎤 LISTE KARAOKÉ // 노래방",
+        tracks_count_label: "TITRES",
+        track_count_label: "TITRE",
+        no_tracks_yet: "AUCUN MORCEAU DANS CETTE LISTE POUR LE MOMENT.",
+        footer_official_site: "SITE OFFICIEL · K-A-B.BE ↗",
+        lw_photos_only: "MUR PHOTO SEUL",
+        lw_photos_only_active: "MUR PHOTO SEUL ✓",
+        lw_prev: "← PRÉC.",
+        lw_next: "SUIV. →",
+        lw_fullscreen: "PLEIN ÉCRAN",
+        lw_swipe_nav: "GLISSEZ ← / → POUR NAVIGUER",
+        lw_scan_qr_hint: "SCANNEZ LE QR CODE POUR VOTER & ENVOYER VOS PHOTOS (#KABGALA2026)",
+        lw_open_subtitle: "한복 콘테스트 ’26 • ÉLECTION DU ROI & DE LA REINE HANBOK • MUR PHOTO LIVE • WWW.K-A-B.BE",
+        lw_tomb_badge: "TICKETS EN VENTE À L'ACCUEIL",
+        lw_tomb_title: "GRANDS PRIX TOMBOLA & CONCOURS HANBOK",
+        lw_tomb_podium: "★ PODIUM TOMBOLA OFFICIELLE",
+        lw_tomb_1st: "1ER PRIX",
+        lw_tomb_2nd: "2ÈME PRIX",
+        lw_tomb_3rd: "3ÈME PRIX (×2)",
+        lw_tomb_menu_sup: "Bon cadeau 2 Menus Suprématie (490 €)",
+        lw_tomb_menu_sig: "Bon cadeau 2 Menus Signature (390 €)",
+        lw_tomb_air: "Restaurant 2★ Michelin L’Air du Temps by San Degeimbre",
+        lw_tomb_mokja: "2× Chèque-cadeau 100 € — Atelier cuisine Ae Jin Huys (Mokja, Gand)",
+        lw_hanbok_prizes: "♛ PRIX CONCOURS HANBOK (REINE & ROI)",
+        lw_hanbok_1st: "1ER PRIX HANBOK",
+        lw_hanbok_2nd: "2ÈME PRIX HANBOK",
+        lw_tomb_draw_time: "TIRAGE AU SORT & COURONNEMENT À 21:30 !",
+        lw_lots_badge: "TOMBOLA KAB ’26 · LOTS PARTENAIRES",
+        lw_lots_title: "ENCORE PLUS DE CADEAUX À REMPORTER CE SOIR !",
+        lw_lot_bags: "Sacs surprises KAB",
+        lw_lot_cd: "CD de la chanteuse coréenne Youn Sun Nah",
+        lw_lot_books: "Livres de la chef coréenne Ae Jin Huys (Mokja, Gand)",
+        lw_lot_ongo: "Bons-cadeaux atelier de 35 € offerts par Ongo (Ran)",
+        lw_lot_chingu: "Bon-cadeau Atelier calligraphie (4 sessions de 2h00, janv. 2027) offert par Chingu + 1 Calligraphie de l’artiste YuJeong",
+        lw_lot_nanga: "Peinture à l’aquarelle offerte par Nanga Lebrun (membre KAB)",
+        lw_lot_jung: "Collections de livres dédicacés de Jung offertes par KAB",
+        lw_royal_badge: "COURONNEMENT OFFICIEL // 한복 콘테스트 ’26",
+        lw_royal_title: "REINE & ROI HANBOK GALA ’26",
+        lw_queen_crown: "REINE HANBOK ’26 // 여왕",
+        lw_king_crown: "ROI HANBOK ’26 // 왕",
+        lw_of_votes: "DES SUFFRAGES",
+        lw_cand_queen: "CANDIDATE REINE // 여왕",
+        lw_cand_king: "CANDIDAT ROI // 왕",
+        lw_vote_for: "VOTER POUR {cand} →",
+        lw_wall_title: "MUR PHOTO LIVE // #KABGALA2026",
+        lw_wall_memories: "{count} SOUVENIRS EN DIRECT DE DE ARK",
+        lw_wall_memory_single: "1 SOUVENIR EN DIRECT DE DE ARK",
+        lw_wall_empty: "EN ATTENTE DE PHOTOS VALIDÉES SUR LE MUR LIVE (#KABGALA2026)...",
+        lw_notes_badge: "LIVRE D'OR EN DIRECT // #KABGALA2026",
+        lw_notes_title: "PETITS MOTS DE LA COMMUNAUTÉ KAB",
+        lw_sponsors_title: "MERCI À NOS PARTENAIRES & SPONSORS",
+        lw_qr_badge: "PARTICIPEZ EN DIRECT",
+        lw_qr_title: "SCANNEZ LE QR CODE",
+        lw_qr_code_line: "Votez sur place en saisissant le code :",
+        lw_qr_b1: "Votez pour la Reine & le Roi Hanbok (jusqu'à 21:30)",
+        lw_qr_b2: "Téléchargez votre Pass VIP Story 1080×1920",
+        lw_qr_b3: "Postez vos photos & petits mots sur le Mur Live",
+        lw_qr_b4: "Retrouvez-nous sur www.k-a-b.be",
+        rev_badge_queen: "COURONNEMENT // HANBOK REINE 여왕",
+        rev_badge_king: "COURONNEMENT // HANBOK ROI 왕",
+        rev_badge_couple: "COURONNEMENT // COUPLE ROYAL HANBOK ’26",
+        rev_official_res: "RÉSULTAT OFFICIEL GALA ’26",
+        reveal_default_badge: "COURONNEMENT // HANBOK ’26",
+        sync_local_label: "MODE LOCAL / DÉMO",
+        sync_live_label: "SYNCHRONISÉ EN DIRECT",
+        mode_auto_tag: "AUTO 21:30",
+        mode_open_tag: "OUVERT FORCÉ",
+        mode_closed_tag: "CLÔTURÉ FORCÉ",
+        toast_vote_closed: "Les votes sont clôturés !",
+        toast_venue_code_needed: "Entrez d'abord le code de la salle ({code}) pour voter au concours Hanbok.",
+        toast_venue_code_ok: "Code validé ! Vous pouvez voter pour le concours Hanbok ✓",
+        toast_venue_code_bad: "Code incorrect — vérifiez l'écran ou l'affiche à De Ark.",
+        toast_venue_code_empty: "Entrez le code affiché dans la salle.",
+        toast_already_voted: "Vote définitif déjà enregistré pour {label} ✓",
+        toast_queen_voted: "Reine choisie : {label} ✓ — Passage au Roi...",
+        toast_king_voted: "Roi choisi : {label} ✓ — Voici votre Pass VIP !",
+        toast_wall_pending: "Merci ! Votre envoi est en attente de validation par le Staff.",
+        toast_dj_pending: "Proposition envoyée — en attente de validation par le Staff ✓",
         qa_livewall: "LIVE WALL →",
         prog_title: "PROGRAMME DU GALA",
         schedule: [
@@ -1599,6 +1761,120 @@
         qa_vote: "HANBOK STEM →",
         qa_wall: "FOTOMUUR →",
         qa_agenda: "AGENDA →",
+        qa_dj: "KARAOKE / DJ →",
+        hero_badge_queen_king: "한복 // 축제 · 1 KONINGIN + 1 KONING",
+        venue_gate_title: "TOEGANG HANBOK STEM // ZAALCODE DE ARK",
+        venue_code_placeholder: "ZAALCODE",
+        venue_validate_btn: "BEVESTIGEN",
+        venue_unlocked_msg: "✓ Zaalcode bevestigd ({code}) — Hanbok-stem ontgrendeld op dit toestel.",
+        venue_prompt_msg: "Voer de code in die op het scherm of de poster in De Ark staat om te stemmen.",
+        step_queen: "01 // KONINGIN",
+        step_king: "02 // KONING",
+        step_pass: "03 // VIP PASS",
+        search_cand_placeholder: "FILTER OP NUMMER (#01) OF VOORNAAM...",
+        cat_queen_label: "KONINGIN // 여왕",
+        cat_king_label: "KONING // 왕",
+        locked_btn: "VERGRENDELD",
+        no_candidate_found: "GEEN DEELNEMER GEVONDEN.",
+        vip_badge: "OFFICIEEL AANDENKEN // IG STORY",
+        vip_queen_label: "01 // KONINGIN 여왕 :",
+        vip_king_label: "02 // KONING 왕 :",
+        vip_not_selected: "Niet geselecteerd",
+        vip_edit_votes: "← MIJN STEMMEN WIJZIGEN",
+        wall_name_placeholder: "Bijv: Min-Ji & Thomas",
+        wall_msg_placeholder: "Een herinnering, een bedankje, een boodschap...",
+        wall_swipe_hint: "SNELLE MODUS · SWIPE ← / →",
+        btn_prev: "← VORIGE",
+        btn_next: "VOLGENDE →",
+        btn_close: "✕ SLUITEN",
+        community_notes_title: "✦ BERICHTJES VAN DE KAB-COMMUNITY",
+        words_count_label: "BERICHTEN",
+        word_count_label: "BERICHT",
+        no_notes_yet: "NOG GEEN BERICHTJES GEPUBLICEERD.",
+        no_posts_yet: "NOG GEEN GOEDGEKEURDE BERICHTEN.",
+        wall_note_badge: "BERICHTJE // KAB ’26",
+        wall_default_caption: "Live herinnering vanuit De Ark!",
+        dj_type_label: "TYPE AANVRAAG *",
+        dj_type_karaoke: "🎤 KARAOKE",
+        dj_dedication_placeholder: "Bijv: Voor tafel #4!",
+        karaoke_queue_title: "🎤 KARAOKE LIJST // 노래방",
+        tracks_count_label: "NUMMERS",
+        track_count_label: "NUMMER",
+        no_tracks_yet: "NOG GEEN NUMMERS IN DEZE LIJST.",
+        footer_official_site: "OFFICIËLE WEBSITE · K-A-B.BE ↗",
+        lw_photos_only: "ALLEEN FOTOMUUR",
+        lw_photos_only_active: "ALLEEN FOTOMUUR ✓",
+        lw_prev: "← VORIGE",
+        lw_next: "VOLGENDE →",
+        lw_fullscreen: "VOLLEDIG SCHERM",
+        lw_swipe_nav: "SWIPE ← / → OM TE BLADEREN",
+        lw_scan_qr_hint: "SCAN DE QR-CODE OM TE STEMMEN & FOTO'S TE DELEN (#KABGALA2026)",
+        lw_open_subtitle: "한복 콘테스트 ’26 • VERKIEZING HANBOK KONING & KONINGIN • LIVE FOTOMUUR • WWW.K-A-B.BE",
+        lw_tomb_badge: "TICKETS TE KOOP AAN HET ONTHAAL",
+        lw_tomb_title: "HOOFDPRIJZEN TOMBOLA & HANBOK-WEDSTRIJD",
+        lw_tomb_podium: "★ PODIUM OFFICIËLE TOMBOLA",
+        lw_tomb_1st: "1E PRIJS",
+        lw_tomb_2nd: "2E PRIJS",
+        lw_tomb_3rd: "3E PRIJS (×2)",
+        lw_tomb_menu_sup: "Cadeaubon 2 Menu's Suprématie (€ 490)",
+        lw_tomb_menu_sig: "Cadeaubon 2 Menu's Signature (€ 390)",
+        lw_tomb_air: "2★ Michelin-restaurant L’Air du Temps by San Degeimbre",
+        lw_tomb_mokja: "2× Cadeaubon € 100 — Kookworkshop Ae Jin Huys (Mokja, Gent)",
+        lw_hanbok_prizes: "♛ PRIJZEN HANBOK-WEDSTRIJD (KONINGIN & KONING)",
+        lw_hanbok_1st: "1E PRIJS HANBOK",
+        lw_hanbok_2nd: "2E PRIJS HANBOK",
+        lw_tomb_draw_time: "PRIJSTREKKING & KRONING OM 21:30!",
+        lw_lots_badge: "TOMBOLA KAB ’26 · PARTNERPRIJZEN",
+        lw_lots_title: "NOG MEER CADEAUS TE WINNEN VANAVOND!",
+        lw_lot_bags: "KAB verrassingstassen",
+        lw_lot_cd: "CD van de Koreaanse zangeres Youn Sun Nah",
+        lw_lot_books: "Boeken van de Koreaanse chef Ae Jin Huys (Mokja, Gent)",
+        lw_lot_ongo: "Workshop-cadeaubonnen van € 35 geschonken door Ongo (Ran)",
+        lw_lot_chingu: "Cadeaubon Workshop kalligrafie (4 sessies van 2u00, jan. 2027) door Chingu + 1 Kalligrafie van kunstenares YuJeong",
+        lw_lot_nanga: "Aquarelschilderij geschonken door Nanga Lebrun (KAB-lid)",
+        lw_lot_jung: "Gesigneerde boekenreeksen van Jung geschonken door KAB",
+        lw_royal_badge: "OFFICIËLE KRONING // 한복 콘테스트 ’26",
+        lw_royal_title: "HANBOK KONINGIN & KONING GALA ’26",
+        lw_queen_crown: "HANBOK KONINGIN ’26 // 여왕",
+        lw_king_crown: "HANBOK KONING ’26 // 왕",
+        lw_of_votes: "VAN DE STEMMEN",
+        lw_cand_queen: "KANDIDAAT KONINGIN // 여왕",
+        lw_cand_king: "KANDIDAAT KONING // 왕",
+        lw_vote_for: "STEM OP {cand} →",
+        lw_wall_title: "LIVE FOTOMUUR // #KABGALA2026",
+        lw_wall_memories: "{count} HERINNERINGEN LIVE UIT DE ARK",
+        lw_wall_memory_single: "1 HERINNERING LIVE UIT DE ARK",
+        lw_wall_empty: "WACHTEN OP GOEDGEKEURDE FOTO'S OP DE LIVE WALL (#KABGALA2026)...",
+        lw_notes_badge: "LIVE GASTENBOEK // #KABGALA2026",
+        lw_notes_title: "BERICHTJES VAN DE KAB-COMMUNITY",
+        lw_sponsors_title: "DANK AAN ONZE PARTNERS & SPONSORS",
+        lw_qr_badge: "DOE LIVE MEE",
+        lw_qr_title: "SCAN DE QR-CODE",
+        lw_qr_code_line: "Stem ter plaatse met de zaalcode:",
+        lw_qr_b1: "Stem op de Hanbok Koningin & Koning (tot 21:30)",
+        lw_qr_b2: "Download je VIP Pass Story 1080×1920",
+        lw_qr_b3: "Deel je foto's & berichtjes op de Live Wall",
+        lw_qr_b4: "Bezoek ons op www.k-a-b.be",
+        rev_badge_queen: "KRONING // HANBOK KONINGIN 여왕",
+        rev_badge_king: "KRONING // HANBOK KONING 왕",
+        rev_badge_couple: "KRONING // KONINKLIJK KOPPEL HANBOK ’26",
+        rev_official_res: "OFFICIEEL RESULTAAT GALA ’26",
+        reveal_default_badge: "KRONING // HANBOK ’26",
+        sync_local_label: "LOKAAL / DEMO MODUS",
+        sync_live_label: "LIVE GESYNCHRONISEERD",
+        mode_auto_tag: "AUTO 21:30",
+        mode_open_tag: "FORCEER OPEN",
+        mode_closed_tag: "FORCEER GESLOTEN",
+        toast_vote_closed: "De stemming is gesloten!",
+        toast_venue_code_needed: "Voer eerst de zaalcode ({code}) in om voor de Hanbok-wedstrijd te stemmen.",
+        toast_venue_code_ok: "Code bevestigd! Je kan nu stemmen voor de Hanbok-wedstrijd ✓",
+        toast_venue_code_bad: "Onjuiste code — controleer het scherm of de poster in De Ark.",
+        toast_venue_code_empty: "Voer de zaalcode in.",
+        toast_already_voted: "Definitieve stem al geregistreerd voor {label} ✓",
+        toast_queen_voted: "Koningin gekozen: {label} ✓ — Door naar de Koning...",
+        toast_king_voted: "Koning gekozen: {label} ✓ — Hier is je VIP Pass!",
+        toast_wall_pending: "Bedankt! Je inzending wacht op goedkeuring door de Staff.",
+        toast_dj_pending: "Aanvraag verzonden — wacht op goedkeuring door de Staff ✓",
         qa_livewall: "LIVE WALL →",
         prog_title: "GALA PROGRAMMA",
         schedule: [
@@ -1707,6 +1983,120 @@
         qa_vote: "HANBOK VOTE →",
         qa_wall: "PHOTO WALL →",
         qa_agenda: "AGENDA →",
+        qa_dj: "KARAOKE / DJ →",
+        hero_badge_queen_king: "한복 // 축제 · 1 QUEEN + 1 KING",
+        venue_gate_title: "HANBOK VOTE ACCESS // DE ARK ROOM CODE",
+        venue_code_placeholder: "ROOM CODE",
+        venue_validate_btn: "CONFIRM",
+        venue_unlocked_msg: "✓ Room code verified ({code}) — Hanbok voting unlocked on this device.",
+        venue_prompt_msg: "Enter the code displayed on the venue screen or poster at De Ark to vote.",
+        step_queen: "01 // QUEEN",
+        step_king: "02 // KING",
+        step_pass: "03 // VIP PASS",
+        search_cand_placeholder: "FILTER BY NUMBER (#01) OR FIRST NAME...",
+        cat_queen_label: "QUEEN // 여왕",
+        cat_king_label: "KING // 왕",
+        locked_btn: "LOCKED",
+        no_candidate_found: "NO PARTICIPANT FOUND.",
+        vip_badge: "OFFICIAL KEEPSAKE // IG STORY",
+        vip_queen_label: "01 // QUEEN 여왕 :",
+        vip_king_label: "02 // KING 왕 :",
+        vip_not_selected: "Not selected",
+        vip_edit_votes: "← CHANGE MY VOTES",
+        wall_name_placeholder: "E.g.: Min-Ji & Thomas",
+        wall_msg_placeholder: "A memory, a thank-you, a shoutout...",
+        wall_swipe_hint: "QUICK MODE · SWIPE ← / →",
+        btn_prev: "← PREVIOUS",
+        btn_next: "NEXT →",
+        btn_close: "✕ CLOSE",
+        community_notes_title: "✦ NOTES FROM THE KAB COMMUNITY",
+        words_count_label: "NOTES",
+        word_count_label: "NOTE",
+        no_notes_yet: "NO NOTES PUBLISHED YET.",
+        no_posts_yet: "NO APPROVED POSTS YET.",
+        wall_note_badge: "NOTE // KAB ’26",
+        wall_default_caption: "Live memory from De Ark!",
+        dj_type_label: "REQUEST TYPE *",
+        dj_type_karaoke: "🎤 KARAOKE",
+        dj_dedication_placeholder: "E.g.: For table #4!",
+        karaoke_queue_title: "🎤 KARAOKE QUEUE // 노래방",
+        tracks_count_label: "TRACKS",
+        track_count_label: "TRACK",
+        no_tracks_yet: "NO TRACKS IN THIS LIST YET.",
+        footer_official_site: "OFFICIAL WEBSITE · K-A-B.BE ↗",
+        lw_photos_only: "PHOTO WALL ONLY",
+        lw_photos_only_active: "PHOTO WALL ONLY ✓",
+        lw_prev: "← PREV",
+        lw_next: "NEXT →",
+        lw_fullscreen: "FULLSCREEN",
+        lw_swipe_nav: "SWIPE ← / → TO BROWSE",
+        lw_scan_qr_hint: "SCAN THE QR CODE TO VOTE & SHARE YOUR PHOTOS (#KABGALA2026)",
+        lw_open_subtitle: "한복 콘테스트 ’26 • HANBOK KING & QUEEN ELECTION • LIVE PHOTO WALL • WWW.K-A-B.BE",
+        lw_tomb_badge: "TICKETS AVAILABLE AT THE RECEPTION DESK",
+        lw_tomb_title: "GRAND RAFFLE & HANBOK CONTEST PRIZES",
+        lw_tomb_podium: "★ OFFICIAL RAFFLE PODIUM",
+        lw_tomb_1st: "1ST PRIZE",
+        lw_tomb_2nd: "2ND PRIZE",
+        lw_tomb_3rd: "3RD PRIZE (×2)",
+        lw_tomb_menu_sup: "Gift Voucher: 2 Suprématie Menus (€490)",
+        lw_tomb_menu_sig: "Gift Voucher: 2 Signature Menus (€390)",
+        lw_tomb_air: "2★ Michelin Restaurant L’Air du Temps by San Degeimbre",
+        lw_tomb_mokja: "2× €100 Gift Voucher — Cooking Workshop by Ae Jin Huys (Mokja, Ghent)",
+        lw_hanbok_prizes: "♛ HANBOK CONTEST PRIZES (QUEEN & KING)",
+        lw_hanbok_1st: "1ST HANBOK PRIZE",
+        lw_hanbok_2nd: "2ND HANBOK PRIZE",
+        lw_tomb_draw_time: "RAFFLE DRAW & CROWNING AT 21:30!",
+        lw_lots_badge: "KAB ’26 RAFFLE · PARTNER PRIZES",
+        lw_lots_title: "EVEN MORE PRIZES TO WIN TONIGHT!",
+        lw_lot_bags: "KAB surprise goodie bags",
+        lw_lot_cd: "CD by Korean singer Youn Sun Nah",
+        lw_lot_books: "Cookbooks by Korean chef Ae Jin Huys (Mokja, Ghent)",
+        lw_lot_ongo: "€35 workshop gift vouchers offered by Ongo (Ran)",
+        lw_lot_chingu: "Calligraphy Workshop gift voucher (4 × 2h sessions, Jan. 2027) by Chingu + 1 Calligraphy artwork by YuJeong",
+        lw_lot_nanga: "Watercolor painting offered by Nanga Lebrun (KAB member)",
+        lw_lot_jung: "Signed book collections by Jung offered by KAB",
+        lw_royal_badge: "OFFICIAL CROWNING // 한복 콘테스트 ’26",
+        lw_royal_title: "HANBOK QUEEN & KING GALA ’26",
+        lw_queen_crown: "HANBOK QUEEN ’26 // 여왕",
+        lw_king_crown: "HANBOK KING ’26 // 왕",
+        lw_of_votes: "OF THE VOTES",
+        lw_cand_queen: "QUEEN NOMINEE // 여왕",
+        lw_cand_king: "KING NOMINEE // 왕",
+        lw_vote_for: "VOTE FOR {cand} →",
+        lw_wall_title: "LIVE PHOTO WALL // #KABGALA2026",
+        lw_wall_memories: "{count} MEMORIES LIVE FROM DE ARK",
+        lw_wall_memory_single: "1 MEMORY LIVE FROM DE ARK",
+        lw_wall_empty: "WAITING FOR APPROVED PHOTOS ON THE LIVE WALL (#KABGALA2026)...",
+        lw_notes_badge: "LIVE GUESTBOOK // #KABGALA2026",
+        lw_notes_title: "NOTES FROM THE KAB COMMUNITY",
+        lw_sponsors_title: "THANK YOU TO OUR PARTNERS & SPONSORS",
+        lw_qr_badge: "JOIN LIVE",
+        lw_qr_title: "SCAN THE QR CODE",
+        lw_qr_code_line: "Vote on site by entering the room code:",
+        lw_qr_b1: "Vote for Hanbok Queen & King (until 21:30)",
+        lw_qr_b2: "Download your 1080×1920 VIP Story Pass",
+        lw_qr_b3: "Post your photos & notes on the Live Wall",
+        lw_qr_b4: "Visit us at www.k-a-b.be",
+        rev_badge_queen: "CROWNING // HANBOK QUEEN 여왕",
+        rev_badge_king: "CROWNING // HANBOK KING 왕",
+        rev_badge_couple: "CROWNING // ROYAL COUPLE HANBOK ’26",
+        rev_official_res: "OFFICIAL GALA ’26 RESULT",
+        reveal_default_badge: "CROWNING // HANBOK ’26",
+        sync_local_label: "LOCAL / DEMO MODE",
+        sync_live_label: "SYNCED LIVE",
+        mode_auto_tag: "AUTO 21:30",
+        mode_open_tag: "FORCED OPEN",
+        mode_closed_tag: "FORCED CLOSED",
+        toast_vote_closed: "Voting is closed!",
+        toast_venue_code_needed: "First enter the room code ({code}) to vote in the Hanbok contest.",
+        toast_venue_code_ok: "Code verified! You can now vote in the Hanbok contest ✓",
+        toast_venue_code_bad: "Invalid code — check the screen or poster at De Ark.",
+        toast_venue_code_empty: "Please enter the room code.",
+        toast_already_voted: "Final vote already recorded for {label} ✓",
+        toast_queen_voted: "Queen selected: {label} ✓ — Moving to King...",
+        toast_king_voted: "King selected: {label} ✓ — Here is your VIP Pass!",
+        toast_wall_pending: "Thank you! Your post is awaiting Staff approval.",
+        toast_dj_pending: "Request sent — awaiting Staff approval ✓",
         qa_livewall: "LIVE WALL →",
         prog_title: "GALA SCHEDULE",
         schedule: [
@@ -1952,18 +2342,46 @@
       "SAVE THE DATE : KAB시다! EDITION #1 LE 06 FÉVRIER 2027 !"
     ];
 
-    const NARRATIVE_PHRASES = {
-      10: "10 — Les urnes numériques de De Ark sont officiellement scellées...",
-      9: "09 — Vérification des bulletins de toute la communauté KAB...",
-      8: "08 — L'ambiance monte d'un cran à Anvers...",
-      7: "07 — Vos votes ont départagé des tenues extraordinaires...",
-      6: "06 — Les scores se resserrent au sommet du classement...",
-      5: "05 — Roulement de tambour dans toute la salle...",
-      4: "04 — Deux silhouettes se détachent nettement ce soir...",
-      3: "03 — Le résultat final est verrouillé sur l'écran géant...",
-      2: "02 — Préparez vos plus grands applaudissements...",
-      1: "01 — Voici le couronnement officiel KAB Gala ’26 !",
-      0: "00 — FÉLICITATIONS !"
+    const NARRATIVE_PHRASES_I18N = {
+      fr: {
+        10: "10 — Les urnes numériques de De Ark sont officiellement scellées...",
+        9: "09 — Vérification des bulletins de toute la communauté KAB...",
+        8: "08 — L'ambiance monte d'un cran à Anvers...",
+        7: "07 — Vos votes ont départagé des tenues extraordinaires...",
+        6: "06 — Les scores se resserrent au sommet du classement...",
+        5: "05 — Roulement de tambour dans toute la salle...",
+        4: "04 — Deux silhouettes se détachent nettement ce soir...",
+        3: "03 — Le résultat final est verrouillé sur l'écran géant...",
+        2: "02 — Préparez vos plus grands applaudissements...",
+        1: "01 — Voici le couronnement officiel KAB Gala ’26 !",
+        0: "00 — FÉLICITATIONS !"
+      },
+      nl: {
+        10: "10 — De digitale stembussen van De Ark zijn officieel verzegeld...",
+        9: "09 — Controle van alle stemmen van de KAB-community...",
+        8: "08 — De spanning stijgt in Antwerpen...",
+        7: "07 — Jullie stemmen hebben prachtige outfits beoordeeld...",
+        6: "06 — Het blijft razend spannend aan de top...",
+        5: "05 — Tromgeroffel in de hele zaal...",
+        4: "04 — Twee silhouetten springen er vanavond duidelijk uit...",
+        3: "03 — Het eindresultaat staat vast op het grote scherm...",
+        2: "02 — Maak jullie klaar voor een daverend applaus...",
+        1: "01 — Hier is de officiële kroning van KAB Gala ’26!",
+        0: "00 — PROFICIAT!"
+      },
+      en: {
+        10: "10 — The digital ballot boxes at De Ark are officially sealed...",
+        9: "09 — Verifying votes from the entire KAB community...",
+        8: "08 — Excitement is building across Antwerp...",
+        7: "07 — Your votes judged extraordinary outfits tonight...",
+        6: "06 — Scores are neck and neck at the top...",
+        5: "05 — Drumroll across the entire hall...",
+        4: "04 — Two silhouettes stand out clearly tonight...",
+        3: "03 — The final result is locked on the big screen...",
+        2: "02 — Get ready for your loudest applause...",
+        1: "01 — Presenting the official KAB Gala ’26 crowning!",
+        0: "00 — CONGRATULATIONS!"
+      }
     };
 
     const DEFAULT_STATE = {
@@ -2070,6 +2488,72 @@
     /* ============================================================
        4. VOTING OPEN/CLOSED LOGIC (MANUAL OVERRIDE > 21:30 CLOCK)
        ============================================================ */
+    const VENUE_CODE_DEFAULT = "HANBOK";
+    const VENUE_UNLOCK_KEY = "KAB_GALA_2026_VENUE_UNLOCKED";
+
+    function getActiveVenueCode() {
+      return (appState.venueCode || VENUE_CODE_DEFAULT).trim().toUpperCase();
+    }
+
+    function isVenueCodeRequired() {
+      return Boolean(appState.venueCodeRequired);
+    }
+
+    function isVenueCodeUnlockedOnDevice() {
+      if (!isVenueCodeRequired()) return true;
+      try {
+        return sessionStorage.getItem(VENUE_UNLOCK_KEY) === getActiveVenueCode();
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function unlockVenueCode() {
+      const inp = document.getElementById("venue-code-input");
+      const typed = (inp ? inp.value : "").trim().toUpperCase();
+      if (!typed) {
+        showToast(t("toast_venue_code_empty"));
+        return;
+      }
+      if (typed === getActiveVenueCode()) {
+        try {
+          sessionStorage.setItem(VENUE_UNLOCK_KEY, typed);
+        } catch (e) {}
+        updateVenueCodeGateUi();
+        showToast(t("toast_venue_code_ok"));
+      } else {
+        showToast(t("toast_venue_code_bad"));
+      }
+    }
+
+    function updateVenueCodeGateUi() {
+      const gate = document.getElementById("venue-code-gate");
+      const statusTxt = document.getElementById("venue-code-status-text");
+      if (!gate) return;
+      const required = isVenueCodeRequired();
+      gate.classList.toggle("hidden", !required);
+      if (!required) return;
+
+      const unlocked = isVenueCodeUnlockedOnDevice();
+      if (statusTxt) {
+        statusTxt.innerHTML = unlocked
+          ? `<span class="text-lime font-bold">${escapeHtml(t("venue_unlocked_msg", { code: getActiveVenueCode() }))}</span>`
+          : escapeHtml(t("venue_prompt_msg"));
+      }
+    }
+
+    function toggleVenueCodeGate() {
+      appState.venueCode = getActiveVenueCode();
+      appState.venueCodeRequired = !appState.venueCodeRequired;
+      saveState();
+      syncGalaStateDoc();
+      showToast(
+        appState.venueCodeRequired
+          ? `Code salle Hanbok "${appState.venueCode}" ACTIVÉ`
+          : "Code salle Hanbok DÉSACTIVÉ (vote direct sans code)"
+      );
+    }
+
     function isVotingOpen() {
       if (appState.voteMode === "open") return true;
       if (appState.voteMode === "closed") return false;
@@ -2102,6 +2586,15 @@
       });
     }
 
+    function t(key, vars = {}) {
+      const dict = I18N[currentLang] || I18N.fr;
+      let str = dict[key] || I18N.fr[key] || key;
+      Object.keys(vars).forEach((k) => {
+        str = str.replaceAll(`{${k}}`, vars[k]);
+      });
+      return str;
+    }
+
     function setLang(lang) {
       if (!I18N[lang]) return;
       currentLang = lang;
@@ -2120,6 +2613,13 @@
         const key = el.dataset.i18n;
         if (dict[key]) {
           el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) {
+          el.setAttribute("placeholder", dict[key]);
         }
       });
 
@@ -2180,7 +2680,7 @@
       const dict = I18N[currentLang];
       const pill = document.getElementById("vote-status-pill");
       const banner = document.getElementById("vote-state-banner");
-      const modeTag = appState.voteMode === "open" ? "OUVERT FORCÉ" : appState.voteMode === "closed" ? "CLÔTURÉ FORCÉ" : "AUTO 21:30";
+      const modeTag = appState.voteMode === "open" ? t("mode_open_tag") : appState.voteMode === "closed" ? t("mode_closed_tag") : t("mode_auto_tag");
 
       if (open) {
         pill.textContent = `${modeTag} · ${dict.status_open}`;
@@ -2369,7 +2869,7 @@
 
       const grid = document.getElementById("candidates-grid");
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full border border-dashed border-white/20 p-8 text-center font-mono text-xs text-zinc-400">AUCUN PARTICIPANT TROUVÉ.</div>`;
+        grid.innerHTML = `<div class="col-span-full border border-dashed border-white/20 p-8 text-center font-mono text-xs text-zinc-400">${escapeHtml(t("no_candidate_found"))}</div>`;
         return;
       }
 
@@ -2393,7 +2893,7 @@
               <div class="min-w-0 flex-1">
                 <div class="font-display font-extrabold text-sm sm:text-lg uppercase text-white">${cand.name}</div>
                 <div class="font-mono text-[10px] sm:text-[11px] text-zinc-400 uppercase">
-                  ${cand.category === "queen" ? "REINE // 여왕" : "ROI // 왕"}
+                  ${cand.category === "queen" ? t("cat_queen_label") : t("cat_king_label")}
                 </div>
               </div>
 
@@ -2409,7 +2909,7 @@
                     ? "bg-zinc-900 text-zinc-500 border border-white/10 cursor-not-allowed"
                     : "bg-lime text-black hover:bg-white"
                 }">
-                ${!open ? dict.closed_btn : isVoted ? dict.voted_btn : selectedId ? "VERROUILLÉ" : dict.vote_btn}
+                ${!open ? dict.closed_btn : isVoted ? dict.voted_btn : selectedId ? t("locked_btn") : dict.vote_btn}
               </button>
             </div>
           </div>`;
@@ -2419,7 +2919,14 @@
 
     async function castVote(candidateId) {
       if (!isVotingOpen()) {
-        showToast("Les votes sont clôturés !");
+        showToast(t("toast_vote_closed"));
+        return;
+      }
+      if (!isVenueCodeUnlockedOnDevice()) {
+        updateVenueCodeGateUi();
+        const inp = document.getElementById("venue-code-input");
+        if (inp) inp.focus();
+        showToast(t("toast_venue_code_needed", { code: getActiveVenueCode() }));
         return;
       }
       const cand = appState.candidates.find((c) => c.id === candidateId);
@@ -2429,7 +2936,7 @@
       if (prevId) {
         const lockedCand = appState.candidates.find((c) => c.id === prevId);
         const label = lockedCand ? `${lockedCand.num} ${lockedCand.name}` : "ce candidat";
-        showToast(`Vote définitif déjà enregistré pour ${label} ✓`);
+        showToast(t("toast_already_voted", { label }));
         if (cand.category === "queen" && !deviceVotes.king) {
           setTimeout(() => setVoteStep("king"), 350);
         }
@@ -2460,14 +2967,14 @@
       }
 
       if (cand.category === "queen") {
-        showToast(`Reine choisie : ${cand.num} ${cand.name} ✓ — Passage au Roi...`);
+        showToast(t("toast_queen_voted", { label: `${cand.num} ${cand.name}` }));
         setTimeout(() => {
           setVoteStep("king");
           const voteSec = document.getElementById("view-vote");
           if (voteSec) voteSec.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 400);
       } else if (cand.category === "king") {
-        showToast(`Roi choisi : ${cand.num} ${cand.name} ✓ — Voici votre Pass VIP !`);
+        showToast(t("toast_king_voted", { label: `${cand.num} ${cand.name}` }));
         setTimeout(() => {
           setVoteStep("pass");
           const voteSec = document.getElementById("view-vote");
@@ -2479,6 +2986,62 @@
     /* ============================================================
        9. VIP PASS STORY CANVAS GENERATOR (1080x1920 PNG)
        ============================================================ */
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function drawCoverImage(ctx, img, x, y, w, h) {
+      const iw = img.naturalWidth || img.width || 1;
+      const ih = img.naturalHeight || img.height || 1;
+      const scale = Math.max(w / iw, h / ih);
+      const sw = w / scale;
+      const sh = h / scale;
+      const sx = Math.max(0, (iw - sw) / 2);
+      const sy = Math.max(0, (ih - sh) / 2);
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawCandidateThumb(ctx, cand, x, y, size, accentHex, placeholderLabel) {
+      ctx.save();
+      drawRoundedRectPath(ctx, x, y, size, size, 18);
+      ctx.clip();
+      ctx.fillStyle = "#08080A";
+      ctx.fillRect(x, y, size, size);
+
+      if (cand && cand._loadedPhoto) {
+        drawCoverImage(ctx, cand._loadedPhoto, x, y, size, size);
+      } else {
+        ctx.fillStyle = "#14141A";
+        ctx.fillRect(x, y, size, size);
+        const initials = cand ? cand.name.slice(0, 2).toUpperCase() : placeholderLabel;
+        ctx.font = "900 48px 'Space Grotesk', sans-serif";
+        ctx.fillStyle = accentHex;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(initials, x + size / 2, y + size / 2 - 6);
+        ctx.font = "700 16px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#A1A1AA";
+        ctx.fillText(cand ? cand.num : "HANBOK", x + size / 2, y + size - 24);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 5;
+      drawRoundedRectPath(ctx, x, y, size, size, 18);
+      ctx.stroke();
+    }
+
     function renderVipPassCanvas() {
       const canvas = document.getElementById("vip-pass-canvas");
       if (!canvas) return;
@@ -2489,36 +3052,54 @@
       const qCand = appState.candidates.find((c) => c.id === deviceVotes.queen);
       const kCand = appState.candidates.find((c) => c.id === deviceVotes.king);
 
-      document.getElementById("vip-selected-queen").textContent = qCand ? `${qCand.num} ${qCand.name}` : "Non sélectionné";
-      document.getElementById("vip-selected-king").textContent = kCand ? `${kCand.num} ${kCand.name}` : "Non sélectionné";
+      document.getElementById("vip-selected-queen").textContent = qCand ? `${qCand.num} ${qCand.name}` : t("vip_not_selected");
+      document.getElementById("vip-selected-king").textContent = kCand ? `${kCand.num} ${kCand.name}` : t("vip_not_selected");
 
-      ctx.fillStyle = "#08080A";
-      ctx.fillRect(0, 0, W, H);
+      const loadOptionalImg = (srcUrl) =>
+        new Promise((resolve) => {
+          if (!srcUrl) return resolve(null);
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = srcUrl;
+        });
 
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
-      ctx.lineWidth = 2;
-      for (let x = 0; x < W; x += 60) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (let y = 0; y < H; y += 60) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
+      const qPhotoPromise = loadOptionalImg(qCand && qCand.photo ? qCand.photo : "");
+      const kPhotoPromise = loadOptionalImg(kCand && kCand.photo ? kCand.photo : "");
+      const logoPromise = loadOptionalImg("KABgala.png");
 
-      ctx.strokeStyle = "#D4FF00";
-      ctx.lineWidth = 14;
-      ctx.strokeRect(42, 42, W - 84, H - 84);
+      Promise.all([qPhotoPromise, kPhotoPromise, logoPromise]).then(([qImg, kImg, logoImg]) => {
+        if (qCand) qCand._loadedPhoto = qImg;
+        if (kCand) kCand._loadedPhoto = kImg;
 
-      ctx.fillStyle = "#D4FF00";
-      ctx.fillRect(90, 96, W - 180, 64);
-      ctx.fillStyle = "#08080A";
-      ctx.font = "800 30px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("OFFICIAL VIP PASS // 12.12.2026 · DE ARK ANTWERP", W / 2, 138);
+        ctx.fillStyle = "#08080A";
+        ctx.fillRect(0, 0, W, H);
 
-      const drawBadgeAndRest = (imgOrNull) => {
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = 2;
+        for (let x = 0; x < W; x += 60) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y < H; y += 60) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        ctx.strokeStyle = "#D4FF00";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        ctx.fillStyle = "#D4FF00";
+        ctx.fillRect(90, 92, W - 180, 62);
+        ctx.fillStyle = "#08080A";
+        ctx.font = "800 28px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText("OFFICIAL VIP PASS // 12.12.2026 · DE ARK ANTWERP", W / 2, 132);
+
         const cx = W / 2;
-        const cy = 440;
-        const r = 210;
+        const cy = 370;
+        const r = 165;
 
         ctx.save();
         ctx.beginPath();
@@ -2526,32 +3107,21 @@
         ctx.closePath();
         ctx.clip();
 
-        if (imgOrNull) {
-          ctx.drawImage(imgOrNull, cx - r, cy - r, r * 2, r * 2);
+        if (logoImg) {
+          ctx.drawImage(logoImg, cx - r, cy - r, r * 2, r * 2);
         } else {
           ctx.fillStyle = "#08080A";
           ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
           ctx.strokeStyle = "#D4FF00";
           ctx.lineWidth = 10;
-          ctx.beginPath(); ctx.arc(cx, cy, r - 12, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = "#2B59FF";
-          ctx.lineWidth = 8;
-          ctx.beginPath(); ctx.arc(cx, cy, r - 28, 0, Math.PI * 2); ctx.stroke();
-
-          ctx.fillStyle = "#D4FF00";
-          ctx.beginPath(); ctx.arc(cx, cy - 45, 58, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx, cy, r - 10, 0, Math.PI * 2); ctx.stroke();
+          ctx.font = "900 48px 'Space Grotesk', sans-serif";
           ctx.fillStyle = "#FF1A4B";
-          ctx.beginPath(); ctx.arc(cx - 56, cy + 35, 36, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#2B59FF";
-          ctx.beginPath(); ctx.arc(cx + 48, cy + 38, 44, 0, Math.PI * 2); ctx.fill();
-
-          ctx.font = "900 54px 'Space Grotesk', sans-serif";
-          ctx.fillStyle = "#FF1A4B";
-          ctx.fillText("K", cx - 72, cy + 145);
+          ctx.fillText("K", cx - 64, cy + 120);
           ctx.fillStyle = "#FFFFFF";
-          ctx.fillText("A", cx, cy + 145);
+          ctx.fillText("A", cx, cy + 120);
           ctx.fillStyle = "#D4FF00";
-          ctx.fillText("B", cx + 72, cy + 145);
+          ctx.fillText("B", cx + 64, cy + 120);
         }
         ctx.restore();
 
@@ -2562,62 +3132,70 @@
         ctx.stroke();
 
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 58px 'Space Grotesk', sans-serif";
+        ctx.font = "800 54px 'Space Grotesk', sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("KOREAN ADOPTEES", W / 2, 745);
-        ctx.fillText("IN BELGIUM", W / 2, 810);
+        ctx.fillText("KOREAN ADOPTEES IN BELGIUM", W / 2, 615);
 
         ctx.fillStyle = "#D4FF00";
-        ctx.font = "700 30px 'JetBrains Mono', monospace";
-        ctx.fillText("GALA ’26 · WWW.K-A-B.BE", W / 2, 865);
+        ctx.font = "700 28px 'JetBrains Mono', monospace";
+        ctx.fillText("GALA ’26 · ROYAL PASS · WWW.K-A-B.BE", W / 2, 665);
 
+        // Card 01: Queen with candidate photo
         ctx.fillStyle = "#121217";
-        ctx.fillRect(100, 920, W - 200, 200);
+        ctx.fillRect(96, 720, W - 192, 245);
         ctx.strokeStyle = "#FF1A4B";
         ctx.lineWidth = 6;
-        ctx.strokeRect(100, 920, W - 200, 200);
+        ctx.strokeRect(96, 720, W - 192, 245);
+
+        drawCandidateThumb(ctx, qCand, 124, 748, 188, "#FF1A4B", "Q");
 
         ctx.textAlign = "left";
         ctx.fillStyle = "#FF1A4B";
-        ctx.font = "800 30px 'JetBrains Mono', monospace";
-        ctx.fillText("01 // HANBOK REINE 여왕", 145, 985);
+        ctx.font = "800 28px 'JetBrains Mono', monospace";
+        ctx.fillText("01 // HANBOK REINE 여왕", 342, 792);
 
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 50px 'Space Grotesk', sans-serif";
-        ctx.fillText(qCand ? `${qCand.num} ${qCand.name}` : "MON VOTE REINE", 145, 1060);
+        ctx.font = "800 46px 'Space Grotesk', sans-serif";
+        ctx.fillText(qCand ? `${qCand.num} ${qCand.name}` : "MON VOTE REINE", 342, 855);
 
+        ctx.fillStyle = "#A1A1AA";
+        ctx.font = "600 24px 'JetBrains Mono', monospace";
+        ctx.fillText(qCand && qCand.outfit ? qCand.outfit.slice(0, 42) : "Choix officiel Gala ’26", 342, 912);
+
+        // Card 02: King with candidate photo
         ctx.fillStyle = "#121217";
-        ctx.fillRect(100, 1165, W - 200, 200);
+        ctx.fillRect(96, 1005, W - 192, 245);
         ctx.strokeStyle = "#2B59FF";
         ctx.lineWidth = 6;
-        ctx.strokeRect(100, 1165, W - 200, 200);
+        ctx.strokeRect(96, 1005, W - 192, 245);
+
+        drawCandidateThumb(ctx, kCand, 124, 1033, 188, "#2B59FF", "K");
 
         ctx.fillStyle = "#5C82FF";
-        ctx.font = "800 30px 'JetBrains Mono', monospace";
-        ctx.fillText("02 // HANBOK ROI 왕", 145, 1230);
+        ctx.font = "800 28px 'JetBrains Mono', monospace";
+        ctx.fillText("02 // HANBOK ROI 왕", 342, 1077);
 
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 50px 'Space Grotesk', sans-serif";
-        ctx.fillText(kCand ? `${kCand.num} ${kCand.name}` : "MON VOTE ROI", 145, 1305);
+        ctx.font = "800 46px 'Space Grotesk', sans-serif";
+        ctx.fillText(kCand ? `${kCand.num} ${kCand.name}` : "MON VOTE ROI", 342, 1140);
+
+        ctx.fillStyle = "#A1A1AA";
+        ctx.font = "600 24px 'JetBrains Mono', monospace";
+        ctx.fillText(kCand && kCand.outfit ? kCand.outfit.slice(0, 42) : "Choix officiel Gala ’26", 342, 1197);
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#D4FF00";
         ctx.font = "800 44px 'JetBrains Mono', monospace";
-        ctx.fillText("#KABGALA2026", W / 2, 1495);
+        ctx.fillText("#KABGALA2026", W / 2, 1410);
 
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "600 28px 'JetBrains Mono', monospace";
-        ctx.fillText("@korean_adoptees_in_belgium", W / 2, 1555);
+        ctx.fillText("@korean_adoptees_in_belgium", W / 2, 1470);
 
         ctx.fillStyle = "#A1A1AA";
         ctx.font = "600 26px 'JetBrains Mono', monospace";
         ctx.fillText("DE ARK · ANTWERP · WWW.K-A-B.BE", W / 2, 1765);
-      };
-
-      const logoImg = new Image();
-      logoImg.onload = () => drawBadgeAndRest(logoImg);
-      logoImg.onerror = () => drawBadgeAndRest(null);
-      logoImg.src = "KABgala.png";
+      });
     }
 
     function downloadVipPassPng() {
@@ -2718,7 +3296,7 @@
       }
 
       e.target.reset();
-      showToast("Merci ! Votre envoi est en attente de validation par le Staff.");
+      showToast(t("toast_wall_pending"));
     }
 
     const DEVICE_LIKES_KEY = "KAB_GALA_2026_DEVICE_LIKES";
@@ -2741,8 +3319,9 @@
       const post = (appState.wallPosts || []).find((p) => p.id === postId);
       if (!post) return;
       const alreadyLiked = Boolean(deviceLikes[postId]);
+      const delta = alreadyLiked ? -1 : 1;
       const currentLikes = Number(post.likes || 0);
-      const nextLikes = alreadyLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+      const nextLikes = Math.max(0, currentLikes + delta);
 
       deviceLikes[postId] = !alreadyLiked;
       post.likes = nextLikes;
@@ -2751,8 +3330,10 @@
 
       if (window.KAB_FB && window.KAB_FB.db && post.id && !String(post.id).startsWith("w_")) {
         try {
-          const { db, doc, updateDoc } = window.KAB_FB;
-          await updateDoc(doc(db, "wallPosts", post.id), { likes: nextLikes });
+          const { db, doc, updateDoc, increment } = window.KAB_FB;
+          await updateDoc(doc(db, "wallPosts", post.id), {
+            likes: typeof increment === "function" ? increment(delta) : nextLikes
+          });
         } catch (err) {
           console.error("Erreur sync like wallPosts:", err);
         }
@@ -2775,7 +3356,7 @@
 
       if (!approved || approved.length === 0) {
         counter.textContent = "0 / 0";
-        stage.innerHTML = `<div class="h-full border border-dashed border-white/20 flex items-center justify-center p-6 text-center font-mono text-xs text-zinc-400">AUCUNE PUBLICATION VALIDÉE POUR LE MOMENT.</div>`;
+        stage.innerHTML = `<div class="h-full border border-dashed border-white/20 flex items-center justify-center p-6 text-center font-mono text-xs text-zinc-400">${escapeHtml(t("no_posts_yet"))}</div>`;
         return;
       }
 
@@ -2877,10 +3458,10 @@
       const notesList = document.getElementById("community-notes-list");
       const notesCount = document.getElementById("community-notes-count");
       const notes = (approved || []).filter((p) => p && String(p.message || "").trim().length > 0);
-      if (notesCount) notesCount.textContent = `${notes.length} MOT${notes.length > 1 ? "S" : ""}`;
+      if (notesCount) notesCount.textContent = `${notes.length} ${notes.length > 1 ? t("words_count_label") : t("word_count_label")}`;
       if (!notesList) return;
       if (notes.length === 0) {
-        notesList.innerHTML = `<div class="py-4 text-center font-mono text-xs text-zinc-400">AUCUN PETIT MOT PUBLIÉ POUR LE MOMENT.</div>`;
+        notesList.innerHTML = `<div class="py-4 text-center font-mono text-xs text-zinc-400">${escapeHtml(t("no_notes_yet"))}</div>`;
         return;
       }
       notesList.innerHTML = notes
@@ -2908,7 +3489,7 @@
       const grid = document.getElementById("public-wall-grid");
       if (!grid) return;
       if (approved.length === 0) {
-        grid.innerHTML = `<div class="col-span-full border border-dashed border-white/20 p-8 text-center font-mono text-xs text-zinc-400">AUCUNE PUBLICATION VALIDÉE POUR LE MOMENT.</div>`;
+        grid.innerHTML = `<div class="col-span-full border border-dashed border-white/20 p-8 text-center font-mono text-xs text-zinc-400">${escapeHtml(t("no_posts_yet"))}</div>`;
         return;
       }
 
@@ -2985,7 +3566,7 @@
         artist,
         dedication,
         mode,
-        approved: true
+        approved: false
       };
 
       if (window.KAB_FB && window.KAB_FB.uid) {
@@ -2996,7 +3577,7 @@
             artist,
             dedication,
             mode,
-            approved: true,
+            approved: false,
             uid: window.KAB_FB.uid,
             createdAt: serverTimestamp()
           });
@@ -3012,7 +3593,7 @@
 
       e.target.reset();
       setDjRequestType(mode);
-      showToast(mode === "karaoke" ? `Titre ajouté au Karaoké : ${song} ✓` : `Titre ajouté à la playlist DJ : ${song} ✓`);
+      showToast(t("toast_dj_pending"));
     }
 
     const DEVICE_DJ_LIKES_KEY = "KAB_GALA_2026_DEVICE_DJ_LIKES";
@@ -3035,18 +3616,21 @@
       const item = (appState.djRequests || []).find((d) => d && d.id === reqId);
       if (!item) return;
       const alreadyLiked = Boolean(deviceDjLikes[reqId]);
+      const delta = alreadyLiked ? -1 : 1;
       const currentLikes = Number(item.likes || 0);
-      const nextLikes = alreadyLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+      const nextLikes = Math.max(0, currentLikes + delta);
 
       deviceDjLikes[reqId] = !alreadyLiked;
       item.likes = nextLikes;
       saveDeviceDjLikes();
       saveState();
 
-      if (window.KAB_FB && window.KAB_FB.db && item.id && !String(item.id).startsWith("dj_") && !String(item.id).startsWith("d")) {
+      if (window.KAB_FB && window.KAB_FB.db && item.id && !String(item.id).startsWith("dj_")) {
         try {
-          const { db, doc, updateDoc } = window.KAB_FB;
-          await updateDoc(doc(db, "djRequests", item.id), { likes: nextLikes });
+          const { db, doc, updateDoc, increment } = window.KAB_FB;
+          await updateDoc(doc(db, "djRequests", item.id), {
+            likes: typeof increment === "function" ? increment(delta) : nextLikes
+          });
         } catch (err) {
           console.error("Erreur sync like djRequests:", err);
         }
@@ -3057,11 +3641,11 @@
       const list = document.getElementById(containerId);
       const countEl = document.getElementById(countId);
       if (countEl) {
-        countEl.textContent = `${items.length} TITRE${items.length > 1 ? "S" : ""}`;
+        countEl.textContent = `${items.length} ${items.length > 1 ? t("tracks_count_label") : t("track_count_label")}`;
       }
       if (!list) return;
       if (items.length === 0) {
-        list.innerHTML = `<div class="py-5 text-center font-mono text-xs text-zinc-400">AUCUN MORCEAU DANS CETTE LISTE POUR LE MOMENT.</div>`;
+        list.innerHTML = `<div class="py-5 text-center font-mono text-xs text-zinc-400">${escapeHtml(t("no_tracks_yet"))}</div>`;
         return;
       }
 
@@ -3133,7 +3717,7 @@
         btn.classList.toggle("border-lime", liveWallPhotosOnly);
         btn.classList.toggle("bg-surface", !liveWallPhotosOnly);
         btn.classList.toggle("text-zinc-200", !liveWallPhotosOnly);
-        btn.textContent = liveWallPhotosOnly ? "MUR PHOTO SEUL ✓" : "MUR PHOTO SEUL";
+        btn.textContent = liveWallPhotosOnly ? t("lw_photos_only_active") : t("lw_photos_only");
       }
       slideIndex = 0;
       renderCurrentSlide();
@@ -3209,7 +3793,7 @@
 
       photoDeck.forEach((ps) => deck.push(ps));
 
-      const approvedNotes = appState.wallPosts.filter((p) => p.approved === true && p.message);
+      const approvedNotes = appState.wallPosts.filter((p) => p.approved === true && p.message && !p.photo);
       for (let i = 0; i < approvedNotes.length; i += 2) {
         deck.push({
           type: "guest_notes",
@@ -3355,7 +3939,7 @@
                 <span class="block text-outline-white">IN BELGIUM</span>
               </h2>
               <p class="font-mono text-xs sm:text-base text-zinc-300">
-                한복 콘테스트 ’26 • ÉLECTION DU ROI &amp; DE LA REINE HANBOK • MUR PHOTO LIVE • WWW.K-A-B.BE
+                ${escapeHtml(t("lw_open_subtitle"))}
               </p>
             </div>
           </div>`;
@@ -3364,9 +3948,9 @@
           <div class="max-w-6xl w-full border-2 border-lime bg-surface p-4 sm:p-8 space-y-4 sm:space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
               <div>
-                <span class="px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">TICKETS EN VENTE À L'ACCUEIL</span>
+                <span class="px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">${escapeHtml(t("lw_tomb_badge"))}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-4xl uppercase text-white mt-1.5">
-                  GRANDS PRIX TOMBOLA &amp; CONCOURS HANBOK
+                  ${escapeHtml(t("lw_tomb_title"))}
                 </h2>
               </div>
               <div class="px-3.5 py-2 border-2 border-lime bg-black font-mono text-xs sm:text-base font-extrabold text-lime">
@@ -3378,22 +3962,22 @@
               <!-- TOMBOLA PODIUM -->
               <div class="border border-lime/60 bg-black p-4 sm:p-5 space-y-3">
                 <div class="font-mono text-xs font-extrabold text-lime uppercase border-b border-white/15 pb-2">
-                  ★ PODIUM TOMBOLA OFFICIELLE
+                  ${escapeHtml(t("lw_tomb_podium"))}
                 </div>
                 <div class="space-y-2.5 text-xs sm:text-sm">
                   <div class="p-2.5 border border-lime bg-surface">
-                    <span class="px-2 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase mr-2">1ER PRIX</span>
-                    <strong class="text-white">Bon cadeau 2 Menus Suprématie (490 €)</strong>
-                    <div class="text-zinc-400 text-xs mt-0.5">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                    <span class="px-2 py-0.5 bg-lime text-black font-mono text-[10px] font-extrabold uppercase mr-2">${escapeHtml(t("lw_tomb_1st"))}</span>
+                    <strong class="text-white">${escapeHtml(t("lw_tomb_menu_sup"))}</strong>
+                    <div class="text-zinc-400 text-xs mt-0.5">${escapeHtml(t("lw_tomb_air"))}</div>
                   </div>
                   <div class="p-2.5 border border-white/25 bg-surface">
-                    <span class="px-2 py-0.5 bg-white text-black font-mono text-[10px] font-extrabold uppercase mr-2">2ÈME PRIX</span>
-                    <strong class="text-white">Bon cadeau 2 Menus Signature (390 €)</strong>
-                    <div class="text-zinc-400 text-xs mt-0.5">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                    <span class="px-2 py-0.5 bg-white text-black font-mono text-[10px] font-extrabold uppercase mr-2">${escapeHtml(t("lw_tomb_2nd"))}</span>
+                    <strong class="text-white">${escapeHtml(t("lw_tomb_menu_sig"))}</strong>
+                    <div class="text-zinc-400 text-xs mt-0.5">${escapeHtml(t("lw_tomb_air"))}</div>
                   </div>
                   <div class="p-2.5 border border-white/20 bg-surface">
-                    <span class="px-2 py-0.5 bg-crimson text-white font-mono text-[10px] font-extrabold uppercase mr-2">3ÈME PRIX (×2)</span>
-                    <strong class="text-white">2× Chèque-cadeau 100 € — Atelier cuisine Ae Jin Huys (Mokja, Gand)</strong>
+                    <span class="px-2 py-0.5 bg-crimson text-white font-mono text-[10px] font-extrabold uppercase mr-2">${escapeHtml(t("lw_tomb_3rd"))}</span>
+                    <strong class="text-white">${escapeHtml(t("lw_tomb_mokja"))}</strong>
                   </div>
                 </div>
               </div>
@@ -3402,21 +3986,21 @@
               <div class="border border-crimson/70 bg-black p-4 sm:p-5 space-y-3 flex flex-col justify-between">
                 <div class="space-y-3">
                   <div class="font-mono text-xs font-extrabold text-crimson uppercase border-b border-white/15 pb-2">
-                    ♛ PRIX CONCOURS HANBOK (REINE &amp; ROI)
+                    ${escapeHtml(t("lw_hanbok_prizes"))}
                   </div>
                   <div class="p-3 border border-crimson bg-surface">
-                    <span class="px-2 py-0.5 bg-crimson text-white font-mono text-[10px] font-extrabold uppercase mr-2">1ER PRIX HANBOK</span>
-                    <strong class="text-white text-sm sm:text-base">Bon cadeau 2 Menus Suprématie (490 €)</strong>
-                    <div class="text-zinc-300 text-xs mt-1">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                    <span class="px-2 py-0.5 bg-crimson text-white font-mono text-[10px] font-extrabold uppercase mr-2">${escapeHtml(t("lw_hanbok_1st"))}</span>
+                    <strong class="text-white text-sm sm:text-base">${escapeHtml(t("lw_tomb_menu_sup"))}</strong>
+                    <div class="text-zinc-300 text-xs mt-1">${escapeHtml(t("lw_tomb_air"))}</div>
                   </div>
                   <div class="p-3 border border-cobalt bg-surface">
-                    <span class="px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-extrabold uppercase mr-2">2ÈME PRIX HANBOK</span>
-                    <strong class="text-white text-sm sm:text-base">Bon cadeau 2 Menus Signature (390 €)</strong>
-                    <div class="text-zinc-300 text-xs mt-1">Restaurant 2★ Michelin L’Air du Temps by San Degeimbre</div>
+                    <span class="px-2 py-0.5 bg-cobalt text-white font-mono text-[10px] font-extrabold uppercase mr-2">${escapeHtml(t("lw_hanbok_2nd"))}</span>
+                    <strong class="text-white text-sm sm:text-base">${escapeHtml(t("lw_tomb_menu_sig"))}</strong>
+                    <div class="text-zinc-300 text-xs mt-1">${escapeHtml(t("lw_tomb_air"))}</div>
                   </div>
                 </div>
                 <div class="p-2.5 border border-dashed border-lime/50 font-mono text-[11px] text-lime text-center uppercase">
-                  TIRAGE AU SORT &amp; COURONNEMENT À 21:30 !
+                  ${escapeHtml(t("lw_tomb_draw_time"))}
                 </div>
               </div>
             </div>
@@ -3426,9 +4010,9 @@
           <div class="max-w-6xl w-full border-2 border-lime bg-surface p-4 sm:p-8 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
               <div>
-                <span class="px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">TOMBOLA KAB ’26 · LOTS PARTENAIRES</span>
+                <span class="px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">${escapeHtml(t("lw_lots_badge"))}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-3xl uppercase text-white mt-1">
-                  ENCORE PLUS DE CADEAUX À REMPORTER CE SOIR !
+                  ${escapeHtml(t("lw_lots_title"))}
                 </h2>
               </div>
               <span class="px-3 py-1.5 bg-black border border-lime text-lime font-mono text-xs font-extrabold">1 = 5 € · 5 = 20 €</span>
@@ -3436,15 +4020,15 @@
 
             <div class="desktop-slide-grid grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
               <div class="bg-black border border-white/15 p-3.5 space-y-2">
-                <div><span class="text-lime font-mono font-extrabold">■ 15×</span> <strong class="text-white">Sacs surprises KAB</strong></div>
-                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">CD de la chanteuse coréenne Youn Sun Nah</strong></div>
-                <div><span class="text-lime font-mono font-extrabold">■ 3×</span> <strong class="text-white">Livres de la chef coréenne Ae Jin Huys (Mokja, Gand)</strong></div>
-                <div><span class="text-lime font-mono font-extrabold">■ 2×</span> <strong class="text-white">Bons-cadeaux atelier de 35 € offerts par Ongo (Ran)</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 15×</span> <strong class="text-white">${escapeHtml(t("lw_lot_bags"))}</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">${escapeHtml(t("lw_lot_cd"))}</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 3×</span> <strong class="text-white">${escapeHtml(t("lw_lot_books"))}</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 2×</span> <strong class="text-white">${escapeHtml(t("lw_lot_ongo"))}</strong></div>
               </div>
               <div class="bg-black border border-white/15 p-3.5 space-y-2">
-                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">Bon-cadeau Atelier calligraphie (4 sessions de 2h00, janv. 2027) offert par Chingu + 1 Calligraphie de l’artiste YuJeong</strong></div>
-                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">Peinture à l’aquarelle offerte par Nanga Lebrun (membre KAB)</strong></div>
-                <div><span class="text-lime font-mono font-extrabold">■ 2×</span> <strong class="text-white">Collections de livres dédicacés de Jung offertes par KAB</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">${escapeHtml(t("lw_lot_chingu"))}</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 1×</span> <strong class="text-white">${escapeHtml(t("lw_lot_nanga"))}</strong></div>
+                <div><span class="text-lime font-mono font-extrabold">■ 2×</span> <strong class="text-white">${escapeHtml(t("lw_lot_jung"))}</strong></div>
               </div>
             </div>
           </div>`;
@@ -3453,24 +4037,25 @@
         const kTop = getCategoryStats("king")[0];
         const renderWinnerBox = (winner, label, accentHex) => {
           if (!winner) return "";
+          const hasPhoto = Boolean(winner.photo && String(winner.photo).trim());
           return `
             <div class="border-2 bg-black p-4 sm:p-6 flex flex-col justify-between space-y-4" style="border-color:${accentHex}">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 font-mono text-xs font-extrabold uppercase text-black" style="background:${accentHex}">${label}</span>
+                <span class="px-3 py-1 font-mono text-xs font-extrabold uppercase text-black" style="background:${accentHex}">${escapeHtml(label)}</span>
                 <span class="font-mono text-2xl sm:text-4xl font-extrabold" style="color:${accentHex}">${winner.pct}%</span>
               </div>
               <div class="flex items-center gap-4">
                 <div class="w-24 h-28 sm:w-32 sm:h-36 border-2 bg-surface overflow-hidden shrink-0 flex items-center justify-center" style="border-color:${accentHex}">
                   ${
-                    winner.photo
-                      ? `<img src="${winner.photo}" alt="${escapeHtml(winner.name)}" class="w-full h-full object-cover" />`
+                    hasPhoto
+                      ? `<img src="${escapeHtml(winner.photo)}" alt="${escapeHtml(winner.name)}" class="w-full h-full object-cover" />`
                       : `<span class="font-display font-extrabold text-3xl" style="color:${accentHex}">${escapeHtml(winner.name.slice(0, 2))}</span>`
                   }
                 </div>
                 <div class="min-w-0">
                   <div class="font-mono text-lg sm:text-2xl font-extrabold text-lime">${escapeHtml(winner.num)}</div>
                   <div class="font-display font-extrabold text-2xl sm:text-4xl uppercase text-white leading-tight">${escapeHtml(winner.name)}</div>
-                  <div class="font-mono text-xs text-lime font-bold mt-1">${winner.pct}% DES SUFFRAGES</div>
+                  <div class="font-mono text-xs text-lime font-bold mt-1">${winner.pct}% ${escapeHtml(t("lw_of_votes"))}</div>
                 </div>
               </div>
               <div class="w-full h-3 bg-surface border border-white/20 overflow-hidden">
@@ -3480,37 +4065,42 @@
         };
         stage.innerHTML = `
           <div class="max-w-5xl w-full border-2 border-lime bg-surface p-4 sm:p-8 space-y-5">
-            <div class="text-center space-y-1">
-              <span class="px-3 py-1 bg-lime text-black font-mono text-xs font-extrabold uppercase">COURONNEMENT OFFICIEL // 한복 콘테스트 ’26</span>
-              <h2 class="font-display font-extrabold text-2xl sm:text-5xl uppercase text-white">
-                REINE &amp; ROI HANBOK GALA ’26
-              </h2>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-lime bg-black shrink-0">
+                <img src="./KABgala.png" alt="KAB" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <svg class="w-full h-full hidden"><use href="#kab-disco-logo-svg"/></svg>
+              </div>
+              <div class="space-y-1">
+                <span class="px-3 py-1 bg-lime text-black font-mono text-xs font-extrabold uppercase">${escapeHtml(t("lw_royal_badge"))}</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-5xl uppercase text-white">
+                  ${escapeHtml(t("lw_royal_title"))}
+                </h2>
+              </div>
             </div>
             <div class="desktop-slide-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              ${renderWinnerBox(qTop, "REINE HANBOK ’26 // 여왕", "#FF1A4B")}
-              ${renderWinnerBox(kTop, "ROI HANBOK ’26 // 왕", "#2B59FF")}
+              ${renderWinnerBox(qTop, t("lw_queen_crown"), "#FF1A4B")}
+              ${renderWinnerBox(kTop, t("lw_king_crown"), "#2B59FF")}
             </div>
           </div>`;
       } else if (slide.type === "social_contest") {
+        const steps = I18N[currentLang].social_steps || I18N.fr.social_steps;
         stage.innerHTML = `
           <div class="max-w-4xl w-full border-2 border-lime bg-surface p-5 sm:p-8 space-y-4">
             <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
               <h2 class="font-display font-extrabold text-xl sm:text-4xl uppercase text-white">
-                CONCOURS PHOTO // #KABGALA2026
+                ${escapeHtml(t("social_contest_title"))}
               </h2>
               <span class="px-3 py-1 bg-lime text-black font-mono text-xs font-extrabold uppercase">IG &amp; FB</span>
             </div>
             <div class="space-y-3 font-mono text-xs sm:text-base text-zinc-200 leading-relaxed">
-              <p><span class="text-lime font-extrabold">01.</span> Suivez <strong class="text-white">@korean_adoptees_in_belgium</strong> (Instagram) ou <strong class="text-white">KAB - Korean Adoptees in Belgium</strong> (Facebook).</p>
-              <p><span class="text-lime font-extrabold">02.</span> Partagez vos meilleurs moments de la soirée en nous taguant avec <strong class="text-lime">#KABGala2026</strong>.</p>
-              <p><span class="text-lime font-extrabold">03.</span> Gagnant annoncé la semaine prochaine ! (Compte privé ? Envoyez votre photo en DM).</p>
+              ${steps.map((st) => `<p>${escapeHtml(st)}</p>`).join("")}
             </div>
           </div>`;
       } else if (slide.type === "contestant") {
         const c = slide.candidate;
         const isQueen = c.category === "queen";
         const accentHex = isQueen ? "#FF1A4B" : "#2B59FF";
-        const catBadge = isQueen ? "CANDIDATE REINE // 여왕" : "CANDIDAT ROI // 왕";
+        const catBadge = isQueen ? t("lw_cand_queen") : t("lw_cand_king");
 
         stage.innerHTML = `
           <div class="desktop-slide-grid max-w-5xl w-full border-2 bg-surface p-4 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 items-center" style="border-color:${accentHex}">
@@ -3534,7 +4124,7 @@
 
             <div class="md:col-span-7 space-y-3 sm:space-y-4 text-center md:text-left">
               <div class="inline-block px-3 py-1 font-mono text-[11px] sm:text-sm font-extrabold uppercase text-white" style="background:${accentHex}">
-                ${catBadge}
+                ${escapeHtml(catBadge)}
               </div>
 
               <div class="flex items-baseline justify-center md:justify-start gap-2.5 flex-wrap">
@@ -3545,12 +4135,12 @@
               </div>
 
               <p class="font-mono text-xs sm:text-base text-zinc-300">
-                ${escapeHtml(c.outfit || "Défilé officiel Hanbok Contest ’26 — De Ark, Antwerp")}
+                ${escapeHtml(c.outfit || "Hanbok Contest ’26 — De Ark, Antwerp")}
               </p>
 
               <div class="pt-1">
                 <button type="button" onclick="closeSlideshow(); switchView('vote');" class="inline-flex items-center gap-2 px-4 py-2 border-2 border-lime bg-black hover:bg-lime hover:text-black font-mono text-xs sm:text-sm font-extrabold text-lime uppercase transition">
-                  <span>VOTER POUR ${escapeHtml(c.num)} ${escapeHtml(c.name)} →</span>
+                  <span>${escapeHtml(t("lw_vote_for", { cand: `${c.num} ${c.name}` }))}</span>
                 </button>
               </div>
             </div>
@@ -3558,7 +4148,7 @@
       } else if (slide.type === "guest_photo_trio") {
         const posts = slide.posts || [];
         if (posts.length === 0) {
-          stage.innerHTML = `<div class="border border-dashed border-white/25 bg-surface p-8 text-center font-mono text-xs sm:text-sm text-zinc-400">EN ATTENTE DE PHOTOS VALIDÉES SUR LE MUR LIVE (#KABGALA2026)...</div>`;
+          stage.innerHTML = `<div class="border border-dashed border-white/25 bg-surface p-8 text-center font-mono text-xs sm:text-sm text-zinc-400">${escapeHtml(t("lw_wall_empty"))}</div>`;
           return;
         }
         const gridCols = posts.length === 1
@@ -3566,14 +4156,17 @@
           : posts.length === 2
           ? "max-w-5xl mx-auto grid-cols-1 md:grid-cols-2"
           : "max-w-6xl mx-auto grid-cols-1 md:grid-cols-3";
+        const countLabel = posts.length > 1
+          ? t("lw_wall_memories", { count: posts.length })
+          : t("lw_wall_memory_single");
         stage.innerHTML = `
           <div class="w-full space-y-3 sm:space-y-4 px-1">
             <div class="flex flex-wrap items-center justify-between gap-2 max-w-6xl mx-auto">
               <span class="px-3 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">
-                MUR PHOTO LIVE // #KABGALA2026
+                ${escapeHtml(t("lw_wall_title"))}
               </span>
               <span class="font-mono text-[10px] sm:text-xs text-zinc-400 uppercase">
-                ${posts.length} SOUVENIR${posts.length > 1 ? "S" : ""} EN DIRECT DE DE ARK
+                ${escapeHtml(countLabel)}
               </span>
             </div>
             <div class="desktop-slide-grid grid ${gridCols} gap-3.5 sm:gap-5">
@@ -3586,7 +4179,7 @@
                   </div>
                   <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
                     <p class="text-xs sm:text-base text-white font-medium leading-snug line-clamp-3">
-                      “${escapeHtml(p.message || "En direct de la soirée KAB Gala ’26 à De Ark !")}”
+                      “${escapeHtml(p.message || t("wall_default_caption"))}”
                     </p>
                     <div class="pt-2 border-t border-white/15 flex items-center justify-between font-mono text-[10px] sm:text-xs text-lime font-bold uppercase">
                       <span class="truncate">${escapeHtml(p.author)}</span>
@@ -3602,9 +4195,9 @@
         stage.innerHTML = `
           <div class="max-w-5xl w-full space-y-4 sm:space-y-6 px-1">
             <div class="text-center">
-              <span class="px-3 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">LIVRE D'OR EN DIRECT // #KABGALA2026</span>
+              <span class="px-3 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">${escapeHtml(t("lw_notes_badge"))}</span>
               <h2 class="font-display font-extrabold text-xl sm:text-4xl uppercase mt-2">
-                PETITS MOTS DE LA COMMUNAUTÉ KAB
+                ${escapeHtml(t("lw_notes_title"))}
               </h2>
             </div>
             <div class="desktop-slide-grid grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
@@ -3628,7 +4221,7 @@
             <div class="text-center">
               <span class="px-2.5 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">감사 인사 · OFFICIAL PARTNERS ’26</span>
               <h2 class="slide-sponsors-title font-display font-extrabold text-lg sm:text-4xl uppercase mt-2">
-                MERCI À NOS PARTENAIRES &amp; SPONSORS
+                ${escapeHtml(t("lw_sponsors_title"))}
               </h2>
             </div>
             <div class="slide-sponsors-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2.5 sm:gap-3">
@@ -3676,15 +4269,22 @@
               </div>
             </div>
             <div class="md:col-span-6 space-y-3 sm:space-y-4 text-center md:text-left">
-              <div class="inline-block px-3 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">PARTICIPEZ EN DIRECT</div>
+              <div class="inline-block px-3 py-1 bg-lime text-black font-mono text-[10px] sm:text-xs font-extrabold uppercase">${escapeHtml(t("lw_qr_badge"))}</div>
               <h2 class="font-display font-extrabold text-2xl sm:text-5xl uppercase leading-tight">
-                SCANNEZ LE QR CODE
+                ${escapeHtml(t("lw_qr_title"))}
               </h2>
+              ${
+                isVenueCodeRequired()
+                  ? `<div class="p-3 border-2 border-lime bg-surface font-mono text-xs sm:text-sm text-white">
+                      ■ ${escapeHtml(t("lw_qr_code_line"))} <span class="px-2 py-0.5 bg-lime text-black font-extrabold">${escapeHtml(getActiveVenueCode())}</span>
+                    </div>`
+                  : ""
+              }
               <ul class="space-y-1.5 font-mono text-xs sm:text-sm text-zinc-200">
-                <li>■ Votez pour la Reine &amp; le Roi Hanbok (jusqu'à 21:30)</li>
-                <li>■ Téléchargez votre Pass VIP Story 1080×1920</li>
-                <li>■ Postez vos photos &amp; petits mots sur le Mur Live</li>
-                <li>■ Retrouvez-nous sur www.k-a-b.be</li>
+                <li>■ ${escapeHtml(t("lw_qr_b1"))}</li>
+                <li>■ ${escapeHtml(t("lw_qr_b2"))}</li>
+                <li>■ ${escapeHtml(t("lw_qr_b3"))}</li>
+                <li>■ ${escapeHtml(t("lw_qr_b4"))}</li>
               </ul>
             </div>
           </div>`;
@@ -3710,10 +4310,10 @@
 
       badge.textContent =
         mode === "queen"
-          ? "COURONNEMENT // HANBOK REINE 여왕"
+          ? t("rev_badge_queen")
           : mode === "king"
-          ? "COURONNEMENT // HANBOK ROI 왕"
-          : "COURONNEMENT // COUPLE ROYAL HANBOK ’26";
+          ? t("rev_badge_king")
+          : t("rev_badge_couple");
 
       let sec = 10;
       const numEl = document.getElementById("reveal-number");
@@ -3721,8 +4321,9 @@
       const barEl = document.getElementById("reveal-progress-bar");
 
       const updateStep = () => {
+        const phrases = NARRATIVE_PHRASES_I18N[currentLang] || NARRATIVE_PHRASES_I18N.fr;
         numEl.textContent = String(sec).padStart(2, "0");
-        phraseEl.textContent = NARRATIVE_PHRASES[sec] || "";
+        phraseEl.textContent = phrases[sec] || "";
         barEl.style.width = `${sec * 10}%`;
       };
 
@@ -3762,9 +4363,9 @@
         const top = ranked[0];
         if (!top) return "";
         return `
-          <div class="border-2 bg-surface p-5 sm:p-8 text-left space-y-4" style="border-color:${accentHex}">
+          <div class="border-2 bg-surface p-5 sm:p-8 text-left space-y-4 relative overflow-hidden" style="border-color:${accentHex}">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 font-mono text-xs font-extrabold uppercase text-black" style="background:${accentHex}">${titleLabel}</span>
+              <span class="px-3 py-1 font-mono text-xs font-extrabold uppercase text-black" style="background:${accentHex}">${escapeHtml(titleLabel)}</span>
               <span class="font-mono text-3xl sm:text-5xl font-extrabold" style="color:${accentHex}">${top.pct}%</span>
             </div>
             <div class="flex items-center gap-4">
@@ -3775,15 +4376,15 @@
                     : `<span class="font-display font-extrabold text-2xl sm:text-3xl" style="color:${accentHex}">${escapeHtml(top.name.slice(0, 2))}</span>`
                 }
               </div>
-              <div class="min-w-0 space-y-1">
-                <span class="inline-block px-2.5 py-0.5 bg-black border border-white/25 font-mono text-sm sm:text-base font-extrabold text-lime">${top.num}</span>
-                <h3 class="font-display font-extrabold text-2xl sm:text-5xl uppercase text-white leading-none">${top.name}</h3>
+              <div class="min-w-0 space-y-1 flex-1">
+                <span class="inline-block px-2.5 py-0.5 bg-black border border-white/25 font-mono text-sm sm:text-base font-extrabold text-lime">${escapeHtml(top.num)}</span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-5xl uppercase text-white leading-none">${escapeHtml(top.name)}</h3>
               </div>
             </div>
             <div class="space-y-1.5">
               <div class="flex justify-between font-mono text-xs text-zinc-300">
-                <span>RÉSULTAT OFFICIEL GALA ’26</span>
-                <span class="font-extrabold text-white">${top.pct}% DES SUFFRAGES</span>
+                <span>${escapeHtml(t("rev_official_res"))}</span>
+                <span class="font-extrabold text-white">${top.pct}% ${escapeHtml(t("lw_of_votes"))}</span>
               </div>
               <div class="w-full h-4 bg-black border border-white/20 overflow-hidden">
                 <div class="h-full transition-all duration-1000" style="width:${Math.max(8, parseFloat(top.pct))}%; background:${accentHex}"></div>
@@ -3793,14 +4394,14 @@
       };
 
       if (mode === "queen") {
-        winStage.innerHTML = renderWinnerCard("queen", "REINE HANBOK ’26 // 여왕", "#FF1A4B");
+        winStage.innerHTML = renderWinnerCard("queen", t("lw_queen_crown"), "#FF1A4B");
       } else if (mode === "king") {
-        winStage.innerHTML = renderWinnerCard("king", "ROI HANBOK ’26 // 왕", "#2B59FF");
+        winStage.innerHTML = renderWinnerCard("king", t("lw_king_crown"), "#2B59FF");
       } else {
         winStage.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            ${renderWinnerCard("queen", "REINE HANBOK ’26 // 여왕", "#FF1A4B")}
-            ${renderWinnerCard("king", "ROI HANBOK ’26 // 왕", "#2B59FF")}
+            ${renderWinnerCard("queen", t("lw_queen_crown"), "#FF1A4B")}
+            ${renderWinnerCard("king", t("lw_king_crown"), "#2B59FF")}
           </div>`;
       }
     }
@@ -3890,6 +4491,8 @@
           voteMode: appState.voteMode,
           tieBreakerActive: appState.tieBreakerActive,
           liveWallPhase: appState.liveWallPhase || "auto",
+          venueCodeRequired: Boolean(appState.venueCodeRequired),
+          venueCode: getActiveVenueCode(),
           flashMessage: appState.flashMessage,
           updatedAt: serverTimestamp()
         }, { merge: true });
@@ -4110,6 +4713,18 @@
       tbBtn.textContent = appState.tieBreakerActive ? "ACTIVÉ ✓" : "DÉSACTIVÉ";
       tbBtn.classList.toggle("bg-crimson", appState.tieBreakerActive);
       tbBtn.classList.toggle("text-white", appState.tieBreakerActive);
+
+      const vcBtn = document.getElementById("btn-toggle-venue-code");
+      const vcVal = document.getElementById("staff-venue-code-val");
+      if (vcVal) vcVal.textContent = getActiveVenueCode();
+      if (vcBtn) {
+        const isVc = Boolean(appState.venueCodeRequired);
+        vcBtn.textContent = isVc ? "ACTIVÉ ✓" : "DÉSACTIVÉ";
+        vcBtn.classList.toggle("bg-lime", isVc);
+        vcBtn.classList.toggle("text-black", isVc);
+        vcBtn.classList.toggle("bg-black", !isVc);
+        vcBtn.classList.toggle("text-zinc-300", !isVc);
+      }
 
       ["auto", "contestants", "winners"].forEach((ph) => {
         const b = document.getElementById(`btn-lwphase-${ph}`);
@@ -4355,6 +4970,7 @@
 
     function refreshAllViews() {
       updateCountdown();
+      updateVenueCodeGateUi();
       renderVoteCandidates();
       renderPublicWall();
       renderDjQueue();
@@ -4363,6 +4979,13 @@
         document.getElementById("staff-unlocked-pill").classList.remove("hidden");
         renderStaffConsole();
       }
+
+      const isSyncedLive = Boolean(window.KAB_FB && window.KAB_FB.uid);
+      const syncLabel = isSyncedLive ? t("sync_live_label") : t("sync_local_label");
+      const badgeText = document.getElementById("db-mode-text");
+      const cdLabel = document.getElementById("countdown-sync-label");
+      if (badgeText) badgeText.textContent = syncLabel;
+      if (cdLabel) cdLabel.textContent = syncLabel;
 
       const flashBar = document.getElementById("flash-announcement-bar");
       if (appState.flashMessage) {
@@ -4406,6 +5029,7 @@
       updateDoc,
       deleteDoc,
       getDocs,
+      increment,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -4444,6 +5068,7 @@
               updateDoc,
               deleteDoc,
               getDocs,
+              increment,
               serverTimestamp
             };
 
@@ -4489,6 +5114,8 @@
                 if (typeof data.tieBreakerActive === "boolean") appState.tieBreakerActive = data.tieBreakerActive;
                 if (data.liveWallPhase) appState.liveWallPhase = data.liveWallPhase;
                 if (typeof data.flashMessage === "string") appState.flashMessage = data.flashMessage;
+                if (typeof data.venueCodeRequired === "boolean") appState.venueCodeRequired = data.venueCodeRequired;
+                if (typeof data.venueCode === "string" && data.venueCode.trim()) appState.venueCode = data.venueCode.trim().toUpperCase();
                 refreshAllViews();
               }
             });
